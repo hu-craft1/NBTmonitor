@@ -46,7 +46,7 @@ def main():
     command = [sys.executable, "-B", str(REPOSITORY / "apps" / "dpf" / "build.py"), "--fw", str(args.hmi_libs)]
     subprocess.run(command + (["--factory-flag"] if args.factory_flag else []), cwd=REPOSITORY, check=True)
     collect(REPOSITORY / "build" / "dpf" / "page" / "payload")
-    print("Gata: %s\nAcum porneste installerul cu: npm start" % PAYLOAD)
+    print("Done: %s\nNow start the installer with: npm start" % PAYLOAD)
 
 
 if __name__ == "__main__":

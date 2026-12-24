@@ -5,7 +5,7 @@ SSH, on the serial console, or through scripts or automation. The command causes
 by disconnecting the vehicle battery.
 
 To reset the head unit, **use the vehicle's ZGW (central gateway)** to send the diagnostic reset to the NBT.
-The installer's **Repornește NBT** does this ([restart.js](installer/core/restart.js)).
+The installer's **Restart NBT** does this ([restart.js](installer/core/restart.js)).
 
 # Code rules
 

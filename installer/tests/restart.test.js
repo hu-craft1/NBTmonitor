@@ -36,9 +36,9 @@ test('the reset is the diagnostic hard reset, after the echo, a check for life a
 
 test('a refusal and silence are reported', async context => {
   const refusing = await gateway(context, unitSays(0x7F, 0x11, 0x22));
-  await assert.rejects(sendReset('127.0.0.1', { port: refusing.port }), /a refuzat/);
+  await assert.rejects(sendReset('127.0.0.1', { port: refusing.port }), /refused/);
   const silent = await gateway(context);
-  await assert.rejects(sendReset('127.0.0.1', { port: silent.port, wait: 100 }), /nu a răspuns/);
+  await assert.rejects(sendReset('127.0.0.1', { port: silent.port, wait: 100 }), /did not answer/);
 });
 
 test('a first start is not counted as failed, unless the reset was not sent', async () => {
@@ -54,5 +54,5 @@ test('a first start is not counted as failed, unless the reset was not sent', as
   await restart(unit, '169.254.1.1', { find, send: async () => {} });
   assert.equal(await there(), false);
   await assert.rejects(restart(unit, '169.254.1.1', { find: async () => [] }), /gateway/);
-  await assert.rejects(restart(unit, '169.254.1.1', { find: async () => ['a', 'b'] }), /mai multe mașini/);
+  await assert.rejects(restart(unit, '169.254.1.1', { find: async () => ['a', 'b'] }), /More than one car/);
 });

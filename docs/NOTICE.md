@@ -76,5 +76,5 @@ under its own license.
 
 ## Trademarks
 
-BMW and iDrive are trademarks of BMW AG. NBTmonitor is not affiliated with or endorsed by them.
+BMW and iDrive are trademarks of BMW AG.
 The car on the Welcome page is a drawing made for this project; the small emblem on its bonnet is BMW's mark.

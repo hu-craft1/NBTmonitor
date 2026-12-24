@@ -55,7 +55,7 @@ test('the marks of the startup guard become states, and a new install clears the
 
 test('nothing is copied when iDrive lacks a function the page needs', async () => {
   const { fake, unit, payload } = await setup([['app_call'], ['something_else']]);
-  await assert.rejects(install(unit, payload), /lipsesc 1 funcții/);
+  await assert.rejects(install(unit, payload), /missing functions: 1/);
   assert.equal(await there(fake.path(FOLDER)), false);
 });
 
@@ -106,13 +106,13 @@ test('installing again cancels a removal, and unknown files or links stop the wo
   await assert.rejects(finishRemoval(unit), /notes\.txt/);
   await fs.rm(fake.path(at('dids.cfg')), { force: true });
   await fs.symlink('/etc/hostname', fake.path(at('dids.cfg')));
-  await assert.rejects(install(unit, payload), /neobișnuit/);
+  await assert.rejects(install(unit, payload), /unusual/);
 });
 
 test('the logs are saved, and their absence is said', async () => {
   const { fake, unit } = await setup();
   const target = join(fake.root, 'saved');
-  await assert.rejects(saveLogs(unit, target), /nu are încă loguri/);
+  await assert.rejects(saveLogs(unit, target), /no logs yet/);
   await fs.writeFile(fake.path('/fs/ram3/dpf-reader.log'), 'nbt_dpf start\n');
   assert.deepEqual(await saveLogs(unit, target), [join(target, 'dpf-reader.log')]);
 });

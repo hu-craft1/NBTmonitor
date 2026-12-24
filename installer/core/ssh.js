@@ -11,7 +11,7 @@ const ALGORITHMS = {
   cipher: { append: ['aes128-cbc', 'aes256-cbc', '3des-cbc'] },
   hmac: { append: ['hmac-sha1'] },
 };
-const lost = () => Object.assign(new UserError('Conexiunea cu unitatea s-a întrerupt.'), { lost: true });
+const lost = () => Object.assign(new UserError('The connection to the head unit was lost.'), { lost: true });
 
 function run(client, command, { input = Buffer.alloc(0), seconds = 60, limit = 8 * 1024 * 1024 } = {}) {
   return new Promise((resolve, reject) => {
@@ -27,10 +27,10 @@ function run(client, command, { input = Buffer.alloc(0), seconds = 60, limit = 8
       reject(error);
     };
     const disconnected = () => finish(lost());
-    const timer = setTimeout(() => finish(new UserError('Unitatea nu a răspuns la timp: ' + command)), seconds * 1000);
+    const timer = setTimeout(() => finish(new UserError('The head unit did not answer in time: ' + command)), seconds * 1000);
     client.once('close', disconnected);
     client.exec(command, (error, stream) => {
-      if (error) return finish(new UserError('Unitatea a refuzat comanda: ' + error.message));
+      if (error) return finish(new UserError('The head unit refused the command: ' + error.message));
       if (settled) return stream.close();
       channel = stream;
       const out = [];
@@ -40,7 +40,7 @@ function run(client, command, { input = Buffer.alloc(0), seconds = 60, limit = 8
       stream.on('data', chunk => { size += chunk.length; if (size <= limit) out.push(chunk); });
       stream.stderr.on('data', chunk => err.push(chunk));
       stream.on('exit', status => { if (typeof status === 'number') code = status; });
-      stream.on('close', () => finish(size > limit ? new UserError('Răspuns prea mare la: ' + command) : null,
+      stream.on('close', () => finish(size > limit ? new UserError('The answer was too large for: ' + command) : null,
         { code, out: Buffer.concat(out), err: Buffer.concat(err) }));
       stream.end(input);
     });
@@ -53,8 +53,8 @@ function connect({ host, port = 22, user = 'root', password }, onLost = () => {}
     let ready = false;
     client.on('error', error => {
       if (ready) return;
-      if (error.level === 'client-authentication') reject(new UserError('Parolă greșită.'));
-      else reject(new UserError(`Nu pot ajunge la ${host}:${port} (${error.message}). Verifică cablul și contactul.`));
+      if (error.level === 'client-authentication') reject(new UserError('Wrong password.'));
+      else reject(new UserError(`Cannot reach ${host}:${port} (${error.message}). Check the cable and the ignition.`));
     });
     client.once('close', () => (ready ? onLost() : reject(lost())));
     client.once('ready', () => {

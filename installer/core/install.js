@@ -15,14 +15,14 @@ async function checkFramework(unit, needs) {
   }
   const missing = [...needs].filter(([symbol, library]) => FRAMEWORK.includes(library) && !offered.has(symbol));
   if (missing.length) {
-    throw new UserError(`Versiunea de iDrive de pe unitate nu se potrivește: lipsesc ${missing.length} funcții. ` +
-      'Nu am copiat nimic.');
+    throw new UserError(`The iDrive version on the head unit does not match (missing functions: ${missing.length}). ` +
+      'Nothing was copied.');
   }
 }
 
 async function install(unit, payload, report = () => {}) {
   const steps = FILES.length + 3;
-  report('Verific versiunea de iDrive', 0, steps);
+  report('Checking the iDrive version', 0, steps);
   await checkFramework(unit, payload.needs);
   if (!await folder.present(unit)) await unit.run(`mkdir -p '${FOLDER}'`);
   await folder.regularFiles(unit);
@@ -31,10 +31,10 @@ async function install(unit, payload, report = () => {}) {
   await unit.remove(at(MANIFEST));
   await unit.run(`chmod 0755 '${FOLDER}'`);
   for (const [index, name] of FILES.entries()) {
-    report('Copiez ' + name, index + 1, steps);
+    report('Copying ' + name, index + 1, steps);
     await unit.write(at(name), payload.files[name], PROGRAMS.includes(name) ? '0755' : '0644');
   }
-  report('Activez', FILES.length + 1, steps);
+  report('Activating', FILES.length + 1, steps);
   // a new library proves itself again from the next start
   for (const name of ['proven', 'displayed', 'active', 'disabled', 'attempt']) {
     await unit.remove(at(name));
@@ -43,7 +43,7 @@ async function install(unit, payload, report = () => {}) {
   await unit.write(at('armed'), Buffer.from('1\n'), '0644');
   await unit.remove(REMOVAL_ASKED);
   await unit.remove(REMOVAL_WAITS);
-  report('Gata', steps, steps);
+  report('Done', steps, steps);
 }
 
 // the library may be loaded now: it is switched off here and deleted after a restart

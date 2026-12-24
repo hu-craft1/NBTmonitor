@@ -14,13 +14,13 @@ class Unit {
 
   async run(command, options) {
     const { code, out, err } = await this.session.run(command, options);
-    if (code !== 0) throw new UserError(`Comanda a eșuat pe unitate (${code}): ${command}\n${err}`);
+    if (code !== 0) throw new UserError(`A command failed on the head unit (${code}): ${command}\n${err}`);
     return out;
   }
 
   async is(flag, path) {
     const { code } = await this.session.run(`test ${flag} '${path}'`);
-    if (code !== 0 && code !== 1) throw new UserError('Nu pot verifica pe unitate: ' + path);
+    if (code !== 0 && code !== 1) throw new UserError('Cannot check on the head unit: ' + path);
     return code === 0;
   }
 
@@ -44,7 +44,7 @@ class Unit {
     const back = await this.run(`cat '${aside}'`, { seconds: 120 });
     if (!back.equals(data)) {
       await this.remove(aside);
-      throw new UserError('Copierea nu a ajuns întreagă: ' + path);
+      throw new UserError('The copy did not arrive whole: ' + path);
     }
     await this.run(`chmod ${mode} '${aside}' && mv '${aside}' '${path}'`);
   }
@@ -63,12 +63,12 @@ class Unit {
   // a whole file of the head unit, such as one of its libraries, proven complete by its checksum
   async fetch(path) {
     const expected = await this.checksum(path);
-    if (!expected || expected.size > LARGE) throw new UserError('Nu pot citi de pe unitate: ' + path);
+    if (!expected || expected.size > LARGE) throw new UserError('Cannot read from the head unit: ' + path);
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const data = await this.run(`cat '${path}'`, { seconds: 300, limit: LARGE });
       if (data.length === expected.size && cksum(data) === expected.crc) return data;
     }
-    throw new UserError('Fișierul nu a venit întreg de pe unitate: ' + path);
+    throw new UserError('The file did not arrive whole from the head unit: ' + path);
   }
 
   // a log, or nothing when there is none; a link in its place is not followed

@@ -43,7 +43,7 @@ async function saveLogs(unit, target) {
     saved.push(file);
   }
   if (!saved.length) {
-    throw new UserError('Unitatea nu are încă loguri. Deschide NBTmonitor în mașină și încearcă din nou.');
+    throw new UserError('The head unit has no logs yet. Open NBTmonitor in the car and try again.');
   }
   return saved;
 }

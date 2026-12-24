@@ -43,8 +43,8 @@ test('connect, install, status and removal over SSH', async context => {
   const actions = jobs({ payloadFolder: folder, chooseFolder: async () => null,
     send: (channel, data) => sent.push([channel, data]), restartUnit: async () => fake.restart() });
   context.after(() => actions.disconnect());
-  await assert.rejects(actions.status(), /Nu ești conectat/);
-  await assert.rejects(actions.connect({ host: '127.0.0.1', port, password: 'wrong' }), /Parolă greșită/);
+  await assert.rejects(actions.status(), /not connected/);
+  await assert.rejects(actions.connect({ host: '127.0.0.1', port, password: 'wrong' }), /Wrong password/);
   const first = await actions.connect({ host: '127.0.0.1', port, password: 'secret' });
   assert.equal(first.status.state, 'none');
   const installed = await actions.install();

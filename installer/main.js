@@ -14,12 +14,12 @@ let busy = false;
 // one job at a time: two that write to the head unit at once would undo each other
 function handle(name, job) {
   ipcMain.handle(name, async (_event, input) => {
-    if (busy) return { error: 'Încă lucrez la operația anterioară.' };
+    if (busy) return { error: 'Still working on the previous operation.' };
     busy = true;
     try {
       return { value: await job(input) };
     } catch (error) {
-      return { error: error instanceof UserError ? error.message : 'Eroare neașteptată: ' + error.message };
+      return { error: error instanceof UserError ? error.message : 'Unexpected error: ' + error.message };
     } finally {
       busy = false;
     }
@@ -28,9 +28,9 @@ function handle(name, job) {
 
 async function chooseFolder() {
   const stamp = new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
-  const chosen = await dialog.showOpenDialog(window, { title: 'Unde salvez logurile?',
+  const chosen = await dialog.showOpenDialog(window, { title: 'Where should the logs be saved?',
     defaultPath: app.getPath('desktop'), properties: ['openDirectory', 'createDirectory'] });
-  return chosen.canceled ? null : join(chosen.filePaths[0], 'NBTmonitor-loguri-' + stamp);
+  return chosen.canceled ? null : join(chosen.filePaths[0], 'NBTmonitor-logs-' + stamp);
 }
 
 function open() {

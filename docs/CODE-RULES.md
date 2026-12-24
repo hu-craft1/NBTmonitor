@@ -2,8 +2,8 @@
 
 These rules apply to every file in `apps/` and `platform/`.
 
-Code, comments, technical documentation and commit messages are written in English. The texts a user reads in the
-installer and the top README.md are in Romanian.
+Code, comments, documentation and commit messages are written in English, and so are the texts a user reads in the
+installer.
 
 ## Layout
 

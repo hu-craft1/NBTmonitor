@@ -97,12 +97,13 @@ Where each value comes from and what is not verified: [apps/dpf/README.md](apps/
 You need a car with the NBT unit and root SSH access to it, an ENET cable in the OBD port with the ignition on, and a
 Windows PC.
 
-Run **NBTmonitor-Installer.exe**. Its buttons are in Romanian: **Conectează** (connect), then **Instalează** (install),
-then **Repornește NBT** (restart NBT). Keep the ignition on for 2 minutes at the first start of the page.
-**Dezinstalează** removes it; after that, restart the unit and connect again so that the files are deleted.
+Run **NBTmonitor-Installer.exe** and press **Connect**, then **Install**, then **Restart NBT**. Keep the ignition on
+for 2 minutes at the first start of the page. **Uninstall** removes it; after that, restart the unit and connect again so
+that the files are deleted.
 
-If something does not work, press **Salvează logurile** (save logs) **before** restarting the unit: a restart deletes
-the logs.
+![The installer](docs/images/installer.png)
+
+If something does not work, press **Save logs** **before** restarting the unit: a restart deletes the logs.
 
 ## Build from the source code
 
@@ -133,9 +134,9 @@ npm run dist
 
 ## Warning
 
-An independent and experimental project, not connected to BMW AG or Harman. There is no warranty of any kind: it runs
-inside the car's iDrive and can cause restarts, loss of functions or, in the worst case, a unit that needs repair.
-You install and use it at your own risk. Do not operate it while driving.
+An experimental project. There is no warranty of any kind: it runs inside the car's iDrive and can cause restarts,
+loss of functions or, in the worst case, a unit that needs repair. You install and use it at your own risk. Do not
+operate it while driving.
 
 ## License
 

@@ -14,7 +14,7 @@ module.exports = function jobs({ payloadFolder, chooseFolder, send, open = conne
   let session = null;
 
   const unit = () => {
-    if (!session) throw new UserError('Nu ești conectat la unitate.');
+    if (!session) throw new UserError('You are not connected to the head unit.');
     return new Unit(session);
   };
   // the files are read again each time, so that a new build is taken without starting the installer again

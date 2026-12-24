@@ -5,13 +5,13 @@ const api = window.nbtmonitor;
 const $ = id => document.getElementById(id);
 
 const STATES = {
-  none: ['Neinstalat', '', 'NBTmonitor nu este pe unitate.'],
-  incomplete: ['Incomplet', 'bad', 'O copiere a fost întreruptă. Instalează din nou.'],
-  waiting: ['Instalat', 'wait', 'Apasă „Repornește NBT” ca să pornească.'],
-  trial: ['Se verifică', 'wait', 'La prima pornire așteaptă 2 minute fără să iei contactul.'],
-  working: ['Funcționează', 'good', 'Îl găsești în MENU → Vehicle information → NBTmonitor.'],
-  blocked: ['Oprit', 'bad', 'Protecția de pornire l-a oprit. Instalează din nou.'],
-  removing: ['Se dezinstalează', 'wait', 'Repornește NBT, apoi conectează-te din nou ca să termine.'],
+  none: ['Not installed', '', 'NBTmonitor is not on the head unit.'],
+  incomplete: ['Incomplete', 'bad', 'A copy was interrupted. Install again.'],
+  waiting: ['Installed', 'wait', 'Press “Restart NBT” to start it.'],
+  trial: ['Checking', 'wait', 'At the first start, leave the ignition on for 2 minutes.'],
+  working: ['Working', 'good', 'Find it in MENU → Vehicle information → NBTmonitor.'],
+  blocked: ['Stopped', 'bad', 'The start-up guard stopped it. Install again.'],
+  removing: ['Uninstalling', 'wait', 'Restart NBT, then connect again to finish.'],
 };
 let connected = false;
 let installed = false;
@@ -26,7 +26,7 @@ function refresh() {
   for (const button of document.querySelectorAll('[data-needs]')) button.disabled = working || !connected;
   $('remove').disabled = working || !connected || !installed;
   $('connect').disabled = $('search').disabled = working;
-  $('link').textContent = connected ? 'Conectat' : 'Neconectat';
+  $('link').textContent = connected ? 'Connected' : 'Not connected';
   $('link').className = 'pill' + (connected ? ' good' : '');
 }
 
@@ -34,10 +34,10 @@ function show(status) {
   const [title, kind, detail] = STATES[status.state];
   installed = status.state !== 'none' && status.state !== 'removing';
   const older = installed && status.current === false;
-  $('badge').textContent = older ? 'Actualizare disponibilă' : title;
+  $('badge').textContent = older ? 'Update available' : title;
   $('badge').className = 'pill ' + (older ? 'wait' : kind);
-  $('detail').textContent = older ? 'Pe unitate este altă versiune decât cea din acest installer.' : detail;
-  $('install').textContent = !installed ? 'Instalează' : older ? 'Actualizează' : 'Reinstalează';
+  $('detail').textContent = older ? 'The head unit has a different version from the one in this installer.' : detail;
+  $('install').textContent = !installed ? 'Install' : older ? 'Update' : 'Reinstall';
 }
 
 // every request shows its failure in the same place and keeps the buttons off while it runs
@@ -67,7 +67,7 @@ function disconnected(text) {
   connected = installed = false;
   $('badge').textContent = '—';
   $('badge').className = 'pill';
-  $('detail').textContent = 'Conectează-te ca să vezi ce este pe unitate.';
+  $('detail').textContent = 'Connect to see what is on the head unit.';
   refresh();
   say(text);
 }
@@ -75,60 +75,60 @@ function disconnected(text) {
 $('connect-form').addEventListener('submit', async event => {
   event.preventDefault();
   const input = { host: $('host').value.trim(), port: Number($('port').value), password: $('password').value };
-  const result = await ask('connect', input, 'Mă conectez…');
+  const result = await ask('connect', input, 'Connecting…');
   if (!result) return;
   connected = true;
   show(result.status);
   refresh();
-  if (result.removal === 'removed') say('Dezinstalarea s-a terminat.');
+  if (result.removal === 'removed') say('Uninstall finished.');
 });
 
 $('search').addEventListener('click', async () => {
-  const found = await ask('search', null, 'Caut unitatea pe cablu…');
-  if (found === null) say('Nu am găsit unitatea. Verifică cablul și contactul.', true);
+  const found = await ask('search', null, 'Looking for the unit on the cable…');
+  if (found === null) say('Unit not found. Check the cable and the ignition.', true);
   if (!found) return;
   $('host').value = found.host;
   $('port').value = found.port;
-  say('Am găsit-o la ' + found.host + '.');
+  say('Found it at ' + found.host + '.');
 });
 
 $('install').addEventListener('click', async () => {
   $('bar').hidden = false;
   $('bar').value = 0;
-  const status = await ask('install', null, 'Instalez…');
+  const status = await ask('install', null, 'Installing…');
   $('bar').hidden = true;
   if (!status) return;
   show(status);
   refresh();
-  say('Instalat. Acum apasă „Repornește NBT”.');
+  say('Installed. Now press “Restart NBT”.');
 });
 
 $('remove').addEventListener('click', async () => {
-  if (!await confirmed('Dezinstalezi NBTmonitor?', 'Fișierele se șterg după repornirea unității.')) return;
-  const result = await ask('remove', null, 'Dezinstalez…');
+  if (!await confirmed('Uninstall NBTmonitor?', 'The files are deleted after the head unit restarts.')) return;
+  const result = await ask('remove', null, 'Uninstalling…');
   if (!result) return;
   show(result.status);
   refresh();
-  if (result.outcome === 'restart') say('Oprit. Repornește NBT, apoi conectează-te din nou ca să se șteargă.');
+  if (result.outcome === 'restart') say('Switched off. Restart NBT, then connect again to delete the files.');
 });
 
 $('restart').addEventListener('click', async () => {
-  if (!await confirmed('Repornești unitatea?', 'Ecranul se stinge puțin, iar installerul se deconectează.')) return;
+  if (!await confirmed('Restart the head unit?', 'The screen goes dark for a while and the installer disconnects.')) return;
   working = true;
   refresh();
-  say('Trimit repornirea…');
+  say('Sending the restart…');
   const answer = await api.restart();
   working = false;
   if (answer.error) { refresh(); say(answer.error, true); }
-  else disconnected('Unitatea repornește. Conectează-te din nou după ce pornește.');
+  else disconnected('The head unit is restarting. Connect again once it is up.');
 });
 
 $('logs').addEventListener('click', async () => {
-  const files = await ask('logs', null, 'Citesc logurile…');
+  const files = await ask('logs', null, 'Reading the logs…');
   if (!files) return;
-  say('Loguri salvate. ');
+  say('Logs saved. ');
   const link = document.createElement('a');
-  link.textContent = 'Arată-le în folder';
+  link.textContent = 'Show them in the folder';
   link.addEventListener('click', () => api.showFolder(files[0]));
   $('message').append(link);
 });
@@ -137,10 +137,10 @@ api.onProgress(step => {
   $('bar').value = 100 * step.done / step.total;
   say(step.text + '…');
 });
-api.onLost(() => disconnected('Conexiunea cu unitatea s-a întrerupt.'));
+api.onLost(() => disconnected('The connection to the head unit was lost.'));
 api.build().then(answer => {
   if (answer.error) say(answer.error, true);
-  else $('build').textContent = '· versiunea ' + answer.value.version;
+  else $('build').textContent = '· version ' + answer.value.version;
 });
 
 $('accept').addEventListener('change', () => { $('accepted').disabled = !$('accept').checked; });

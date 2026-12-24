@@ -9,13 +9,13 @@ const { symbolsOf } = require('./elf');
 const { UserError } = require('./errors');
 
 const SYMBOLS = 'symbols.txt';
-const BUILD_IT = 'Rulează întâi: python tools/build/build.py';
+const BUILD_IT = 'Run this first: python tools/build/build.py';
 
 async function read(folder, name) {
   try {
     return await fs.readFile(join(folder, name));
   } catch {
-    throw new UserError('Lipsește din build fișierul ' + name + '. ' + BUILD_IT);
+    throw new UserError('A file is missing from the build: ' + name + '. ' + BUILD_IT);
   }
 }
 
@@ -31,13 +31,13 @@ async function loadPayload(folder) {
     list = JSON.parse((await read(folder, 'payload.json')).toString('utf8'));
   } catch (error) {
     if (error instanceof UserError) throw error;
-    throw new UserError('Lista build-ului este stricată. ' + BUILD_IT);
+    throw new UserError('The list of the build is damaged. ' + BUILD_IT);
   }
   const files = {};
   for (const name of [...FILES, SYMBOLS]) {
     files[name] = await read(folder, name);
     if (createHash('sha256').update(files[name]).digest('hex') !== list.files?.[name]) {
-      throw new UserError('Fișierul ' + name + ' nu este cel din build. ' + BUILD_IT);
+      throw new UserError('The file ' + name + ' is not the one from the build. ' + BUILD_IT);
     }
   }
   const needs = neededFrom(files[SYMBOLS]);
@@ -45,7 +45,7 @@ async function loadPayload(folder) {
   const library = symbolsOf(files[LIBRARY]);
   if (!library.offers.has('pluginAppInfo') || library.needs.size !== needs.size ||
       [...library.needs].some(name => !needs.has(name))) {
-    throw new UserError('Biblioteca paginii nu se potrivește cu lista ei de simboluri. ' + BUILD_IT);
+    throw new UserError('The page library does not match its list of symbols. ' + BUILD_IT);
   }
   return { files, needs, version: list.version, built: list.built };
 }

@@ -46,15 +46,15 @@ function sendReset(gateway, { localAddress, port = 6801, wait = 5000 } = {}) {
       if (message) reject(new UserError(message));
       else resolve();
     };
-    const patience = () => { clearTimeout(timer); timer = setTimeout(() => finish('Gateway-ul nu a răspuns.'), wait); };
+    const patience = () => { clearTimeout(timer); timer = setTimeout(() => finish('The gateway did not answer.'), wait); };
     const answer = ([first, second, third]) => {
       if (first === 0x51 && second === 0x01) return finish();
       if (first === 0x7F && third === 0x78) return patience();
       if (first === 0x7F && third === 0x21 && ++busy <= 3) return setTimeout(() => socket.write(request), 250);
-      finish('Unitatea a refuzat repornirea. Ține apăsat butonul de volum 20 de secunde.');
+      finish('The head unit refused the restart. Hold the volume button for 20 seconds.');
     };
     patience();
-    socket.on('error', error => finish('Nu pot vorbi cu gateway-ul: ' + error.message));
+    socket.on('error', error => finish('Cannot talk to the gateway: ' + error.message));
     socket.on('connect', () => socket.write(request));
     socket.on('data', chunk => {
       buffer = Buffer.concat([buffer, chunk]);
@@ -66,7 +66,7 @@ function sendReset(gateway, { localAddress, port = 6801, wait = 5000 } = {}) {
         if (kind === ALIVE_ASKED) socket.write(frame(ALIVE_ANSWER, [TESTER]));
         else if (kind === DIAGNOSTIC && length > 2) answer(body.subarray(2));
       }
-      if (buffer.length >= 6 && buffer.readUInt32BE(0) > 4096) finish('Răspuns greșit de la gateway.');
+      if (buffer.length >= 6 && buffer.readUInt32BE(0) > 4096) finish('Bad answer from the gateway.');
     });
   });
 }
@@ -81,12 +81,12 @@ async function forgiveStart(unit) {
 }
 
 async function restart(unit, localAddress, { find = findGateways, send = sendReset } = {}) {
-  if (!localAddress) throw new UserError('Nu știu prin ce placă de rețea este unitatea. Conectează-te din nou.');
+  if (!localAddress) throw new UserError('The network adapter of the head unit is unknown. Connect again.');
   const gateways = await find(localAddress);
   if (!gateways.length) {
-    throw new UserError('Nu găsesc gateway-ul mașinii. Ține apăsat butonul de volum 20 de secunde.');
+    throw new UserError('The car gateway was not found. Hold the volume button for 20 seconds.');
   }
-  if (gateways.length > 1) throw new UserError('Răspund mai multe mașini pe cablu, deci nu trimit repornirea.');
+  if (gateways.length > 1) throw new UserError('More than one car answers on the cable, so no restart was sent.');
   const putBack = await forgiveStart(unit);
   try {
     await send(gateways[0], { localAddress });

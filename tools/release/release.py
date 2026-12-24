@@ -10,6 +10,8 @@ import sys
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 INSTALLER = REPOSITORY / "build" / "installer" / "NBTmonitor-Installer.exe"
+# what the installer is built from
+PROGRAM = ("apps", "platform", "installer", "tools/build", "package.json", "package-lock.json")
 
 
 def tool(name):
@@ -41,17 +43,27 @@ def published_commit(git):
     return commit
 
 
-# None when there is no release for the tag yet, otherwise whether it is still a draft
-def draft_state(gh, tag):
-    found = ask(gh, "release", "view", tag, "--json", "isDraft")
-    return json.loads(found.stdout)["isDraft"] if found.returncode == 0 else None
+# None when there is no release for the tag yet
+def found_release(gh, tag):
+    found = ask(gh, "release", "view", tag, "--json", "isDraft,assets")
+    return json.loads(found.stdout) if found.returncode == 0 else None
 
 
-def publish(gh, tag, draft, details):
-    if draft is None:
+# a page published by hand has no installer yet: it only gets one built from the code its tag names
+def check_published(git, tag, release):
+    if any(asset["name"] == INSTALLER.name for asset in release["assets"]):
+        raise SystemExit("%s already has its installer. Raise the version first, see docs/RELEASING.md." % tag)
+    run(git, "fetch", "origin", "refs/tags/%s:refs/tags/%s" % (tag, tag))
+    if ask(git, "diff", "--quiet", tag, "HEAD", "--", *PROGRAM).returncode:
+        raise SystemExit("The program changed since %s. Raise the version first, see docs/RELEASING.md." % tag)
+
+
+def publish(gh, tag, release, details):
+    if release is None:
         run(gh, "release", "create", tag, str(INSTALLER), *details)
-    else:
-        run(gh, "release", "upload", tag, str(INSTALLER), "--clobber")
+        return
+    run(gh, "release", "upload", tag, str(INSTALLER), "--clobber")
+    if release["isDraft"]:
         run(gh, "release", "edit", tag, "--draft=false", "--latest", *details)
 
 
@@ -65,12 +77,12 @@ def main():
     commit = published_commit(git)
     if ask(gh, "auth", "status").returncode:
         raise SystemExit("Not signed in to GitHub. Run: gh auth login")
-    draft = draft_state(gh, tag)
-    if draft is False:
-        raise SystemExit("%s is already published. Raise the version first, see docs/RELEASING.md." % tag)
+    release = found_release(gh, tag)
+    if release and not release["isDraft"]:
+        check_published(git, tag, release)
     run(sys.executable, "tools/build/build.py")
     run(npm, "run", "dist", "--", "--publish", "never")
-    publish(gh, tag, draft, ["--title", "NBTmonitor " + version, "--notes-file", str(notes), "--target", commit])
+    publish(gh, tag, release, ["--title", "NBTmonitor " + version, "--notes-file", str(notes), "--target", commit])
     print("Done: %s is on the releases page." % tag)
 
 

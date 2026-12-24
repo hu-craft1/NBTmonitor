@@ -53,5 +53,6 @@ npm ci
 python tools\release\release.py
 ```
 
-The script stops without publishing if the folder differs from GitHub, if the text is missing or if the version is
-already published.
+The script stops without publishing if the folder differs from GitHub, if the text is missing or if the version
+already has its installer. A release page published by hand, without the installer, gets it from the same command, as
+long as the program has not changed since.

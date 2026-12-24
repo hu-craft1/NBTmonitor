@@ -1,0 +1,119 @@
+# Code rules
+
+These rules apply to every file in `apps/` and `platform/`.
+
+Code, comments, technical documentation and commit messages are written in English. The texts a user reads in the
+installer and the top README.md are in Romanian.
+
+## Layout
+
+```
+apps/        one folder per app
+installer/   the program that puts the app on the head unit
+platform/    code over the car's libraries and QNX that several apps use
+```
+
+1. Includes go down only: `apps -> platform`. An app never includes another app.
+2. A folder is a module. Its public header has the folder's name (`platform/sport-page/sport-page.hpp`). Everything else
+   in the folder is private to it. `platform/idrive/` and `platform/sport-page/` are shared folders with public headers
+   throughout.
+3. Includes use the full path from the repository root: `#include "platform/sport-page/sport-page.hpp"`.
+4. Paths in `/fs/ram3` are named in one place, the app's own `apps/<app>/ram_files.h`. Those that all pages share
+   are in `platform/idrive/ram_files.h`.
+5. Tests sit next to the code they test.
+
+## Size
+
+| What | Limit |
+|---|---|
+| File | 150 lines |
+| Function | 50 lines, from its opening brace to its closing brace |
+| Line | 120 columns |
+| Public header | one screen |
+
+A file that needs a section banner is two files.
+
+Code under another licence (`platform/most-dsi/`) keeps its original shape and notices. The limits do not apply to it, and any of its headers may be included.
+
+## Names
+
+- A name says what the thing is, not how it is built or when it was added.
+- State has one owner. No `g_` globals shared between files: the owning module exposes functions.
+- A number with a unit carries the unit in its name: `repeat_ms`, `au_limit_bytes`.
+
+## Comments
+
+The default is no comment. Small functions and plain names say what the code does.
+
+Write a comment only for something the code cannot show:
+
+- a quirk of the car, the phone or a library;
+- an order of calls that must not change;
+- where a measured number comes from.
+
+Rules:
+
+1. Two lines at most. Longer explanations go to `docs/`, and the comment may name the file.
+2. No history and no test records. No dates, no "user asked", no "car-tested" or "not car-tested", no car, phone
+   or unit a change was tried on, no "was", "previously", "moved from". That is what the commit message is for.
+3. Do not retell the code. No "this function", "here we", "first ... then".
+4. No decoration: no banners, no tables, no arrows, no capitals for emphasis, no "Note:".
+5. No filler: "simply", "just", "safely", "properly", "robust", "ensure", "make sure".
+6. A file starts with the SPDX line and one line saying what the module is for.
+7. A comment after a declaration is a few words: the unit, or the lock that guards it.
+8. One-line comments start lowercase and have no full stop.
+9. A `TODO` names an issue number, or it is not written.
+
+### Examples
+
+Before:
+
+```c
+// --- stop asking the control unit when the page leaves the screen and ask again on return (see the header) ---
+bool g_weStopped = false;        // the last stop came from us (ask again only then)
+long long g_leftMs = -100000;    // when onFocus stopped the reader (under g_pageMx)
+```
+
+After:
+
+```c
+static bool stopped_by_us;
+static long long left_page_ms = -100000;  // under page_lock
+```
+
+Before:
+
+```c
+// Buttons wanted by the user (2026-11-06):
+//   first           -> the welcome page (action 21)        = the flag of the toolbar
+//   second          -> the filter's page (action 22)
+```
+
+After: the table moves to a document. The code keeps named constants and no comment.
+
+A comment worth keeping:
+
+```c
+// QNX printf drops non-ASCII bytes from the format string
+snprintf(text, sizeof text, "%.1f %s", outside, DEGREE "C");
+```
+
+## Commits
+
+- One commit is one step that makes sense on its own: one fix, one feature, one move. Unrelated changes go into
+  separate commits, even when they were made on the same day.
+- The title is a plain sentence a person would write, in English, without a full stop: "Fix the reset when shifting
+  into reverse", "Move the experiments folder to the attic branch". A prefix names the part when it helps:
+  "Gearbox: show the figures against their units".
+- No lists of unrelated changes in one title, no "and various fixes", no "groundwork", no "WIP".
+- The body is optional. When there is one, it says why, not what the diff already shows.
+- A commit builds and its tests pass, so any commit can be checked out, built or reverted on its own.
+
+## Checks
+
+`python tools/check/check_rules.py` checks what a script can see: include direction, private headers, the size
+limits, comment length, dates, test records, the banned words and /fs/ram3 paths written outside an app's own
+`apps/<app>/ram_files.h`. Its cases are in `tools/check/test_check_rules.py`.
+It catches mistakes in code written in the project's style; it is not a C preprocessor and does not try to defeat
+deliberate evasion, so review still reads every include.
+Run it before every commit. It has to report 0 problems.

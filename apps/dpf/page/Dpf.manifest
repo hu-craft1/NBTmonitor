@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<plugin>
+  <name>Dpf</name>
+  <type>App</type>
+  <file>{pluginDir}/libDpf.so</file>
+  <config>
+    <autoStart>yes</autoStart>
+    <dependencies>
+      <pluginAppConnector>
+        <type>Etch</type>
+        <id>225</id>
+        <asyncCallbacks>yes</asyncCallbacks>
+      </pluginAppConnector>
+    </dependencies>
+    <parameters>
+      <DescFile>{pluginDir}/Dpf.xml</DescFile>
+      <TextDBFile>{pluginDir}/Dpf_ALL_Texts.zip</TextDBFile>
+      <ImageDBFile>{pluginDir}/Dpf_ALL_Images.zip</ImageDBFile>
+    </parameters>
+  </config>
+</plugin>

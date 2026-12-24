@@ -1,0 +1,4 @@
+# The programs found in /bin of the head unit (QNX 6.5); test and echo are built into its shell. What is not listed,
+# such as rmdir, head, awk, sort, wc or base64, is not there.
+cat chmod cksum cmp cp cut date dd df du file find getconf grep hogs id ksh less ln ls mkdir more mount mv nice pidin
+ping rm sed slay sleep sloginfo stty su tail tar touch tr umount uname use uue waitfor

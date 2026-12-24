@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<pluginApps>
+  <pluginApp applicationType="VehicleInformation" applicationWeight="207" text="NBTmonitor">
+    <entryButton id="1" action="2" model="3"/>
+    <actions>
+      <hmiAction id="2" target="10" targetModel="5"/>
+      <raAction id="21"/>
+      <raAction id="22"/>
+      <raAction id="23"/>
+      <raAction id="24"/>
+      <raAction id="25"/>
+      <raAction id="26"/>
+      <raAction id="27"/>
+      <raAction id="28"/>
+    </actions>
+    <models>
+      <textIdModel id="3" textId="1" preinst="false"/>
+      <raDataModel id="4"/>
+      <raIntModel id="5" value="10"/>
+      <imageIdModel id="95" imageId="55305" preinst="false"/>
+      <imageIdModel id="30" imageId="55300" preinst="false"/>
+      <imageIdModel id="97" imageId="55301" preinst="false"/>
+      <imageIdModel id="98" imageId="55302" preinst="false"/>
+      <imageIdModel id="99" imageId="55303" preinst="false"/>
+      <imageIdModel id="93" imageId="55304" preinst="false"/>
+      <imageIdModel id="94" imageId="55307" preinst="false"/>
+      <imageIdModel id="92" imageId="55306" preinst="false"/>
+    </models>
+    <events>
+      <focusEvent id="20" target="10"/>
+    </events>
+    <hmiStates>
+      <toolbarHmiState id="10" textModel="4" text="Welcome">
+        <properties>
+          <property id="24" value="13"/>
+        </properties>
+        <components>
+        </components>
+        <toolbarComponents>
+          <button action="21" id="101" imageModel="95"/>
+          <button action="22" id="102" imageModel="30"/>
+          <button action="23" id="103" imageModel="97"/>
+          <button action="24" id="104" imageModel="98"/>
+          <button action="25" id="105" imageModel="99"/>
+          <button action="26" id="106" imageModel="93"/>
+          <button action="27" id="107" imageModel="94"/>
+          <button action="28" id="108" imageModel="92"/>
+        </toolbarComponents>
+      </toolbarHmiState>
+    </hmiStates>
+  </pluginApp>
+</pluginApps>

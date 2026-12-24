@@ -1,0 +1,83 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright (C) 2026 HUCraft -->
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>NBTmonitor · HUCraft</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="../assets/icon.png" alt="">
+    <div class="brand">
+      <h1>NBTmonitor</h1>
+      <p>Installer <b>HUCraft</b> <span id="build"></span></p>
+    </div>
+    <span id="link" class="pill">Neconectat</span>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="connect-title">
+      <h2 id="connect-title"><i>1</i> Conectare</h2>
+      <p>Cablul ENET în portul OBD, contactul pus.</p>
+      <form id="connect-form">
+        <label>Adresa unității
+          <span class="row">
+            <input id="host" value="169.254.199.99" autocomplete="off" spellcheck="false" required>
+            <input id="port" type="number" value="22" min="1" max="65535" aria-label="Port" required>
+          </span>
+        </label>
+        <label>Parola root
+          <input id="password" type="password" autocomplete="off">
+        </label>
+        <span class="row">
+          <button class="primary" id="connect">Conectează</button>
+          <button type="button" id="search">Caută unitatea</button>
+        </span>
+      </form>
+    </section>
+
+    <section class="card wide" aria-labelledby="app-title">
+      <h2 id="app-title"><i>2</i> Aplicația</h2>
+      <img class="preview" src="../../docs/images/dpf-monitor.png" alt="Pagina DPF din NBTmonitor">
+      <div class="state">
+        <span id="badge" class="pill">—</span>
+        <p id="detail">Conectează-te ca să vezi ce este pe unitate.</p>
+      </div>
+      <div class="row">
+        <button class="primary" id="install" data-needs="link" disabled>Instalează</button>
+        <button id="restart" data-needs="link" disabled>Repornește NBT</button>
+        <button id="logs" data-needs="link" disabled>Salvează logurile</button>
+        <button class="danger" id="remove" data-needs="link" disabled>Dezinstalează</button>
+      </div>
+      <progress id="bar" max="100" value="0" hidden></progress>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+
+  <footer>Proiect independent HUCraft, fără legătură cu BMW AG. Doar pentru NBT (iDrive 4).
+    <span>tiktok.com/@hucraftro</span></footer>
+
+  <dialog id="terms">
+    <h2>Înainte de a continua</h2>
+    <p>NBTmonitor este un program experimental, care rulează în iDrive-ul mașinii. Poate provoca reporniri, pierderea
+      unor funcții sau, în cel mai rău caz, o unitate care trebuie reparată de un specialist. Nu are nicio garanție.</p>
+    <p>Instalează doar cu mașina oprită pe loc și nu umbla la aplicație în timp ce conduci.</p>
+    <label class="check"><input type="checkbox" id="accept"> Am înțeles și îmi asum riscul</label>
+    <span class="row end"><button class="primary" id="accepted" disabled>Continuă</button></span>
+  </dialog>
+
+  <dialog id="ask">
+    <h2 id="ask-title"></h2>
+    <p id="ask-text"></p>
+    <form method="dialog" class="row end">
+      <button value="no">Renunță</button>
+      <button class="primary" value="yes" id="ask-yes">Da</button>
+    </form>
+  </dialog>
+
+  <script src="ui.js"></script>
+</body>
+</html>

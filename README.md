@@ -79,6 +79,7 @@ Fagurele din filtru se umple după încărcare și își schimbă culoarea. În 
 - **Doar pentru NBT (iDrive 4).** Nu pentru CIC (iDrive 3), NBT Evo (iDrive 5 și 6) sau EntryNav.
 - Folosit pe un **BMW F10 cu motor B47**. Motorul N47 e prevăzut în cod, dar nu a fost încercat.
 - Nu toate valorile au fost comparate cu un tester (ISTA).
+- Ștergerea codurilor de eroare nu a fost încă încercată pe mașină.
 
 Detalii despre fiecare valoare, de unde vine și ce nu este verificat: [apps/dpf/README.md](apps/dpf/README.md)
 (în engleză).

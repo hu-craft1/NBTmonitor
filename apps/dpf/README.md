@@ -76,7 +76,8 @@ there comes back.
 The adaptation values of the 8-speed automatic's clutches A to E, as ISTA lists them: the **fill pressures** in mbar
 and the **rapid fill times** in ms. They come from the gearbox control unit (EGS, address 0x18) with `22 413A` and
 `22 4140`, each five signed 16-bit figures, after the data descriptions of the ZF 8HP (`GSZFB1`, `gkeb23tu`). The page
-only reads; nothing adapts or resets the gearbox. **It was not tried on a car.** A manual gearbox has no such unit, and
+only reads; nothing adapts or resets the gearbox. On an F10 the unit answered with figures; **they were not compared with
+ISTA.** A manual gearbox has no such unit, and
 the page then shows dashes. `dpf-reader.log` keeps the first reply of each whole, or the refusal of the unit.
 
 ## Monitor
@@ -278,8 +279,7 @@ covered by the defaults.
 - **The CDS names of the doors, bonnet and trunk** come from a community list and were not confirmed on a car. The
   page's log writes what each of them sends.
 - **Reading and clearing fault codes** were not tried on a car.
-- **The gearbox values** were not tried on a car: neither that the unit answers in the default session, nor that the
-  figures match those of ISTA.
+- **The gearbox values** were not compared with those of ISTA.
 - **The moving pictures** were not tried on a head unit. It is not known how smoothly it redraws them.
 - **The regeneration status** `0x5372` and the meaning of its bit 0 are not confirmed on a car.
 - **The values of the Engine, Turbo, Injection and Battery pages** come from the B47 data descriptions and were not

@@ -1,18 +1,87 @@
 # NBTmonitor · HUCraft
 
-Diagnoză live pentru un diesel BMW, pe unitatea originală NBT (iDrive 4):
-**MENU → Vehicle information → NBTmonitor**. Pagini: Welcome, filtrul de particule (DPF), motor, turbo, injecție,
-baterie, cutie de viteze și coduri de eroare.
+**Diagnoză live pentru BMW diesel, direct pe ecranul original iDrive 4 (NBT).**
+Fără tabletă și fără adaptor OBD lăsat în mașină: paginile apar în **MENU → Vehicle information → NBTmonitor**.
 
-![Welcome](docs/images/welcome.png)
-![DPF](docs/images/dpf-monitor.png)
-![Gearbox](docs/images/gearbox.png)
+![Tur prin paginile NBTmonitor](docs/images/tour.gif)
 
-Ce arată fiecare pagină, de unde vine fiecare valoare și ce nu este încă verificat:
-[apps/dpf/README.md](apps/dpf/README.md) (în engleză).
+TikTok: [@hucraftro](https://www.tiktok.com/@hucraftro)
 
-> **Doar pentru NBT (iDrive 4).** Nu pentru CIC (iDrive 3), NBT Evo (iDrive 5 și 6) sau EntryNav. Programul doar
-> citește; singurul lucru pe care îl poate schimba este ștergerea codurilor de eroare ale motorului, după confirmare.
+## Ce face
+
+NBTmonitor adaugă în unitatea mașinii pagini de diagnoză. Valorile se citesc din calculatoarele mașinii cât timp pagina
+e pe ecran. Nu scrie setări în calculatoare și nu pornește regenerarea. Singurul lucru pe care îl șterge sunt codurile
+de eroare ale motorului, și numai după confirmare. Ca să citească, pregătește o listă temporară de valori în
+calculatorul motorului și, dacă toate valorile sunt refuzate, cere pentru scurt timp sesiunea de diagnoză extinsă.
+
+| Pagină | Ce arată |
+|---|---|
+| **Welcome** | mașina văzută de sus: uși, capotă, portbagaj, lumini, semnalizare, plafonieră și presiunea în roți |
+| **DPF** | funingine, cenușă, kilometri de la regenerare, temperatură și presiune pe filtru, încărcare, regenerare |
+| **Statistics** | numărul de regenerări, regenerări întrerupte, timp și motorină de la ultima, funingine măsurată și calculată |
+| **Engine** | temperatura, presiunea și nivelul uleiului, lichidul de răcire, motorina, turația |
+| **Turbo** | presiunea turbo și ținta ei, turația turbinei, masa de aer, temperaturile de admisie |
+| **Injection** | corecțiile pe cilindri, cantitatea injectată, consumul, presiunea pe rampă |
+| **Battery** | nivelul de încărcare, tensiunea, curentul, temperatura, alternatorul |
+| **Gearbox** | presiunile și timpii de umplere ai ambreiajelor A–E (cutie automată cu 8 trepte) |
+| **Fault codes** | codurile de eroare ale motorului, cu descriere și stare, și ștergerea lor |
+
+## Paginile
+
+Imaginile sunt randate din fișierele aplicației, cu valori de exemplu. Nu sunt fotografii de pe o mașină.
+
+### Welcome
+
+Mașina de pe ecran reacționează la mașina ta.
+
+![Welcome](docs/images/screens/welcome.png)
+
+| Farurile aprinse | Uși, capotă și portbagaj deschise |
+|---|---|
+| ![Lumini](docs/images/screens/welcome-lights.png) | ![Uși deschise](docs/images/screens/welcome-open.png) |
+
+### Filtrul de particule (DPF)
+
+Fagurele din filtru se umple după încărcare și își schimbă culoarea. În timpul regenerării pulsează.
+
+![DPF](docs/images/screens/dpf.png)
+
+| În regenerare | Statistics |
+|---|---|
+| ![Regenerare](docs/images/screens/dpf-regeneration.png) | ![Statistics](docs/images/screens/statistics.png) |
+
+### Motor, turbo, injecție, baterie
+
+| Engine | Turbo |
+|---|---|
+| ![Engine](docs/images/screens/engine.png) | ![Turbo](docs/images/screens/turbo.png) |
+
+| Injection | Battery |
+|---|---|
+| ![Injection](docs/images/screens/injection.png) | ![Battery](docs/images/screens/battery.png) |
+
+### Cutia de viteze și codurile de eroare
+
+| Gearbox | Fault codes |
+|---|---|
+| ![Gearbox](docs/images/screens/gearbox.png) | ![Fault codes](docs/images/screens/faults.png) |
+
+## Cum se folosește
+
+- Alegi pagina cu butoanele din stânga, cu rotița iDrive.
+- Pe **DPF**, apeși încă o dată pe butonul lui pentru **Statistics**.
+- Valorile apar în câteva secunde. Un `--` înseamnă că valoarea nu există sau calculatorul nu o dă.
+- Ștergerea codurilor: pe **Fault codes** apeși din nou pe buton până apare coșul (dacă sunt mai multe coduri, întâi
+  trec paginile), mai apeși o dată și ești întrebat, iar următoarea apăsare confirmă.
+
+## Compatibilitate
+
+- **Doar pentru NBT (iDrive 4).** Nu pentru CIC (iDrive 3), NBT Evo (iDrive 5 și 6) sau EntryNav.
+- Folosit pe un **BMW F10 cu motor B47**. Motorul N47 e prevăzut în cod, dar nu a fost încercat.
+- Nu toate valorile au fost comparate cu un tester (ISTA).
+
+Detalii despre fiecare valoare, de unde vine și ce nu este verificat: [apps/dpf/README.md](apps/dpf/README.md)
+(în engleză).
 
 ## Ce îți trebuie
 
@@ -23,7 +92,7 @@ Ce arată fiecare pagină, de unde vine fiecare valoare și ce nu este încă ve
 
 ## Build și instalare
 
-Toate comenzile se dau din folderul proiectului.
+Descarcă proiectul (butonul **Code → Download ZIP**), dezarhivează-l și dă comenzile din folderul lui.
 
 ```bash
 npm ci
@@ -46,11 +115,17 @@ Ca să ai installerul într-un singur fișier `build/installer/NBTmonitor-Instal
 npm run dist
 ```
 
-Dacă dai programul altcuiva, dă-i și codul sursă, cu tot cu fișierele de licență; nu poate fi vândut
-(vezi [LICENSE.md](LICENSE.md)).
+## Dacă ceva nu merge
+
+Apasă **Salvează logurile** în installer **înainte** de a reporni unitatea; la repornire logurile se șterg.
 
 ## Avertisment
 
 Proiect independent și experimental, fără legătură cu BMW AG sau Harman. Nu are nicio garanție: rulează în iDrive-ul
 mașinii și poate provoca reporniri, pierderea unor funcții sau, în cel mai rău caz, o unitate care trebuie reparată.
 Îl instalezi și îl folosești pe riscul tău. Nu umbla la el în timp ce conduci.
+
+## Licență
+
+NBTmonitor și installerul: © 2026 HUCraft. Condițiile și componentele folosite sunt în [LICENSE.md](LICENSE.md).
+Programul nu poate fi vândut; dacă îl dai mai departe, dă și codul sursă, cu tot cu fișierele de licență.

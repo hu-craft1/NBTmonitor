@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright (C) 2026 HUCraft */
+/* the pc window made to fit a phone held upright */
+body { font-size: 15px; -webkit-tap-highlight-color: transparent; }
+header { flex-wrap: wrap; gap: 8px 10px; padding: 10px 14px; }
+header img { width: 36px; height: 36px; }
+h1 { font-size: 18px; }
+h2 { font-size: 19px; }
+nav { gap: 4px; padding: 10px 10px 0; }
+nav button { flex-direction: column; gap: 3px; padding: 6px 0; font-size: 12px; }
+main { padding: 12px 10px; }
+section { padding: 18px 16px; }
+section.split { grid-template-columns: 1fr; gap: 14px; }
+label.port { width: 100%; }
+.row, form#connect-form { flex-wrap: wrap; }
+form#connect-form button { flex: 1; }
+footer { flex-direction: column; align-items: center; gap: 2px; padding: 10px; text-align: center; }
+.net { margin-top: 14px; font-size: 13.5px; }
+.net .good { color: var(--green); }
+.net .wait { color: var(--amber); }
+.net summary { color: var(--soft); cursor: pointer; }

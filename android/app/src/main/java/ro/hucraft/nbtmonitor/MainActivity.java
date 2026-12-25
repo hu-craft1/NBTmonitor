@@ -15,11 +15,12 @@ import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
     private Bridge bridge;
+    private WebView page;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        WebView page = new WebView(this);
+        page = new WebView(this);
         WebSettings settings = page.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -49,8 +50,14 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (bridge.busy()) moveTaskToBack(true);
-        else super.onBackPressed();
+        if (bridge.busy()) {
+            moveTaskToBack(true);
+            return;
+        }
+        // the page goes back to the list of scripts by itself; from the list, back closes the app
+        page.evaluateJavascript("window.hucraftBack && window.hucraftBack()", handled -> {
+            if (!"true".equals(handled)) finish();
+        });
     }
 
     @Override

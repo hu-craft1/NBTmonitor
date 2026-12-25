@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-# NBTmonitor for Android
+# HUCraft for Android
 
-The installer on a phone: the same four steps and the same page as the PC installer, without a laptop. It puts on the
-head unit the files that are packed inside the app.
+The HUCraft scripts for BMW NBT on a phone, without a laptop. The app opens on the list of scripts
+(`app/src/main/assets/phone/catalog.json`). Today the list has one, NBTmonitor, with the same four steps and the
+same page as its PC installer. It puts on the head unit the files that are packed inside the app.
 
 ## What you need
 

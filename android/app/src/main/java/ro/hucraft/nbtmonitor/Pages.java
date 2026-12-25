@@ -27,6 +27,7 @@ final class Pages extends WebViewClient {
         if (path.endsWith(".html")) return "text/html";
         if (path.endsWith(".css")) return "text/css";
         if (path.endsWith(".js")) return "text/javascript";
+        if (path.endsWith(".json")) return "application/json";
         return path.endsWith(".png") ? "image/png" : "application/octet-stream";
     }
 
@@ -35,8 +36,10 @@ final class Pages extends WebViewClient {
         String html = new String(Assets.all(page), StandardCharsets.UTF_8)
             .replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">"
                 + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">")
-            .replace("</head>", "<link rel=\"stylesheet\" href=\"phone.css\"></head>")
-            .replace("<script src=\"wizard.js\">", "<script src=\"phone.js\"></script><script src=\"wizard.js\">");
+            .replace("</head>", "<link rel=\"stylesheet\" href=\"phone/phone.css\"></head>")
+            .replace("<script src=\"wizard.js\">",
+                "<script src=\"phone/phone.js\"></script><script src=\"wizard.js\">")
+            .replace("</body>", "<script src=\"phone/hub.js\"></script></body>");
         return new ByteArrayInputStream(html.getBytes(StandardCharsets.UTF_8));
     }
 
@@ -45,8 +48,8 @@ final class Pages extends WebViewClient {
         String path = request.getUrl().getPath();
         if (HOST.equals(request.getUrl().getHost()) && path != null && path.length() > 1) {
             String name = path.substring(1);
-            // the phone's two files lie beside the assets of the installer's page
-            if (name.startsWith("installer/ui/phone.")) name = name.substring("installer/ui/".length());
+            // the phone's own files lie beside the assets of the installer's page
+            if (name.startsWith("installer/ui/phone/")) name = name.substring("installer/ui/".length());
             try {
                 InputStream data = assets.open(name);
                 if (name.endsWith("index.html")) data = adapted(data);

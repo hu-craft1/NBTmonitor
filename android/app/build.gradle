@@ -12,7 +12,7 @@ android {
     namespace 'ro.hucraft.nbtmonitor'
     compileSdk 36
     defaultConfig {
-        applicationId 'ro.hucraft.nbtmonitor'
+        applicationId 'ro.hucraft.app'
         minSdk 30
         targetSdk 35
         versionCode 1
@@ -36,6 +36,7 @@ dependencies {
 def packCarFiles = tasks.register('packCarFiles', Sync) {
     into carAssets
     from(new File(repository, 'installer/ui')) { into 'installer/ui' }
+    from(new File(repository, 'installer/assets/icon.png')) { into 'installer/assets' }
     from(new File(repository, 'docs/images/dpf-monitor.png')) { into 'docs/images' }
     from(new File(repository, 'build/payload')) { into 'payload' }
     from(repository) {
@@ -46,6 +47,15 @@ def packCarFiles = tasks.register('packCarFiles', Sync) {
     doFirst {
         if (!new File(repository, 'build/payload/payload.json').exists()) {
             throw new GradleException('Build the car files first: python tools/build/build.py')
+        }
+    }
+    // a file the page refers to and the app does not carry shows as a broken picture on the phone
+    doLast {
+        def page = new File(carAssets.get().asFile, 'installer/ui/index.html')
+        (page.text =~ /(?:src|href)="([^"]+)"/).each { found ->
+            if (!new File(page.parentFile, found[1]).exists()) {
+                throw new GradleException("The page needs ${found[1]}, which is not packed in the app.")
+            }
         }
     }
 }

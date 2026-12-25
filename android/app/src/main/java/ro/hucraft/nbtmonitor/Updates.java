@@ -18,7 +18,7 @@ import ro.hucraft.nbtmonitor.core.UserError;
 
 final class Updates {
     // newer versions are looked for in the releases of this repository, which has to be public
-    private static final String RELEASES = "https://api.github.com/repos/hu-craft1/NBTmonitor/releases?per_page=30";
+    private static final String RELEASES = "https://api.github.com/repos/hu-craft1/NBTmonitor/releases?per_page=100";
 
     private interface Task {
         void run() throws Exception;

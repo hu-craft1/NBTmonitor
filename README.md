@@ -1,6 +1,7 @@
 # NBTmonitor · HUCraft
 
-**Live diagnostics for BMW diesels, right on the factory iDrive 4 (NBT) screen.**
+**Live diagnostics for BMW diesels, right on the factory screen of the first-generation NBT (Next Big Thing).**
+Not for NBT Evo, also not NBT Evo ID4.
 No tablet and no OBD dongle left in the car: the pages live under **MENU → Vehicle information → NBTmonitor**.
 
 ![A tour through the NBTmonitor pages](docs/images/tour.gif)
@@ -85,7 +86,8 @@ The honeycomb in the filter fills up with the soot load and changes colour. It p
 
 ## Compatibility
 
-- **NBT (iDrive 4) only.** Not for CIC (iDrive 3), NBT Evo (iDrive 5 and 6) or EntryNav.
+- **First-generation NBT (Next Big Thing) only.** Not for NBT Evo, whatever its version (ID4, ID5 or ID6),
+  and not for CIC or EntryNav.
 - Used on a **BMW F10 with the B47 engine**. The N47 is provided for in the code but has not been tried.
 - Not all values have been compared with a tester (ISTA).
 - Clearing fault codes has not been tried on a car yet.
@@ -94,8 +96,8 @@ Where each value comes from and what is not verified: [apps/dpf/README.md](apps/
 
 ## Install with the .exe
 
-You need a car with the NBT unit and root SSH access to it, an ENET cable in the OBD port with the ignition on, and a
-Windows PC.
+You need a car with the first-generation NBT unit and root SSH access to it, an ENET cable in the OBD port with
+the ignition on, and a Windows PC.
 
 Run **NBTmonitor-Installer.exe**. It walks you through four steps: accept the risk and press **Start**, then
 **Connect**, **Install** and **Restart NBT**. Keep the ignition on for 2 minutes at the first start of the page.

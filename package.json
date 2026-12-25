@@ -5,7 +5,7 @@
   "private": true,
   "license": "GPL-3.0-only",
   "author": "HUCraft",
-  "description": "NBTmonitor: live diagnostics on the BMW NBT head unit, with its installer",
+  "description": "NBTmonitor: live diagnostics on the first-generation BMW NBT, with its installer",
   "main": "installer/main.js",
   "scripts": {
     "start": "electron .",

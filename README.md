@@ -138,6 +138,14 @@ An experimental project. There is no warranty of any kind: it runs inside the ca
 loss of functions or, in the worst case, a unit that needs repair. You install and use it at your own risk. Do not
 operate it while driving.
 
+## Credits
+
+Based on myNBT-iD4-Apps by Kamil Bugla (Kammelleon), https://github.com/Kammelleon
+
+NBTmonitor runs on the platform of [myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps). HUCraft changed it in
+2026 and added the diagnostic pages and the installer. The client that talks to the control units comes from
+[NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) by nanaisu, reworked by Valentin Radu and JayJay3071.
+
 ## License
 
 NBTmonitor and its installer: © 2026 HUCraft. The terms and the components used are in [LICENSE.md](LICENSE.md).

@@ -16,6 +16,7 @@ import android.widget.FrameLayout;
 public class MainActivity extends Activity {
     private Bridge bridge;
     private WebView page;
+    private Updates updates;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -29,6 +30,8 @@ public class MainActivity extends Activity {
         page.setWebViewClient(new Pages(getAssets()));
         bridge = new Bridge(this, page);
         page.addJavascriptInterface(bridge, "phone");
+        updates = new Updates(this, page, bridge.busyFlag(), bridge.scripts());
+        page.addJavascriptInterface(updates, "updates");
         FrameLayout frame = new FrameLayout(this);
         frame.addView(page);
         keepClearOfBars(frame);
@@ -62,6 +65,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        updates.close();
         if (isFinishing() && !bridge.busy()) bridge.close();
         super.onDestroy();
     }

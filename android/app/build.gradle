@@ -6,7 +6,13 @@ plugins {
 
 def repository = rootProject.projectDir.parentFile
 def carAssets = layout.buildDirectory.dir('car-assets')
-def version = new groovy.json.JsonSlurper().parse(new File(repository, 'package.json')).version
+// the app's own version: raise it for every apk that is published, or phones will not see it as newer
+def appVersion = '1.1.0'
+def numbers = appVersion.tokenize('.')*.toInteger()
+
+base {
+    archivesName = "HUCraft-${appVersion}"
+}
 
 android {
     namespace 'ro.hucraft.nbtmonitor'
@@ -15,8 +21,8 @@ android {
         applicationId 'ro.hucraft.app'
         minSdk 30
         targetSdk 35
-        versionCode 1
-        versionName version
+        versionCode numbers[0] * 10000 + numbers[1] * 100 + numbers[2]
+        versionName appVersion
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

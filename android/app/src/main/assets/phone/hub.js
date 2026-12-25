@@ -33,15 +33,13 @@
 
   const card = script => {
     const item = make('article', { className: 'card' });
+    item.dataset.script = script.name;
     const words = make('div');
-    const version = make('small', { className: 'soft' });
+    const version = make('small', { className: 'soft', textContent: 'version ' + window.updates.scriptVersion() });
     words.append(make('h3', { textContent: script.name }), make('p', { textContent: script.about }), version);
     const open = make('button', { type: 'button', className: 'main', textContent: 'Open' });
     open.addEventListener('click', () => show(false));
     item.append(make('img', { src: script.icon, alt: '' }), words, open);
-    fetch(script.files).then(answer => answer.json()).then(files => {
-      version.textContent = 'version ' + files.version;
-    });
     return item;
   };
 

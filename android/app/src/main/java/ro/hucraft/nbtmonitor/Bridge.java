@@ -27,6 +27,7 @@ final class Bridge implements Jobs.Host {
     private final Activity activity;
     private final WebView page;
     private final CarLink link;
+    private final ScriptStore scripts;
     private final Jobs jobs = new Jobs(this, Restart.ENET);
     private final ExecutorService work = Executors.newSingleThreadExecutor();
     private final ScheduledExecutorService watch = Executors.newSingleThreadScheduledExecutor();
@@ -36,11 +37,21 @@ final class Bridge implements Jobs.Host {
         this.activity = activity;
         this.page = page;
         this.link = new CarLink(activity);
+        this.scripts = new ScriptStore(activity);
         watch.scheduleWithFixedDelay(this::noticeLoss, 2, 2, TimeUnit.SECONDS);
     }
 
     boolean busy() {
         return busy.get();
+    }
+
+    ScriptStore scripts() {
+        return scripts;
+    }
+
+    // one thing at a time, an update included
+    AtomicBoolean busyFlag() {
+        return busy;
     }
 
     void close() {
@@ -102,7 +113,7 @@ final class Bridge implements Jobs.Host {
 
     @Override
     public Payload.Source payload() {
-        return Assets.payload(activity.getAssets());
+        return scripts.source();
     }
 
     @Override

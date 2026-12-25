@@ -2,7 +2,6 @@
   {
     "name": "NBTmonitor",
     "about": "DPF, engine, turbo, battery and gearbox pages in iDrive",
-    "icon": "../assets/icon.png",
-    "files": "../../payload/payload.json"
+    "icon": "../assets/icon.png"
   }
 ]

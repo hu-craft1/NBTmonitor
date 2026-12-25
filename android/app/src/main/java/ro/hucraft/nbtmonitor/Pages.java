@@ -40,7 +40,8 @@ final class Pages extends WebViewClient {
             .replace("<script src=\"wizard.js\">",
                 "<script src=\"phone/phone.js\"></script><script src=\"wizard.js\">")
             .replace("</body>",
-                "<script src=\"phone/hub.js\"></script><script src=\"phone/welcome.js\"></script></body>");
+                "<script src=\"phone/hub.js\"></script><script src=\"phone/welcome.js\"></script>"
+                    + "<script src=\"phone/update.js\"></script></body>");
         return new ByteArrayInputStream(html.getBytes(StandardCharsets.UTF_8));
     }
 

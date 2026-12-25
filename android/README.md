@@ -33,6 +33,25 @@ gradlew.bat assembleDebug
 
 The app is `android/app/build/outputs/apk/debug/app-debug.apk`.
 
+## Updates
+
+The front page has **Check for update**. It looks in this repository's GitHub releases for two kinds of files, each
+newer than what the phone has. Drafts and pre-releases are ignored, and the repository has to be public.
+
+- `HUCraft-1.2.0-release.apk`: the app itself. It is downloaded and handed to Android, which asks before installing.
+- `NBTmonitor-1.0.1.jar`: the files that go on the head unit. The app keeps them and uses them instead of the ones
+  packed inside it. No new app is needed.
+
+Both are signed with your own key, the same one for both: Android installs an app update only when it is signed like the
+app it replaces, and the app takes a script update only when it is signed like the app. Keep the key and its password
+safe; without them no update is possible.
+
+To publish a new app: raise `appVersion` in `app/build.gradle`, then in Android Studio **Build → Generate Signed App
+Bundle or APK → APK**, with your key and build type `release`, and attach the `.apk` to a new GitHub release.
+
+To publish a new NBTmonitor: raise `version` in `package.json`, build the car files (`python tools/build/build.py`),
+run `python tools/release/pack_script.py <your keystore> <key alias>` and attach the `.jar` it makes to a release.
+
 ## Tests
 
 `tests/` gives the phone's program side and the PC installer the same requests against the pretend head unit of the

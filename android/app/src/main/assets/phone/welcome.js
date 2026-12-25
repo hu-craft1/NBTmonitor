@@ -7,9 +7,11 @@
   intro.className = 'intro';
   intro.innerHTML = `<h2>Welcome to HUCraft</h2>
     <p>New pages for your BMW iDrive, installed straight from your phone. No laptop needed.</p>`;
-  // shown only in december
+  // the greeting and the snow are for december only; after that they go away by themselves
   if (new Date().getMonth() === 11) {
     intro.insertAdjacentHTML('afterbegin', '<p class="greeting">🎄 Merry Christmas!</p>');
+  } else {
+    document.getElementById('snow').hidden = true;
   }
 
   const how = document.createElement('article');

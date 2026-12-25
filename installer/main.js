@@ -34,7 +34,7 @@ async function chooseFolder() {
 }
 
 function open() {
-  window = new BrowserWindow({ width: 920, height: 740, minWidth: 780, minHeight: 660, backgroundColor: '#eef0f4',
+  window = new BrowserWindow({ width: 920, height: 740, minWidth: 780, minHeight: 700, backgroundColor: '#eef0f4',
     title: 'NBTmonitor Setup', icon: join(__dirname, 'assets', 'icon.png'), autoHideMenuBar: true,
     webPreferences: { preload: join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } });
   window.removeMenu();

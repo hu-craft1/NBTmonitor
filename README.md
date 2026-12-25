@@ -98,10 +98,14 @@ You need a car with the NBT unit and root SSH access to it, an ENET cable in the
 Windows PC.
 
 Run **NBTmonitor-Installer.exe**. It walks you through four steps: accept the risk and press **Start**, then
-**Connect**, **Install** and **Restart NBT**. Keep the ignition on for 2 minutes at the first start of the page. **Uninstall** removes it; after that, restart the unit and connect again so
-that the files are deleted.
+**Connect**, **Install** and **Restart NBT**. Keep the ignition on for 2 minutes at the first start of the page.
+**Uninstall** removes it; after that, restart the unit and connect again so that the files are deleted.
 
-![The installer](docs/images/installer.png)
+![The installer in four steps: Safety, Connect, Install, Restart](docs/images/installer.png)
+
+And because it is Christmas, the **Let it snow** button does what it says:
+
+![The installer with snow](docs/images/installer-snow.png)
 
 If something does not work, press **Save logs** **before** restarting the unit: a restart deletes the logs.
 
@@ -138,15 +142,8 @@ An experimental project. There is no warranty of any kind: it runs inside the ca
 loss of functions or, in the worst case, a unit that needs repair. You install and use it at your own risk. Do not
 operate it while driving.
 
-## Credits
-
-Based on myNBT-iD4-Apps by Kamil Bugla (Kammelleon), https://github.com/Kammelleon
-
-NBTmonitor runs on the platform of [myNBT-iD4-Apps](https://github.com/Kammelleon/myNBT-iD4-Apps). HUCraft changed it in
-2026 and added the diagnostic pages and the installer. The client that talks to the control units comes from
-[NBT-AAD](https://github.com/Sq00ky/Supra-iDrive6-Android-Auto) by nanaisu, reworked by Valentin Radu and JayJay3071.
-
 ## License
 
-NBTmonitor and its installer: © 2026 HUCraft. The terms and the components used are in [LICENSE.md](LICENSE.md).
+NBTmonitor and its installer: © 2026 HUCraft. The terms are in [LICENSE.md](LICENSE.md); the authors
+and components used are in [docs/NOTICE.md](docs/NOTICE.md).
 It may not be sold; if you pass it on, pass on the source code too, with all license files.

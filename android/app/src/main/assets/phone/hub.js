@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 HUCraft
 // the front page of the app: the list of hucraft scripts; opening one shows its installer
-(() => {
+{
   const make = (tag, properties) => Object.assign(document.createElement(tag), properties);
   const header = document.querySelector('header');
   const brand = header.querySelector('.brand');
@@ -11,7 +11,8 @@
   brand.before(front);
 
   const home = make('div', { id: 'home' });
-  home.append(make('h2', { textContent: 'Scripts' }));
+  const scripts = make('div', { id: 'scripts' });
+  home.append(make('h2', { textContent: 'Scripts' }), scripts);
   const back = make('button', { id: 'back', type: 'button', className: 'quiet', textContent: '‹ All scripts' });
   document.querySelector('main').prepend(back, home);
 
@@ -45,5 +46,5 @@
   };
 
   show(true);
-  fetch('phone/catalog.json').then(answer => answer.json()).then(list => home.append(...list.map(card)));
-})();
+  fetch('phone/catalog.json').then(answer => answer.json()).then(list => scripts.append(...list.map(card)));
+}

@@ -70,7 +70,7 @@ The honeycomb in the filter fills up with the soot load and changes colour. It p
 |---|---|
 | ![Injection](docs/images/screens/injection.png) | ![Battery](docs/images/screens/battery.png) |
 
-With **6 cylinders** picked in **Option > NBTmonitor Settings**, the Injection page shows six injectors:
+With **6 cylinders** picked in **Option > NBTmonitor Settings > Injection**, the Injection page shows six injectors:
 
 ![Injection with six cylinders](docs/images/screens/injection-six.png)
 
@@ -84,9 +84,10 @@ With **6 cylinders** picked in **Option > NBTmonitor Settings**, the Injection p
 
 - Pick a page with the buttons on the left, using the iDrive controller.
 - On **DPF**, press its button once more for **Statistics**.
-- A six-cylinder engine: press **Option** on the iDrive controller, then **NBTmonitor Settings**, and pick
-  **6 cylinders**. The Injection page then shows six injectors. The choice is kept on the head unit.
-- The same menu has **Animations**: untick it to have the engine, the turbocharger and the filter drawn still.
+- A six-cylinder engine: press **Option** on the iDrive controller, then **NBTmonitor Settings**, **Injection**,
+  and pick **6 cylinders**. The Injection page then shows six injectors. The choice is kept on the head unit.
+- **NBTmonitor Settings** also has **Animations**: pick **Off** to have the engine, the turbocharger and the
+  filter drawn still.
 - Values appear within a few seconds. A `--` means there is no value or the control unit does not give it.
 - Clearing fault codes: on **Fault codes**, press the button again until the bin shows (with many codes the next ones
   come first), press once more to be asked, and the next press confirms.

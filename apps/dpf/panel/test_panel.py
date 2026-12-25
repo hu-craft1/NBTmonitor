@@ -30,13 +30,19 @@ IMAGES = sorted(IMAGES + EXTRAS)
 
 
 def check_settings(tree):
-    # OPTION > Settings: radio buttons for four and six cylinders and for the animations, on a state of the page's
+    # OPTION > NBTmonitor Settings: Injection and Animations, each a state with two radio buttons
     assert [b.get("action") for b in tree.findall(".//toolbarHmiState/optionComponents/button")] == ["901"]
-    assert tree.find(".//hmiAction[@id='901']").get("target") == "903"
-    state = tree.find(".//hmiState[@id='903']")
-    radios = state.findall("components/radiobutton")
-    assert [(r.get("action"), r.get("model")) for r in radios] == [("908", "911"), ("909", "912"), ("910", "913")]
-    assert state.get("parentId") == "10" and tree.find(".//focusEvent[@target='903']") is not None
+    targets = {a.get("id"): a.get("target") for a in tree.findall(".//actions/hmiAction")}
+    states = {s.get("id"): s for s in tree.findall(".//hmiStates/hmiState")}
+    menu = states[targets["901"]]
+    entries = menu.findall("components/button")
+    assert menu.get("parentId") == "10" and [e.get("text") for e in entries] == ["Injection", "Animations"]
+    submenus = [states[targets[e.get("action")]] for e in entries]
+    assert [s.get("parentId") for s in submenus] == [menu.get("id")] * 2
+    radios = [r for s in submenus for r in s.findall("components/radiobutton")]
+    assert [(r.get("action"), r.get("model")) for r in radios] == [(str(930 + i), str(934 + i)) for i in range(4)]
+    assert [r.get("text") for r in radios] == ["4 cylinders", "6 cylinders", "On", "Off"]
+    assert [e.get("target") for e in tree.findall(".//focusEvent")[1:]] == [s.get("id") for s in submenus]
 
 
 def check_layout(tree, images, flag):

@@ -22,16 +22,14 @@ public:
     const char* program() const { return DPF_PROGRAM; }
     unsigned pages() const { return dpf_page::page_count; }
     const char* title() const { return dpf_page::title(page_); }
-    // OPTION > Settings: four cylinders, six cylinders and the animations
-    unsigned boxes() const { return 3; }
+    // OPTION > NBTmonitor Settings: two radio buttons for each bit of the setting, four or six cylinders
+    // under Injection, the drawings on or off under Animations
+    unsigned boxes() const { return 4; }
     unsigned setting() const { return settings_; }
-    bool ticked(unsigned setting, unsigned box) const {
-        if (box == 2) return !(setting & dpf_page::no_animations);
-        return (box == 1) == ((setting & dpf_page::six_cylinders) != 0);
-    }
+    bool ticked(unsigned setting, unsigned box) const { return ((setting >> box / 2) & 1) == box % 2; }
     unsigned pressed(unsigned setting, unsigned box) const {
-        if (box == 2) return setting ^ dpf_page::no_animations;
-        return box ? setting | dpf_page::six_cylinders : setting & ~unsigned(dpf_page::six_cylinders);
+        const unsigned bit = 1u << box / 2;
+        return box % 2 ? setting | bit : setting & ~bit;
     }
     void choose(unsigned setting) { settings_ = setting; }
     bool store(unsigned setting) const { return dpf_page::save_settings(DPF_SETTINGS, setting); }

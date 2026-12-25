@@ -6,10 +6,10 @@ namespace sport_page {
 void Page::configureSettings() {
     if (!screen_.boxes()) return;
     const bmw::FocusHandler buttons[max_boxes] = {{this, &Page::option<0>}, {this, &Page::option<1>},
-                                                  {this, &Page::option<2>}};
+                                                  {this, &Page::option<2>}, {this, &Page::option<3>}};
     for (unsigned i = 0; i < screen_.boxes() && i < max_boxes; ++i) addHandler(settings_action + i, buttons[i]);
     const bmw::FocusHandler opened = {this, settingsFocus};
-    addHandler(settings_state, 1, opened);
+    for (unsigned i = 0; i < screen_.boxes() && i < max_boxes; i += 2) addHandler(settings_state + i / 2, 1, opened);
 }
 
 // the radio buttons are checkboxes underneath: a press may untick a ticked one, so all are sent again

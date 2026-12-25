@@ -7,8 +7,9 @@
 
 namespace sport_page {
 enum { max_images = 60, max_feeds = 8, max_texts = 32, text_bytes = 80 };
-// OPTION > Settings of a description: its state, and the actions and tick models of its radio buttons
-enum { settings_state = 903, settings_action = 908, settings_tick = 911, max_boxes = 3 };
+// OPTION > Settings of a description: its radio buttons come two to a state, the states counted from
+// settings_state on, and each button has an action and a tick model
+enum { settings_state = 920, settings_action = 930, settings_tick = 934, max_boxes = 4 };
 
 struct Feed {
     const char* property;

@@ -53,27 +53,31 @@ inline void turns() {
     assert(picture >= 0 && figure >= 0 && picture < figure);
 }
 
-// Animations is one box, ticked until pressed: without it the turbo stands still, and it turns again after
+// the submenu of one setting opens: all its radio buttons are sent
+static void submenu(unsigned i) { assert(bmw::settings[i].function(bmw::settings[i].object, bmw::Parcel(true))); }
+
+// Animations > Off: the turbo stands still, and On turns it again
 static void animations() {
     open(dpf_page::turbo_page);
-    assert(bmw::settings.function(bmw::settings.object, bmw::Parcel(true)) && bmw::ticks[2] == 1);
-    press(bmw::options[2]);
-    assert(bmw::ticks[2] == 0 && bmw::ticks[0] == 1 && bmw::ticks[1] == 0);
+    submenu(1);
+    assert(bmw::ticks[2] == 1 && bmw::ticks[3] == 0);
+    press(bmw::options[3]);
+    assert(bmw::ticks[2] == 0 && bmw::ticks[3] == 1 && bmw::ticks[0] == 1 && bmw::ticks[1] == 0);
     assert(dpf_page::load_settings(DPF_SETTINGS) == dpf_page::no_animations);
     for (unsigned beat = 0; beat < 12; ++beat) {
         bmw::dispatch();
         assert(bmw::models[dpf_page::moving] == dpf_page::charges);
     }
     press(bmw::options[2]);
-    assert(bmw::ticks[2] == 1 && dpf_page::load_settings(DPF_SETTINGS) == 0);
+    assert(bmw::ticks[2] == 1 && bmw::ticks[3] == 0 && dpf_page::load_settings(DPF_SETTINGS) == 0);
 }
 
-// OPTION > Settings: six cylinders are ticked, kept and drawn, and four again
+// Injection > 6 cylinders are ticked, kept and drawn, and 4 again
 static void settings() {
     animations();
     open(dpf_page::injection_page);
     assert(bmw::models[dpf_page::picture] == dpf_page::pictures + 3);
-    assert(bmw::settings.function(bmw::settings.object, bmw::Parcel(true)));
+    submenu(0);
     assert(bmw::ticks[0] == 1 && bmw::ticks[1] == 0);
     press(bmw::options[1]);
     assert(bmw::ticks[0] == 0 && bmw::ticks[1] == 1 && bmw::ticks[2] == 1);

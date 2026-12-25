@@ -62,6 +62,7 @@ public:
     void setProperty(unsigned component, unsigned property, const Parcel& value);
     bool updateModel(unsigned model, const ImageID& image);
     bool updateModel(unsigned model, const char* text);
+    bool updateModel(unsigned model, bool value);
     bool updateModel(unsigned model, const BasicString<unsigned short>& text);
     void cdsGetPropertyAsync(BasicString<char>& property, const CdsDelegate& handler);
     void cdsAddPropertyChangedEventHandler(BasicString<char>& property, unsigned interval_ms,

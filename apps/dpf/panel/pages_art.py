@@ -10,6 +10,7 @@ from scene import monitor, CAPTION, LINE
 from shapes import fewer_shades, outlined, K
 import battery_icons as power
 import gearbox_art as gearbox
+import injector_art as injectors
 import page_icons as icons
 from icons import gauge, thermometer
 
@@ -34,12 +35,11 @@ PAGES = (*CARDS, "gearbox")
 # wide cards whose value has no tenths: the further cell holds a plain digit and the unit moves up to it
 CLOSE = {"engine": (0, 1), "turbo": (0, 1), "battery": (1,)}
 SLOT, SIZE = (272, 0), (480, 298)  # the place of a picture on the page and its size
-CENTRES = {"engine": (512, 103), "turbo": (505, 102), "injectors": (512, 116), "battery": (519, 101),
+CENTRES = {"engine": (512, 103), "turbo": (505, 102), "injectors": injectors.CENTRE, "battery": (519, 101),
            "gearbox": (512, 170)}
 SCALES = {"engine": 0.78, "turbo": 0.76}  # these two are drawn smaller, to end above the value under them
 UNIT_AT = (497, 250)  # right of the three cells of the value under the picture
 VALUES = {"engine": (DEGREES, 30, "Oil"), "turbo": ("bar", 30, "Boost"), "battery": ("%", 36, "Charge")}
-TIPS = (374, 461, 548, 636)  # the middle of each cylinder's box, under its injector
 # the corners of the battery's window, clockwise from the top left, and the slot of its filling
 WINDOW = ((468.2, 112.8), (627.1, 99.2), (626.3, 146.2), (468.8, 161.8))
 CHARGE_AT, CHARGE_SIZE = (468, 99), (160, 64)
@@ -69,9 +69,11 @@ def blank_picture():
     return Image.new("RGBA", SIZE)
 
 
-def picture(page, render=None):
+def picture(page, render=None, cylinders=4):
     image = blank_picture()
     render = render or Image.open(HERE / f"{page}.png").convert("RGBA")
+    if page == "injectors":
+        render = injectors.row(render, cylinders)
     if page in SCALES:
         smaller = tuple(round(side*SCALES[page]) for side in render.size)
         render = render.resize(smaller, Image.Resampling.LANCZOS)
@@ -81,8 +83,8 @@ def picture(page, render=None):
     if page in VALUES:
         after_value(image, (UNIT_AT[0] - SLOT[0], UNIT_AT[1] - SLOT[1]), *VALUES[page])
     if page == "injectors":
-        for number, x in enumerate(TIPS, 1):
-            image.alpha_composite(outlined(80, 62, 8, LINE), (x - 40 - SLOT[0], 227 - SLOT[1]))
+        for number, x in enumerate(injectors.boxes(cylinders), 1):
+            image.alpha_composite(outlined(72, 62, 8, LINE), (x - 36 - SLOT[0], 227 - SLOT[1]))
             text(image, x, 248, f"Cyl. {number}", 21, CAPTION, "Medium", "ms", 0)
     return fewer_shades(image, 20, 10)
 

@@ -42,6 +42,13 @@ private:
         return press(*static_cast<Page*>(object), page);
     }
     static bool press(Page&, unsigned page);
+    template<unsigned i> static bool option(void* object, const bmw::Parcel&) {
+        return static_cast<Page*>(object)->take(i);
+    }
+    static bool settingsFocus(void*, const bmw::Parcel&);
+    void configureSettings();
+    void tickSettings();
+    bool take(unsigned);
     void retitle();
     void relabel();
     void unlabel(bool gone_only = false);

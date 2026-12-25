@@ -31,7 +31,7 @@ inline void Session::listed(Samples& out, long long now_ms) {
                 open_ = true;
                 rounds_ = 0;
             }
-        derive(*table_, out);
+        derive(*table_, out, cylinders_);
     }
     if (whole) metric_ = (metric_ + 1) % dpf::metric_count;
 }

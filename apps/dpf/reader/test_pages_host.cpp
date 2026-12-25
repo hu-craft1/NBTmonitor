@@ -61,9 +61,26 @@ void testScales() {
     const std::vector<uint8_t> volts = reply(table.at[dpf::voltage], 33600);
     assert(decode(table.at[dpf::voltage], &volts[0], volts.size(), out) == kValue && out.value == 144);
 }
+
+// six cylinders inject half as much again as four, and the reader knows which from what the page asks
+void testFlow() {
+    const dpf::mask_t quantity = dpf::bit(dpf::inj_quantity), fifth = dpf::bit(dpf::corr_5);
+    assert(cylinders(quantity | fifth, 4) == 6 && cylinders(quantity, 6) == 4 && cylinders(fifth, 6) == 6);
+    Table table = direct();
+    assert(table.at[dpf::corr_5].did == 0x5595 && table.at[dpf::corr_6].did == 0x5596);
+    Samples out;
+    out.at[dpf::rpm].stamp_ms = out.at[dpf::inj_quantity].stamp_ms = 1000;
+    out.at[dpf::rpm].value = 800;
+    out.at[dpf::inj_quantity].value = 80;
+    derive(table, out, 4);
+    assert(out.at[dpf::fuel_flow].value == 9);
+    derive(table, out, 6);
+    assert(out.at[dpf::fuel_flow].value == 14);
+}
 }
 
 int main() {
+    testFlow();
     testWidth();
     testRefusedPage();
     testNothingYet();

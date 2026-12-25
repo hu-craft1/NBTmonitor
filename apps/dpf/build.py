@@ -25,7 +25,7 @@ PROGRAMS = ("nbt_sport", "nbt_dpf")
 
 def page(args, stage):
     shared = ROOT / "platform/sport-page"
-    files = ("page.cpp", "visit.cpp", "subscriptions.cpp", "tick.cpp")
+    files = ("page.cpp", "visit.cpp", "subscriptions.cpp", "tick.cpp", "settings.cpp")
     sources = [HERE / "page/entry.cpp", *(shared / f for f in files)]
     library = stage / f"lib{NAME}.so"
     nm, providers = build_library(args, library, sources)
@@ -34,7 +34,8 @@ def page(args, stage):
     shutil.copyfile(HERE / f"page/{NAME}.manifest", stage / f"{NAME}.manifest")
     with ZipFile(stage / f"{NAME}_ALL_Texts.zip", "w", ZIP_DEFLATED) as texts:
         for language in LANGUAGES:
-            texts.writestr(language + ".txt", f"100000={language}\n1=NBTmonitor\n2=Welcome\n")
+            settings = "90=Settings\n91=Cylinders\n92=4 cylinders\n93=6 cylinders\n"  # OPTION > Settings
+            texts.writestr(language + ".txt", f"100000={language}\n1=NBTmonitor\n2=Welcome\n{settings}")
 
 
 def dpf_program(binary):

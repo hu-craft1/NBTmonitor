@@ -3,7 +3,7 @@
 # Sport page
 
 Use `apps/dpf` as an example. Build `page/entry.cpp` with this folder's
-`page.cpp`, `visit.cpp`, `subscriptions.cpp` and `tick.cpp`. Export `pluginAppInfo` with
+`page.cpp`, `visit.cpp`, `subscriptions.cpp`, `tick.cpp` and `settings.cpp`. Export `pluginAppInfo` with
 `sport_page::create<YourScreen>` and `sport_page::destroy`. Give the app its own manifest, connector id,
 library, install directory, `page/template.xml` and text and image archives. Keep state 10, focus event 20
 and refresh action 21 (a screen can take the press by overriding `Screen::flag`; `apps/dpf` switches tabs with it). Define `sport_page::files` with `SPORT_PAGE_FILES` and the app's `ram_files.h`

@@ -8,9 +8,9 @@ import gearbox_art as gearbox
 import scene
 
 HEIGHT, INSET = 42, 16  # a Classic label and the space it leaves left of its text
-ROWS = (48, 100, 152, 204, 256)
+ROWS = (48, 100, 152, 204)
 # the first model of each column of the fault table, where it starts on the page and its width
-COLUMNS = ((200, 40, 810), (205, 860, 150))
+COLUMNS = ((200, 40, 810), (204, 860, 150))
 STATISTICS_WIDTH = 344  # what the split screen has right of the row names
 
 
@@ -19,13 +19,13 @@ def places():
     for first, x, width in COLUMNS:
         for row, top in enumerate(ROWS):
             yield first + row, (x + 4 - INSET, top + 8 + 1, width), split_screen.HIDDEN
-    yield 210, (40 + 4 - INSET, 315, 900), split_screen.HIDDEN
-    for model, (x, split_x, top) in enumerate(gearbox.figures(), 211):
+    yield 208, (40 + 4 - INSET, 263, 900), split_screen.HIDDEN  # under the last row
+    for model, (x, split_x, top) in enumerate(gearbox.figures(), 209):
         yield model, (x + 4 - INSET, top + 8, gearbox.ROOM + INSET), split_x + 4 - INSET
     full, split = scene.VALUES_AT
     for row in range(len(scene.ROWS)):
         top = scene.ROW_TOP + scene.ROW_STEP*row
-        yield 221 + row, (full + 4 - INSET, top + 8, STATISTICS_WIDTH), split + 4 - INSET
+        yield 219 + row, (full + 4 - INSET, top + 8, STATISTICS_WIDTH), split + 4 - INSET
 
 
 def add(tree):

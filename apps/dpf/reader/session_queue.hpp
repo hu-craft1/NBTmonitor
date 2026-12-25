@@ -16,7 +16,7 @@ inline dpf::mask_t Session::narrow(dpf::mask_t wanted) {
 }
 
 inline bool Session::queue(dpf::mask_t mask, long long now_ms) {
-    if (mask > dpf::all_metrics) fail(kLocal, "bad-demand");
+    cylinders_ = cylinders(mask, cylinders_);
     mask = tyres_.rested(mask, dpf::tyre_metrics, now_ms);
     mask = lamp_.rested(gears_.rested(mask, dpf::clutch_metrics, now_ms), now_ms);
     if (now_ms < slow_ms_) mask &= ~(dpf::bit(dpf::fault_count) | dpf::clutch_metrics);

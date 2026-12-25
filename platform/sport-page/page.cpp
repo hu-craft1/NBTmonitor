@@ -14,9 +14,8 @@ Page::Page(bmw::IDispatcher& d, const char* name, const bmw::Bundle& params, con
       wakeup_(wake, this), proofClock_(proofDue, this), notice_(*this, note), install_(installed()),
       routes_(), routeCount_(builtins), permission_(), samples_(),
       focused_(false), shown_(false), pending_(false), closing_(false), started_(false), failed_(false),
-      hasImage_(false),
-      subscribed_(false), proofDone_(present(files.proven)), drawn_(present(files.displayed)), trial_(false),
-      imagePending_(false), visitPending_(false),
+      hasImage_(false), subscribed_(false), proofDone_(present(files.proven)), drawn_(present(files.displayed)),
+      trial_(false), imagePending_(false), visitPending_(false),
       screen_(screen), titled_(0), timing_(screen.timing()), readings_(screen.readings()), images_(), texts_(),
       written_(0), icon_(0), writes_(0),
       seen_(0), timer_(0), queued_(0), live_(0), blankTries_(0), guardTries_(0),
@@ -35,6 +34,7 @@ Page::Page(bmw::IDispatcher& d, const char* name, const bmw::Bundle& params, con
         {this, &Page::choose<5>}, {this, &Page::choose<6>}, {this, &Page::choose<7>}};
     for (unsigned page = 1; page < screen.pages() && page < max_pages; ++page)
         addHandler(flag_action + page, buttons[page - 1]);
+    configureSettings();
 }
 
 // Classic timestamps even post(0) with wall time. One spare slot can pass a

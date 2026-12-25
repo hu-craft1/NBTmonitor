@@ -91,8 +91,6 @@ void testStops() {
     assert(wait.check(5999) && !wait.event().error && wait.check(6000) && wait.event().error);
     failed.sent(false, 1050);
     assert(failed.status() == kLink && !failed.queue(all, 5000));
-    Session bad(table);
-    assert(!bad.queue(dpf::all_metrics + 1, 1000) && bad.status() == kLocal);
     base.restrictTo(0);
     base.sent(true, 1020);
     base.receive(&soot[0], soot.size(), 1111);

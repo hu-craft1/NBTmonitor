@@ -13,6 +13,7 @@ import car_art
 import honeycomb
 import icons
 import indexed
+import injector_art as injectors
 import labels
 import motion_art as motion
 import notice_art as notices
@@ -110,6 +111,7 @@ class Panel(SportPanel):
                          icons.toolbar_battery()])
         self.add(55400, [art.backdrop(page, split) for page in art.PAGES for split in (False, True)])
         self.add(55410, [art.blank_picture(), *(art.picture(page) for page in art.PAGES)])
+        self.add(55416, [art.picture("injectors", cylinders=6)])
         self.pad(55420, art.charges(), MOVING_SLOT, art.MOVING_AT)
         self.pad(55440, motion.soot(), MOVING_SLOT, art.MOVING_AT)
         self.pad(55444, motion.burn(), MOVING_SLOT, art.MOVING_AT)
@@ -163,7 +165,7 @@ class Panel(SportPanel):
             self.place(SOOT_PERCENT[0] + i, 56400 + 6*i, *big_slot(i)[:2])
         for group in monitor(False)[1]:
             self.group(*group)
-        for model, x in enumerate(art.TIPS, 61):
+        for model, x in enumerate(injectors.BOXES, 61):
             self.place(model, 55601, x - parts.CORRECTION[0]//2, 253)
         self.beside_split_screen()
         labels.add(self.tree)

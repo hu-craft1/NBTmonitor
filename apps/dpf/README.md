@@ -9,6 +9,9 @@ button with the iDrive controller and press it. The DPF page has two tabs, **Mon
 Monitor tab shows Statistics, and pressing it again goes back. The app opens on Welcome, and coming back to it from
 Vehicle information shows the page picked last. Back returns to Vehicle information.
 
+**Option > Settings** chooses how many cylinders the engine has, four (the default) or six, for the Injection page.
+The choice is kept in the app's folder (`cylinders`) and survives a reinstall.
+
 ![The Welcome page](../../docs/images/welcome.png)
 ![The Monitor tab](../../docs/images/dpf-monitor.png)
 ![The Statistics tab](../../docs/images/dpf-statistics.png)
@@ -59,8 +62,8 @@ the car's own display and a gauge when you set the tyres.
 
 ![Fault codes](../../docs/images/faults.png)
 
-The codes stored in the engine control unit (DDE), five at a time; pressing the Fault codes button again shows the next
-five. **Active** means the fault is there now, **Stored** that it was confirmed, **Pending** neither. About 90 common
+The codes stored in the engine control unit (DDE), four at a time; pressing the Fault codes button again shows the next
+four. **Active** means the fault is there now, **Stored** that it was confirmed, **Pending** neither. About 90 common
 codes of the B47 and N47 have a short English text; the others say so, and their number can be looked up.
 
 Clearing takes the same button. After the last codes, the next press turns its triangle into a **bin**. A press on the
@@ -120,18 +123,22 @@ value starts empty.
 ![Engine](../../docs/images/engine.png)
 ![Turbo](../../docs/images/turbo.png)
 ![Injection](../../docs/images/injection.png)
+![Injection with six cylinders](../../docs/images/injection-six.png)
 ![Battery](../../docs/images/battery.png)
 
 | Page | Under the picture | Left cards | Right cards |
 |---|---|---|---|
 | Engine | oil temperature, °C | coolant and fuel temperature, engine speed | oil pressure and its target, oil level |
 | Turbo | boost, bar | boost target, turbo speed, air mass | intake and charge air temperature, ambient pressure |
-| Injection | four cylinder corrections, mg | injected quantity, l/h, rail pressure | fuel temperature, l/100km, rail target |
+| Injection | four or six cylinder corrections, mg | injected quantity, l/h, rail pressure | fuel temperature, l/100km, rail target |
 | Battery | state of charge, % | voltage, battery temperature, current | alternator current, DDE voltage, outside temperature |
 
 Boost and its target are shown above the ambient pressure (above 1013 mbar while the ambient pressure is unknown), and
 never below 0. A cylinder correction is green up to 2.5 mg either way and amber beyond. The colours are a reading aid
 chosen for the picture, not a limit of BMW or of the control unit.
+
+With six cylinders the page asks cylinders 5 and 6 too (`22 5595`, `22 5596`, after `22 5591` to `5594` for the first
+four, as BMW's description of the N57 numbers them), and the fuel consumption in l/h is worked out for six.
 
 iDrive draws the first 60 components of a page, texts counted like images, and silently leaves out the rest. The page has
 exactly 60: the figures of Statistics, Gearbox and Fault codes are texts in iDrive's own font, over the lines of the
@@ -284,6 +291,8 @@ covered by the defaults.
 - **The regeneration status** `0x5372` and the meaning of its bit 0 are not confirmed on a car.
 - **The values of the Engine, Turbo, Injection and Battery pages** come from the B47 data descriptions and were not
   compared with another tool.
+- **Six cylinders** were not tried on a car: neither the Option menu on a head unit, nor the answers of an N57 to
+  `22 5595` and `22 5596`.
 - **The identifiers are from the BMW data descriptions, not from a car.** Whether your control unit answers them is only
   known once it has. Check `/fs/ram3/dpf-reader.log` after opening the page: it names, for each value, the identifier
   that gave the first reading and the ones the control unit refused. `nbt_dpf start build=29` shows which reader ran.

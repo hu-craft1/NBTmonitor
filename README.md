@@ -31,7 +31,7 @@ if every value is refused, briefly asks for the extended diagnostic session.
 | **Statistics** | regenerations, interrupted ones, time and fuel since the last one, measured and modelled soot |
 | **Engine** | oil temperature, pressure and level, coolant, fuel temperature, engine speed |
 | **Turbo** | boost pressure and its target, turbine speed, air mass, intake temperatures |
-| **Injection** | cylinder corrections, injected quantity, fuel consumption, rail pressure |
+| **Injection** | the corrections of 4 or 6 cylinders, injected quantity, fuel consumption, rail pressure |
 | **Battery** | state of charge, voltage, current, temperature, alternator |
 | **Gearbox** | fill pressures and rapid fill times of clutches A to E (8-speed automatic) |
 | **Fault codes** | the engine's stored fault codes with description and status, and clearing them |
@@ -70,6 +70,10 @@ The honeycomb in the filter fills up with the soot load and changes colour. It p
 |---|---|
 | ![Injection](docs/images/screens/injection.png) | ![Battery](docs/images/screens/battery.png) |
 
+With **6 cylinders** picked in **Option > Settings**, the Injection page shows six injectors:
+
+![Injection with six cylinders](docs/images/screens/injection-six.png)
+
 ### Gearbox and fault codes
 
 | Gearbox | Fault codes |
@@ -80,6 +84,8 @@ The honeycomb in the filter fills up with the soot load and changes colour. It p
 
 - Pick a page with the buttons on the left, using the iDrive controller.
 - On **DPF**, press its button once more for **Statistics**.
+- A six-cylinder engine: press **Option** on the iDrive controller, then **Settings**, and pick **6 cylinders**. The
+  Injection page then shows six injectors. The choice is kept on the head unit.
 - Values appear within a few seconds. A `--` means there is no value or the control unit does not give it.
 - Clearing fault codes: on **Fault codes**, press the button again until the bin shows (with many codes the next ones
   come first), press once more to be asked, and the next press confirms.
@@ -89,6 +95,7 @@ The honeycomb in the filter fills up with the soot load and changes colour. It p
 - **First-generation NBT (Next Big Thing) only.** Not for NBT Evo, whatever its version (ID4, ID5 or ID6),
   and not for CIC or EntryNav.
 - Used on a **BMW F10 with the B47 engine**. The N47 is provided for in the code but has not been tried.
+- Six cylinders (N57, B57) have not been tried on a car.
 - Not all values have been compared with a tester (ISTA).
 - Clearing fault codes has not been tried on a car yet.
 

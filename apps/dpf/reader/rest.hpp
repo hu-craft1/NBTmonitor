@@ -34,14 +34,20 @@ inline void store_clutches(Samples& out, unsigned first, const Reading& reading,
     }
 }
 
+// six when the page asks for cylinder 5, as only one set to six does; kept while the quantity is not asked
+inline unsigned cylinders(dpf::mask_t mask, unsigned last) {
+    if (!(mask & dpf::bit(dpf::inj_quantity))) return last;
+    return mask & dpf::bit(dpf::corr_5) ? 6 : 4;
+}
+
 // the fuel flow in tenths of a litre an hour from the speed and the injected quantity of one cylinder in tenths
-// of a milligram: four cylinders, each every second turn, and 835 grams of diesel to the litre
-inline void derive(const Table& table, Samples& out) {
+// of a milligram: each cylinder every second turn, and 835 grams of diesel to the litre
+inline void derive(const Table& table, Samples& out, unsigned cylinders) {
     const dpf::Sample &speed = out.at[dpf::rpm], &quantity = out.at[dpf::inj_quantity];
     if (table.at[dpf::fuel_flow].did || !speed.stamp_ms || !quantity.stamp_ms) return;
     const long long tenths = (long long)speed.value * (quantity.value > 0 ? quantity.value : 0);
     out.at[dpf::fuel_flow].stamp_ms = quantity.stamp_ms;
-    out.at[dpf::fuel_flow].value = int((tenths * 120 + 417500) / 835000);
+    out.at[dpf::fuel_flow].value = int((tenths * 30 * cylinders + 417500) / 835000);
 }
 }
 #endif

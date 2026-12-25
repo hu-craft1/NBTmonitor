@@ -22,6 +22,8 @@ namespace bmw {
 class IDispatcher {};
 class Bundle {};
 static FocusHandler focus, refresh, choices[7];
+static FocusHandler settings, options[2];
+static int ticks[2] = {-1, -1};  // the radio buttons as sent last
 static char title[64];
 static char labels[258][sport_page::text_bytes];
 static std::atomic<Runnable*> queue(0);
@@ -45,6 +47,7 @@ bool PluginApp::start() { return true; }
 void PluginApp::stop() {}
 void PluginApp::addHandler(unsigned state, unsigned, const FocusHandler& handler) {
     if (state == 10) focus = handler;
+    if (state == sport_page::settings_state) settings = handler;
 }
 void PluginApp::post(Runnable* task, unsigned delay_ms) {
     // A wall clock jump would strand any delayed refresh in the BMW queue.
@@ -117,6 +120,12 @@ bool PluginApp::updateModel(unsigned model, const ImageID&) {
 void PluginApp::addHandler(unsigned action, const FocusHandler& button) {
     if (action == 21) refresh = button;
     if (action >= 22 && action <= 28) choices[action - 22] = button;
+    if (action == 908 || action == 909) options[action - 908] = button;
+}
+bool PluginApp::updateModel(unsigned model, bool value) {
+    assert(model == 911 || model == 912);
+    ticks[model - 911] = value;
+    return true;
 }
 bool PluginApp::updateModel(unsigned model, const char* text) {
     order[ordered++ % 1024] = model;

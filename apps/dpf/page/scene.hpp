@@ -11,7 +11,9 @@ struct Scene {
     bool cabin;               // the body unit says the interior light is on
     unsigned turns;           // indicators lit in this beat: bit 0 left, bit 1 right
     unsigned dialog;
-    Scene() : doors(0), lights(false), hood(false), boot(false), cabin(false), turns(0), dialog(no_dialog) {}
+    unsigned cylinders;  // of the engine, as the driver set it
+    Scene() : doors(0), lights(false), hood(false), boot(false), cabin(false), turns(0), dialog(no_dialog),
+              cylinders(4) {}
 };
 
 // tenths of a bar: low under 1.8 bar, or 0.4 bar and more under the highest wheel

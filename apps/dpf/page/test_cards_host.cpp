@@ -64,10 +64,26 @@ static void injection() {
     const unsigned d = monitor_digits;
     assert(id(m, soot_cells + 2) == d + 16 && id(m, soot_cells) == d + 8 && id(m, soot_cells + 1) == d + 1);
     assert(id(m, ash_cells + 2) == d + 21 && id(m, ash_cells) == d + 9 && id(m, ash_cells + 1) == d + 9);
-    assert(id(m, corr_cells) == corr_values + 87 && id(m, corr_cells + 1) == corr_values + 64);
-    assert(id(m, corr_cells + 2) == corr_above && id(m, corr_cells + 3) == corr_dash);
+    // four cylinders use the four boxes in the middle of the six
+    assert(id(m, corr_cells) == corr_blank && id(m, corr_cells + 5) == corr_blank);
+    assert(id(m, corr_cells + 1) == corr_values + 87 && id(m, corr_cells + 2) == corr_values + 64);
+    assert(id(m, corr_cells + 3) == corr_above && id(m, corr_cells + 4) == corr_dash);
+    assert(id(m, picture) == pictures + 3);
     assert(correction(-400) == corr_values && correction(400) == corr_values + corr_count - 1);
     assert(correction(-401) == corr_below && id(m, percent) == big_digits + 11);
+}
+
+static void six() {
+    const int figures[][2] = {{dpf::corr_1, 35}, {dpf::corr_5, -80}, {dpf::corr_6, -401}};
+    Scene scene;
+    scene.cylinders = 6;
+    const Models m(record(figures, 3), injection_page, monitor, 0, scene);
+    assert(id(m, picture) == pictures_six);
+    assert(id(m, corr_cells) == corr_values + 87 && id(m, corr_cells + 4) == corr_values + 64);
+    assert(id(m, corr_cells + 1) == corr_dash && id(m, corr_cells + 5) == corr_below);
+    // the other pages stay as they are with six
+    assert(id(Models(Values(), engine_page, monitor, 0, scene), corr_cells) == corr_blank);
+    assert(id(Models(Values(), engine_page, monitor, 0, scene), picture) == pictures + 1);
 }
 
 static void battery() {
@@ -89,6 +105,7 @@ int main() {
     engine();
     turbo();
     injection();
+    six();
     battery();
     unlink("dpf-cards-record");
     puts("DPF page cards passed");

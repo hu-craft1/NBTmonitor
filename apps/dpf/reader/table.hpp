@@ -79,6 +79,9 @@ struct Table {
             {"corr_2", 0x5592, 2, false, 0.30517578, -10000, -2000, 2000, {0, 0}},
             {"corr_3", 0x5593, 2, false, 0.30517578, -10000, -2000, 2000, {0, 0}},
             {"corr_4", 0x5594, 2, false, 0.30517578, -10000, -2000, 2000, {0, 0}},
+            // cylinders 5 and 6: N57, asked only when the page is set to six
+            {"corr_5", 0x5595, 2, false, 0.30517578, -10000, -2000, 2000, {0, 0}},
+            {"corr_6", 0x5596, 2, false, 0.30517578, -10000, -2000, 2000, {0, 0}},
             // battery: voltages in tenths of a volt
             {"voltage", 0x428D, 2, false, 0.0025, 60, 0, 200, {0, 0}},
             {"voltage_dde", 0x4200, 2, false, 0.00389105, 0, 0, 200, {0, 0}},

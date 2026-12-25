@@ -131,7 +131,7 @@ inline bool Session::take(Samples& out, long long now_ms) {
     } else {
         if (!drop_) {
             store(out);
-            derive(*table_, out);
+            derive(*table_, out, cylinders_);
         }
         // the fault codes and the gearbox's adaptation change slowly: they wait before they are asked again
         const bool clutches = metric_ == dpf::rapid_a && out.at[dpf::fill_a].stamp_ms;

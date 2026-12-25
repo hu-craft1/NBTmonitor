@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include "apps/dpf/page/test_page_host.hpp"
 #include "platform/sport-page/page.cpp"
+#include "platform/sport-page/settings.cpp"
 #include "platform/sport-page/visit.cpp"
 #include "platform/sport-page/subscriptions.cpp"
 #include "platform/sport-page/tick.cpp"
@@ -130,13 +131,14 @@ int main() {
     others();
     codes();
     turns();
+    settings();
     // the page picked last is shown again on the next visit
     bmw::setFocus(false);
     bmw::title[0] = 0;
     bmw::setFocus(true);
     bmw::dispatch();
     bmw::dispatch();
-    assert(shows(dpf_page::faults_backdrop, "Fault Codes") && programs == 2);
+    assert(shows(dpf_page::page_backdrops + 4, "Injection") && programs == 2);
     welcome(screen);
     hazards();
     page.close();

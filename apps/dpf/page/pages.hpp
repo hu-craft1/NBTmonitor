@@ -39,7 +39,7 @@ inline unsigned correction(int hundredths) {
 }
 
 // ids is indexed by slot - backdrop
-inline void page_values(unsigned* ids, const Values& v, unsigned page) {
+inline void page_values(unsigned* ids, const Values& v, unsigned page, unsigned cylinders = 4) {
     for (unsigned i = 0; i < 6; ++i) {
         const Shown& s = page_cards[page - engine_page][i];
         digits(ids + cards[i].slot - backdrop, cards[i], number(v, s), v.has(s.metric));
@@ -49,9 +49,9 @@ inline void page_values(unsigned* ids, const Values& v, unsigned page) {
     const Shown& m = middle[page - engine_page];
     if (m.metric != dpf::metric_count) digits(ids + percent - backdrop, centre, number(v, m), v.has(m.metric));
     if (page == injection_page)
-        for (unsigned i = 0; i < 4; ++i) {
-            const unsigned metric = dpf::corr_1 + i;
-            ids[corr_cells - backdrop + i] = v.has(metric) ? correction(v.value(metric)) : unsigned(corr_dash);
+        for (unsigned i = 0; i < cylinders; ++i) {
+            const unsigned metric = dpf::corr_1 + i, box = (corr_boxes - cylinders) / 2 + i;
+            ids[corr_cells - backdrop + box] = v.has(metric) ? correction(v.value(metric)) : unsigned(corr_dash);
         }
     if (page == battery_page && v.has(dpf::battery_soc)) {
         const int soc = v.value(dpf::battery_soc);

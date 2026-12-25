@@ -21,7 +21,7 @@ inline const char* title(unsigned page) {
 }
 
 // only the values of the page shown are asked for, so each comes back soon
-inline dpf::mask_t wanted_metrics(unsigned page, unsigned tab) {
+inline dpf::mask_t wanted_metrics(unsigned page, unsigned tab, unsigned cylinders = 4) {
     using namespace dpf;
     const mask_t filter = bit(soot) | bit(ash) | bit(since_km) | bit(filter_temp) | bit(pressure_diff) |
                           bit(interval_km) | bit(regen_wanted) | bit(regen_locked) | bit(regen_status);
@@ -37,7 +37,8 @@ inline dpf::mask_t wanted_metrics(unsigned page, unsigned tab) {
                bit(charge_temp) | bit(ambient);
     if (page == injection_page)
         return bit(rpm) | bit(inj_quantity) | bit(fuel_flow) | bit(rail) | bit(fuel_temp) | bit(avg_consumption) |
-               bit(rail_target) | bit(corr_1) | bit(corr_2) | bit(corr_3) | bit(corr_4);
+               bit(rail_target) | bit(corr_1) | bit(corr_2) | bit(corr_3) | bit(corr_4) |
+               (cylinders == 6 ? bit(corr_5) | bit(corr_6) : mask_t(0));
     if (page == battery_page)
         return bit(voltage) | bit(voltage_dde) | bit(current) | bit(battery_temp) | bit(alternator) |
                bit(outside_temp) | bit(battery_soc);
@@ -85,9 +86,10 @@ public:
     }
 
     // the reader works while this line is fresh and reads the metrics in its mask
-    void demand(uint64_t ms, unsigned page, unsigned tab, const char* path = RAM3_DPF_DEMAND) const {
+    void demand(uint64_t ms, unsigned page, unsigned tab, const char* path = RAM3_DPF_DEMAND,
+                unsigned cylinders = 4) const {
         char line[48], temporary[96];
-        const int size = dpf::format_demand(line, sizeof line, ms, wanted_metrics(page, tab));
+        const int size = dpf::format_demand(line, sizeof line, ms, wanted_metrics(page, tab, cylinders));
         if (size <= 0 || snprintf(temporary, sizeof temporary, "%s.new", path) >= int(sizeof temporary)) return;
         const int fd = open(temporary, O_WRONLY | O_CREAT | O_TRUNC, 0644);
         if (fd < 0) return;

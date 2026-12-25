@@ -8,6 +8,7 @@ static uint64_t testTime() { return simulated_ms; }
 }
 #define now_ms testTime
 #include "platform/sport-page/page.cpp"
+#include "platform/sport-page/settings.cpp"
 #include "platform/sport-page/visit.cpp"
 #include "platform/sport-page/subscriptions.cpp"
 #include "platform/sport-page/tick.cpp"

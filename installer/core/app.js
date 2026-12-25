@@ -13,7 +13,9 @@ const FILES = [LIBRARY, 'Dpf.xml', 'Dpf_ALL_Texts.zip', 'Dpf_ALL_Images.zip', 'n
 const PROGRAMS = [LIBRARY, 'nbt_sport', 'nbt_dpf'];
 // marks written by the startup guard of the page
 const FLAGS = ['armed', 'attempt', 'disabled', 'proven', 'displayed', 'active'];
-const EVERY_FILE = [...FILES, ...FLAGS].flatMap(name => [name, name + '.tmp']);
+// what the page keeps itself: the choice of OPTION > Settings
+const SETTINGS = ['cylinders'];
+const EVERY_FILE = [...FILES, ...FLAGS, ...SETTINGS].flatMap(name => [name, name + '.tmp']);
 
 const PAGE_LOG = '/fs/ram3/dpf-page.log';
 const LOGS = [PAGE_LOG, '/fs/ram3/dpf-reader.log'];

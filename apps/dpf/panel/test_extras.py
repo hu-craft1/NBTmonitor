@@ -46,11 +46,11 @@ def check_buttons(tree, models, flag):
     for model, image in BUTTONS:
         assert models.pop(model) == (56892 if flag and model == 30 else image), model
     state = tree.find(".//toolbarHmiState")
-    buttons = [(int(b.get("action")), int(b.get("imageModel"))) for b in state.findall(".//button")]
+    buttons = [(int(b.get("action")), int(b.get("imageModel"))) for b in state.findall("toolbarComponents/button")]
     assert buttons == [(21 + i, model) for i, (model, _) in enumerate(BUTTONS)]
     labels = state.findall("components/label")
     assert [int(label.get("model")) for label in labels] == sorted(int(label.get("model")) for label in labels)
-    assert {int(label.get("model")) for label in labels} == set(range(200, 227))
+    assert {int(label.get("model")) for label in labels} == set(range(200, 225))
     for label in labels:
         assert tree.find(f".//raDataModel[@id='{label.get('model')}']") is not None
         size = {p.get("id"): p.get("value") for p in label.iter("property")}
@@ -58,7 +58,7 @@ def check_buttons(tree, models, flag):
         assert 0 <= x <= 1024 - width + 16 and 8 <= y <= 382 - height, label.get("model")
         beside = [int(a.get("value")) for a in label.iter("assignment") if a.get("conditionValue") == "1"]
         # the fault table is hidden beside the split screen, the other figures move with their page
-        if int(label.get("model")) < 211:
+        if int(label.get("model")) < 209:
             assert beside == [split_screen.HIDDEN]
         else:
             assert len(beside) <= 1 and (not beside or beside[0] + width <= split_screen.WIDTH + 16)

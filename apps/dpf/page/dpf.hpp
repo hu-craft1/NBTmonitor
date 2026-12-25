@@ -5,6 +5,7 @@
 #include "apps/dpf/home.h"
 #include "apps/dpf/page/actions.hpp"
 #include "apps/dpf/page/car.hpp"
+#include "apps/dpf/page/cylinders.hpp"
 #include "apps/dpf/page/models.hpp"
 #include "apps/dpf/page/texts.hpp"
 #include "platform/sport-page/sport-page.hpp"
@@ -13,13 +14,19 @@ namespace sport_page {
 class Dpf : public Screen {
 public:
     Dpf() : page_(dpf_page::welcome_page), tab_(dpf_page::monitor), beat_(0), rows_(0), since_ms_(0), now_ms_(0),
-            shown_ms_(0), values_(), last_(), faults_(), last_faults_(), car_(), actions_(), texts_() {}
+            shown_ms_(0), cylinders_(dpf_page::load_cylinders(DPF_CYLINDERS)), values_(), last_(), faults_(),
+            last_faults_(), car_(), actions_(), texts_() {}
     unsigned first() const { return dpf_page::Models::start; }
     unsigned count() const { return dpf_page::Models::size; }
     unsigned readings() const { return 0; }
     const char* program() const { return DPF_PROGRAM; }
     unsigned pages() const { return dpf_page::page_count; }
     const char* title() const { return dpf_page::title(page_); }
+    // OPTION > Settings: four or six cylinders
+    unsigned choices() const { return 2; }
+    unsigned choice() const { return cylinders_ == 6; }
+    void choose(unsigned i) { cylinders_ = i ? 6 : 4; }
+    bool store(unsigned i) const { return dpf_page::save_cylinders(DPF_CYLINDERS, i ? 6 : 4); }
     const Feed* feed(unsigned i) const {
         static const Feed feeds[dpf_page::Car::feeds] = {
             {"controls.lights", 200, 2000, false}, {"controls.headlights", 200, 2000, false},
@@ -60,7 +67,7 @@ public:
         if (!shown_ms_) shown_ms_ = ms;
         now_ms_ = ms;
         values_.read(ms);
-        values_.demand(ms, page_, tab_);
+        values_.demand(ms, page_, tab_, RAM3_DPF_DEMAND, cylinders_);
         if (page_ == dpf_page::faults_page) faults_ = dpf_page::read_faults(since_ms_, ms);
         if (faults_.stamp_ms) last_faults_ = faults_;
         if (page_ == dpf_page::faults_page) actions_.step(ms, faults_);
@@ -113,10 +120,12 @@ private:
         scene.turns = car_.lit(now_ms_);
         scene.cabin = values_.has(dpf::cabin_light) && values_.value(dpf::cabin_light) != 0;
         scene.dialog = actions_.dialog();
+        scene.cylinders = cylinders_;
         return scene;
     }
     unsigned page_, tab_, beat_, rows_;
     uint64_t since_ms_, now_ms_, shown_ms_;  // shown_ms_: when this page came up, 0 until the first look after it
+    unsigned cylinders_;  // of the engine: four or six
     dpf_page::Values values_;
     dpf::Sample last_[dpf::metric_count];  // the last reading of each value, kept from one visit to the next
     dpf::Faults faults_, last_faults_;

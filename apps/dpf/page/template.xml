@@ -13,6 +13,9 @@
       <raAction id="26"/>
       <raAction id="27"/>
       <raAction id="28"/>
+      <hmiAction id="901" target="903"/>
+      <raAction id="908"/>
+      <raAction id="909"/>
     </actions>
     <models>
       <textIdModel id="3" textId="1" preinst="false"/>
@@ -26,9 +29,16 @@
       <imageIdModel id="93" imageId="55304" preinst="false"/>
       <imageIdModel id="94" imageId="55307" preinst="false"/>
       <imageIdModel id="92" imageId="55306" preinst="false"/>
+      <textIdModel id="902" textId="90" preinst="false"/>
+      <textIdModel id="904" textId="91" preinst="false"/>
+      <raBoolModel id="911"/>
+      <raBoolModel id="912"/>
+      <textIdModel id="914" textId="92" preinst="false"/>
+      <textIdModel id="915" textId="93" preinst="false"/>
     </models>
     <events>
       <focusEvent id="20" target="10"/>
+      <focusEvent id="917" target="903"/>
     </events>
     <hmiStates>
       <toolbarHmiState id="10" textModel="4" text="Welcome">
@@ -47,7 +57,16 @@
           <button action="27" id="107" imageModel="94"/>
           <button action="28" id="108" imageModel="92"/>
         </toolbarComponents>
+        <optionComponents>
+          <button id="900" action="901" model="902" text="Settings"/>
+        </optionComponents>
       </toolbarHmiState>
+      <hmiState id="903" parentId="10" textModel="904" text="Cylinders">
+        <components>
+          <radiobutton id="905" action="908" model="911" textModel="914" text="4 cylinders"/>
+          <radiobutton id="906" action="909" model="912" textModel="915" text="6 cylinders"/>
+        </components>
+      </hmiState>
     </hmiStates>
   </pluginApp>
 </pluginApps>

@@ -61,7 +61,7 @@ struct Models : sport_page::ImageSet<backdrop, last_slot> {
     // the picture and the cylinder corrections belong to the other pages
     void nothingExtra() {
         at(picture) = pictures;
-        for (unsigned i = 0; i < 4; ++i) at(corr_cells + i) = corr_blank;
+        for (unsigned i = 0; i < corr_boxes; ++i) at(corr_cells + i) = corr_blank;
     }
 
     // the welcome page, the fault codes, the four pages with cards and the gearbox, whose figures are texts
@@ -74,8 +74,9 @@ struct Models : sport_page::ImageSet<backdrop, last_slot> {
         } else {
             at(backdrop) = page_backdrops + 2 * (page - engine_page);
             at(split_backdrop) = page_backdrops + 2 * (page - engine_page) + 1;
-            at(picture) = pictures + page - engine_page + 1;
-            if (page != gearbox_page) page_values(ids, v, page);
+            at(picture) = page == injection_page && scene.cylinders == 6 ? unsigned(pictures_six)
+                                                                       : pictures + page - engine_page + 1;
+            if (page != gearbox_page) page_values(ids, v, page, scene.cylinders);
         }
     }
 

@@ -68,7 +68,7 @@ static void blankAndButtons() {
     sport_page::Dpf screen;
     unsigned empty[64], ids[64];
     screen.blank(empty);
-    assert(screen.first() == 32 && screen.count() == 33 && !screen.readings() && screen.program());
+    assert(screen.first() == 32 && screen.count() == 35 && !screen.readings() && screen.program());
     assert(id(empty, backdrop) == welcome_backdrop && id(empty, split_backdrop) == welcome_split);
     assert(id(empty, moving) == tyre_pictures && id(empty, picture) == tyre_pictures + tyre_block);
     assert(id(empty, load) == tyre_pictures + 2*tyre_block && id(empty, photo) == tyre_pictures + 3*tyre_block);

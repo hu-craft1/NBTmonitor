@@ -11,7 +11,7 @@ SLOT, SIZE = (272, 0), (480, 298)  # the picture's slot on the page
 LINE = "#6b7480"
 # where the columns of the table start, and the top of its rows
 COLUMNS = (40, 200, 860)
-ROWS = (48, 100, 152, 204, 256)
+ROWS = (48, 100, 152, 204)
 
 
 def faults_backdrop(split):

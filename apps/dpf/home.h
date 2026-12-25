@@ -5,4 +5,7 @@
 #define DPF_HOME "/var/opt/hmi/data/rw/Plugins/Dpf"
 #define DPF_PROGRAM DPF_HOME "/nbt_dpf"
 #define DPF_TABLE DPF_HOME "/dids.cfg"
+#ifndef DPF_CYLINDERS
+#define DPF_CYLINDERS DPF_HOME "/cylinders"  // OPTION > Settings
+#endif
 #endif

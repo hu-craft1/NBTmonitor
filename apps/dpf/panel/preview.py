@@ -100,6 +100,7 @@ def main(folder, images):
     for page in ("engine", "turbo", "injection", "battery"):
         compose(panel, models(binary, folder, page)).save(images / f"{page}.png")
         compose(panel, models(binary, folder, page), True).save(images / f"{page}-split.png")
+    compose(panel, models(binary, folder, "injection-six")).save(images / "injection-six.png")
     for split in (False, True):
         name = "gearbox-split" if split else "gearbox"
         chosen, words = models(binary, folder, "gearbox"), texts(binary, folder, "gearbox")

@@ -28,10 +28,10 @@ static void table() {
     assert(!texts.at(entry_texts + 2 - entry_texts)[0] && strstr(texts.at(count_text - entry_texts), "2 fault codes"));
     texts.compose(faults_page, scene, list(0, 100), 0);
     assert(!strcmp(texts.at(count_text - entry_texts), "No fault codes in the engine control unit"));
-    // seven codes: the button again shows the last two, and then the first five
+    // seven codes: the button again shows the last three, and then the first four
     texts.compose(faults_page, scene, list(7, 100), 1);
-    assert(!strncmp(texts.at(entry_texts - entry_texts), "245705   ", 9));
-    assert(!texts.at(entry_texts + 2 - entry_texts)[0]);
+    assert(!strncmp(texts.at(entry_texts - entry_texts), "245704   ", 9));
+    assert(texts.at(entry_texts + 2 - entry_texts)[0] && !texts.at(entry_texts + 3 - entry_texts)[0]);
     assert(strstr(texts.at(count_text - entry_texts), "page 2 of 2"));
     texts.compose(faults_page, scene, list(7, 100), 2);
     assert(!strncmp(texts.at(entry_texts - entry_texts), "245700   ", 9));

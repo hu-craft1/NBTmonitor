@@ -16,9 +16,9 @@ public:
         : table_(&table), metric_(0), refused_(0), step_(kWakes), rounds_(0), errors_(0), choice_(), phase_(kReady),
           status_(kOk), received_(false), sending_(false), drop_(false), skip_(false), retry_(false),
           waking_(false), answered_(false), sample_(), reply_ms_(0), due_ms_(0), deadline_ms_(0), started_ms_(0),
-          pause_ms_(0), again_ms_(0), slow_ms_(0), survey_(kSurveys), surveying_(false), turn_(false), open_(false),
-          clear_(false), clearing_(false), unlocking_(false), spent_(false), listing_(false), tyres_(), gears_(),
-          lamp_(), list_() {}
+          pause_ms_(0), again_ms_(0), slow_ms_(0), survey_(kSurveys), cylinders_(4), surveying_(false), turn_(false),
+          open_(false), clear_(false), clearing_(false), unlocking_(false), spent_(false), listing_(false), tyres_(),
+          gears_(), lamp_(), list_() {}
 
     // ask the values of survey.hpp too, between those of the page
     void survey(bool wanted) { survey_ = wanted ? 0 : unsigned(kSurveys); }
@@ -60,7 +60,6 @@ public:
 
     // a clearing goes on when the page is left
     void restrictTo(dpf::mask_t mask) {
-        if (mask > dpf::all_metrics) fail(kLocal, "bad-demand");
         const dpf::mask_t own = (unlocking_ ? dpf::value_metrics : 0) |
                                 (listing_ ? dpf::value_metrics : dpf::bit(metric_));
         if (clearing_ || (waking_ || surveying_ ? mask != 0 : (mask & own) != 0)) return;
@@ -129,6 +128,7 @@ private:
     long long reply_ms_, due_ms_, deadline_ms_, started_ms_, pause_ms_, again_ms_;
     long long slow_ms_;  // until then the fault codes and the gearbox are not asked
     unsigned survey_;  // the next value of the survey, kSurveys when there is none
+    unsigned cylinders_;  // of the engine, as the page is set: for the fuel flow
     bool surveying_, turn_, open_;  // turn_: the last read was a value; open_: a locked value has answered
     bool clear_, clearing_;         // a clearing is asked for, or is the request that is out
     bool unlocking_, spent_;        // only the monitor's six are asked; three wake rounds brought nothing

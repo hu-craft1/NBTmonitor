@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // the age and visit rules of the readings and the demand line for the diagnostic program
+#include "apps/dpf/page/cylinders.hpp"
 #include "apps/dpf/page/values.hpp"
 #include <assert.h>
 #include <stdlib.h>
@@ -99,18 +100,41 @@ static void demands() {
     dpf::mask_t every = first | second | welcome;
     for (unsigned page = engine_page; page < page_count; ++page) {
         assert(!(wanted_metrics(page, monitor) & dpf::dpf_metrics));
-        every |= wanted_metrics(page, monitor);
+        every |= wanted_metrics(page, monitor, 6);
     }
+    // cylinders five and six are asked only of an engine set to six
+    const dpf::mask_t high = dpf::bit(dpf::corr_5) | dpf::bit(dpf::corr_6);
+    assert(!(wanted_metrics(injection_page, monitor) & high));
+    assert(wanted_metrics(injection_page, monitor, 6) == (wanted_metrics(injection_page, monitor) | high));
     assert(every == dpf::all_metrics);
     Values().demand(5200, battery_page, monitor, path);
     file = fopen(path, "r");
     assert(file && fgets(line, sizeof line, file));
     fclose(file);
     assert(dpf::parse_demand(line, ms, mask) && mask == wanted_metrics(battery_page, monitor));
+    Values().demand(5300, injection_page, monitor, path, 6);
+    file = fopen(path, "r");
+    assert(file && fgets(line, sizeof line, file));
+    fclose(file);
+    assert(dpf::parse_demand(line, ms, mask) && mask == wanted_metrics(injection_page, monitor, 6));
+    unlink(path);
+}
+
+static void kept() {
+    const char* path = "dpf-test-cylinders";
+    unlink(path);
+    assert(load_cylinders(path) == 4);
+    assert(save_cylinders(path, 6) && load_cylinders(path) == 6);
+    assert(save_cylinders(path, 4) && load_cylinders(path) == 4);
+    FILE* file = fopen(path, "w");
+    assert(file && fputs("8\n", file) >= 0 && !fclose(file));
+    assert(load_cylinders(path) == 4 && !save_cylinders("missing/cylinders", 6));
+    assert(access("dpf-test-cylinders.tmp", F_OK) != 0);
     unlink(path);
 }
 
 int main() {
+    kept();
     ages();
     recalls();
     demands();

@@ -20,13 +20,23 @@ import honeycomb
 import pages_art
 import preview
 
-SLOTS = range(32, 65)
+SLOTS = range(32, 67)
 PNGS = {}
 IMAGES = [*range(55000, 55004), 55010, 55011, *range(55020, 55031), 55040, *range(55100, 55123),
           *range(55130, 55153), 55300, *range(55301, 55305),
-          *range(55400, 55410), *range(55410, 55416), *range(55420, 55431), *range(55440, 55454), *range(55500, 55521),
+          *range(55400, 55410), *range(55410, 55417), *range(55420, 55431), *range(55440, 55454), *range(55500, 55521),
           *range(55530, 55540), *range(55600, 55604), *range(55610, 55771)]
 IMAGES = sorted(IMAGES + EXTRAS)
+
+
+def check_settings(tree):
+    # OPTION > Settings: a radio button for four cylinders and one for six, on a state of the page's
+    assert [b.get("action") for b in tree.findall(".//toolbarHmiState/optionComponents/button")] == ["901"]
+    assert tree.find(".//hmiAction[@id='901']").get("target") == "903"
+    state = tree.find(".//hmiState[@id='903']")
+    radios = state.findall("components/radiobutton")
+    assert [(r.get("action"), r.get("model")) for r in radios] == [("908", "911"), ("909", "912")]
+    assert state.get("parentId") == "10" and tree.find(".//focusEvent[@target='903']") is not None
 
 
 def check_layout(tree, images, flag):
@@ -40,6 +50,7 @@ def check_layout(tree, images, flag):
     assert len(states[0].findall("components/*")) <= 60  # iDrive draws no more
     assert states[0].get("textModel") == "4" and tree.find(".//raDataModel[@id='4']") is not None
     assert set(models) == set(SLOTS)
+    check_settings(tree)
     beside = check_places(tree, models, images)
     # the picture, the centre value and the corrections have no room beside the split screen
     assert beside == {33, *range(39, 59)}, sorted(beside)
@@ -69,8 +80,8 @@ def check_images(images):
 # the engine, turbo, injection, battery and gearbox pages: backdrops, pictures, window, glyphs and corrections
 def check_pages(images):
     assert all(images[i].size == ((1024, 374) if i % 2 == 0 else (690, 374)) for i in range(55400, 55410))
-    assert not images[55410].getbbox() and all(images[i].getbbox() for i in range(55411, 55416))
-    assert len({images[i].size for i in range(55410, 55416)}) == 1
+    assert not images[55410].getbbox() and all(images[i].getbbox() for i in range(55411, 55417))
+    assert len({images[i].size for i in range(55410, 55417)}) == 1
     assert not images[55420].getbbox() and all(images[i].getbbox() for i in range(55421, 55431))
     assert all(images[i].size == images[55130].size for i in range(55500, 55511))
     assert all(images[i].size == images[55142].size for i in range(55511, 55521))

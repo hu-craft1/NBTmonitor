@@ -106,9 +106,10 @@ void testRecords() {
     uint64_t ms;
     dpf::mask_t mask;
     assert(dpf::parse_demand("D1 1500 32767\n", ms, mask) && ms == 1500 && mask == 32767);
-    assert(dpf::parse_demand("D1 5 4611686018427387903\n", ms, mask) && mask == dpf::all_metrics);
-    const char* worse[] = {"D1 0 1\n", "D1 5 0\n", "D1 5 4611686018427387904\n", "D1 5 1", "D1 5 01\n", "D1 5 1\n ",
-                           "S2 5 1\n"};
+    // all 64 bits are metrics, so the largest number a mask holds is all of them
+    assert(dpf::parse_demand("D1 5 18446744073709551615\n", ms, mask) && mask == dpf::all_metrics);
+    const char* worse[] = {"D1 0 1\n", "D1 5 0\n", "D1 5 18446744073709551616\n", "D1 5 1", "D1 5 01\n",
+                           "D1 5 1\n ", "S2 5 1\n"};
     for (unsigned i = 0; i < sizeof worse / sizeof *worse; ++i) assert(!dpf::parse_demand(worse[i], ms, mask));
 }
 }

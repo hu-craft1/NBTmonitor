@@ -25,8 +25,10 @@ cd android
 ```
 
 ```bash
-gradle assembleDebug
+gradlew.bat assembleDebug
 ```
+
+(`./gradlew assembleDebug` on Linux and macOS; or open the `android` folder in Android Studio and press Run.)
 
 The app is `android/app/build/outputs/apk/debug/app-debug.apk`.
 

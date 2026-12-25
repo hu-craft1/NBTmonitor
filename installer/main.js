@@ -34,8 +34,8 @@ async function chooseFolder() {
 }
 
 function open() {
-  window = new BrowserWindow({ width: 1040, height: 760, minWidth: 860, minHeight: 620, backgroundColor: '#10141b',
-    title: 'NBTmonitor · HUCraft', icon: join(__dirname, 'assets', 'icon.png'), autoHideMenuBar: true,
+  window = new BrowserWindow({ width: 920, height: 740, minWidth: 780, minHeight: 660, backgroundColor: '#eef0f4',
+    title: 'NBTmonitor Setup', icon: join(__dirname, 'assets', 'icon.png'), autoHideMenuBar: true,
     webPreferences: { preload: join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true } });
   window.removeMenu();
   // the window shows only its own page

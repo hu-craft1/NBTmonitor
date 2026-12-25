@@ -5,79 +5,88 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
-  <title>NBTmonitor · HUCraft</title>
+  <title>NBTmonitor Setup</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <img src="../assets/icon.png" alt="">
-    <div class="brand">
-      <h1>NBTmonitor</h1>
-      <p>Installer <b>HUCraft</b> <span id="build"></span></p>
-    </div>
+    <div class="brand"><h1>NBTmonitor</h1><p>Setup by <b>HUCraft</b> <span id="build"></span></p></div>
+    <button type="button" id="snow" class="quiet" aria-pressed="false">❄ Let it snow</button>
     <span id="link" class="pill">Not connected</span>
   </header>
 
+  <nav aria-label="Steps">
+    <button type="button" data-step="safety"><i>1</i>Safety</button>
+    <button type="button" data-step="connect"><i>2</i>Connect</button>
+    <button type="button" data-step="install"><i>3</i>Install</button>
+    <button type="button" data-step="restart"><i>4</i>Restart</button>
+  </nav>
+
   <main>
-    <section class="card" aria-labelledby="connect-title">
-      <h2 id="connect-title"><i>1</i> Connect</h2>
-      <p>ENET cable in the OBD port, ignition on.</p>
+    <section data-page="safety" class="split">
+      <div>
+        <h2>Before you start</h2>
+        <ul>
+          <li>ENET cable in the OBD port</li>
+          <li>Ignition on, car standing still</li>
+          <li>NBT (iDrive 4) with root SSH access</li>
+        </ul>
+        <p class="soft">NBTmonitor is experimental software that runs inside the car's iDrive. It can cause restarts,
+          loss of functions or, in the worst case, a unit that a specialist has to repair. There is no warranty of any
+          kind. Do not operate the app while driving.</p>
+        <label class="check"><input type="checkbox" id="accept"> I understand and accept the risk</label>
+        <button type="button" class="main" id="start">Start</button>
+      </div>
+      <img src="../../docs/images/dpf-monitor.png" alt="The DPF page of NBTmonitor">
+    </section>
+
+    <section data-page="connect" hidden>
+      <h2>Connect to the head unit</h2>
       <form id="connect-form">
-        <label>Head unit address
-          <span class="row">
-            <input id="host" value="169.254.199.99" autocomplete="off" spellcheck="false" required>
-            <input id="port" type="number" value="22" min="1" max="65535" aria-label="Port" required>
-          </span>
-        </label>
-        <label>Root password
-          <input id="password" type="password" autocomplete="off">
-        </label>
-        <span class="row">
-          <button class="primary" id="connect">Connect</button>
-          <button type="button" id="search">Find the unit</button>
-        </span>
+        <label class="grow">Address
+          <input id="host" value="169.254.199.99" autocomplete="off" spellcheck="false" required></label>
+        <label class="port">Port <input id="port" type="number" value="22" min="1" max="65535" required></label>
+        <label class="whole">Root password <input id="password" type="password" autocomplete="off"></label>
+        <button class="main" id="connect">Connect</button>
+        <button type="button" id="search">Find it for me</button>
       </form>
     </section>
 
-    <section class="card wide" aria-labelledby="app-title">
-      <h2 id="app-title"><i>2</i> App</h2>
-      <img class="preview" src="../../docs/images/dpf-monitor.png" alt="The DPF page of NBTmonitor">
-      <div class="state">
-        <span id="badge" class="pill">—</span>
-        <p id="detail">Connect to see what is on the head unit.</p>
-      </div>
-      <div class="row">
-        <button class="primary" id="install" data-needs="link" disabled>Install</button>
-        <button id="restart" data-needs="link" disabled>Restart NBT</button>
-        <button id="logs" data-needs="link" disabled>Save logs</button>
-        <button class="danger" id="remove" data-needs="link" disabled>Uninstall</button>
-      </div>
+    <section data-page="install" hidden>
+      <h2>Install on the head unit</h2>
+      <p class="state"><span id="badge" class="pill">—</span> <span id="detail"></span></p>
+      <button type="button" class="main big" id="install" data-needs="link">Install</button>
       <progress id="bar" max="100" value="0" hidden></progress>
-      <p id="message" role="status"></p>
+      <div class="row">
+        <button type="button" id="logs" data-needs="link">Save logs</button>
+        <button type="button" class="danger" id="remove">Uninstall</button>
+      </div>
     </section>
+
+    <section data-page="restart" hidden>
+      <h2>Restart the head unit</h2>
+      <p class="soft">The screen goes dark for a while. At the first start, leave the ignition on for 2 minutes.</p>
+      <p>Then open <b>MENU → Vehicle information → NBTmonitor</b>.</p>
+      <button type="button" class="main big" id="restart" data-needs="link">Restart NBT</button>
+    </section>
+    <p id="message" role="status"></p>
   </main>
 
-  <footer>A HUCraft project. For NBT (iDrive 4) only.
-    <span>tiktok.com/@hucraftro</span></footer>
-
-  <dialog id="terms">
-    <h2>Before you continue</h2>
-    <p>NBTmonitor is experimental software that runs inside the car's iDrive. It can cause restarts, loss of
-      functions or, in the worst case, a unit that a specialist has to repair. There is no warranty of any kind.</p>
-    <p>Install only while the car is standing still, and do not operate the app while driving.</p>
-    <label class="check"><input type="checkbox" id="accept"> I understand and accept the risk</label>
-    <span class="row end"><button class="primary" id="accepted" disabled>Continue</button></span>
-  </dialog>
+  <footer><span>A HUCraft project. For NBT (iDrive 4) only.</span><span>tiktok.com/@hucraftro</span></footer>
 
   <dialog id="ask">
     <h2 id="ask-title"></h2>
     <p id="ask-text"></p>
-    <form method="dialog" class="row end">
+    <form method="dialog" class="row">
       <button value="no">Cancel</button>
-      <button class="primary" value="yes" id="ask-yes">Yes</button>
+      <button class="main" value="yes">Yes</button>
     </form>
   </dialog>
 
-  <script src="ui.js"></script>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <script src="wizard.js"></script>
+  <script src="actions.js"></script>
+  <script src="snow.js"></script>
 </body>
 </html>

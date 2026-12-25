@@ -97,8 +97,8 @@ Where each value comes from and what is not verified: [apps/dpf/README.md](apps/
 You need a car with the NBT unit and root SSH access to it, an ENET cable in the OBD port with the ignition on, and a
 Windows PC.
 
-Run **NBTmonitor-Installer.exe** and press **Connect**, then **Install**, then **Restart NBT**. Keep the ignition on
-for 2 minutes at the first start of the page. **Uninstall** removes it; after that, restart the unit and connect again so
+Run **NBTmonitor-Installer.exe**. It walks you through four steps: accept the risk and press **Start**, then
+**Connect**, **Install** and **Restart NBT**. Keep the ignition on for 2 minutes at the first start of the page. **Uninstall** removes it; after that, restart the unit and connect again so
 that the files are deleted.
 
 ![The installer](docs/images/installer.png)

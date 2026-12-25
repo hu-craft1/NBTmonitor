@@ -9,8 +9,8 @@ button with the iDrive controller and press it. The DPF page has two tabs, **Mon
 Monitor tab shows Statistics, and pressing it again goes back. The app opens on Welcome, and coming back to it from
 Vehicle information shows the page picked last. Back returns to Vehicle information.
 
-**Option > Settings** chooses how many cylinders the engine has, four (the default) or six, for the Injection page.
-The choice is kept in the app's folder (`cylinders`) and survives a reinstall.
+**Option > NBTmonitor Settings** chooses how many cylinders the engine has, four (the default) or six, for the
+Injection page. The choice is kept in the app's folder (`cylinders`) and survives a reinstall.
 
 ![The Welcome page](../../docs/images/welcome.png)
 ![The Monitor tab](../../docs/images/dpf-monitor.png)

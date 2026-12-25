@@ -58,7 +58,7 @@
           <button action="28" id="108" imageModel="92"/>
         </toolbarComponents>
         <optionComponents>
-          <button id="900" action="901" model="902" text="Settings"/>
+          <button id="900" action="901" model="902" text="NBTmonitor Settings"/>
         </optionComponents>
       </toolbarHmiState>
       <hmiState id="903" parentId="10" textModel="904" text="Cylinders">

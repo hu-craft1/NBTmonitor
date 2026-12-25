@@ -34,7 +34,7 @@ def page(args, stage):
     shutil.copyfile(HERE / f"page/{NAME}.manifest", stage / f"{NAME}.manifest")
     with ZipFile(stage / f"{NAME}_ALL_Texts.zip", "w", ZIP_DEFLATED) as texts:
         for language in LANGUAGES:
-            settings = "90=Settings\n91=Cylinders\n92=4 cylinders\n93=6 cylinders\n"  # OPTION > Settings
+            settings = "90=NBTmonitor Settings\n91=Cylinders\n92=4 cylinders\n93=6 cylinders\n"  # the Option menu
             texts.writestr(language + ".txt", f"100000={language}\n1=NBTmonitor\n2=Welcome\n{settings}")
 
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 HUCraft
 # build the installer of this version and put it on the releases page, with the text of docs/releases/
-# usage: python tools/release/release.py
+# usage: python tools/release/release.py [--replace]  (--replace: publish the same version again)
 import json
 from pathlib import Path
 import shutil
@@ -45,7 +45,7 @@ def published_commit(git):
 
 # None when there is no release for the tag yet
 def found_release(gh, tag):
-    found = ask(gh, "release", "view", tag, "--json", "isDraft,assets")
+    found = ask(gh, "release", "view", tag, "--json", "isDraft,isPrerelease,assets")
     return json.loads(found.stdout) if found.returncode == 0 else None
 
 
@@ -53,7 +53,7 @@ def found_release(gh, tag):
 def check_published(git, tag, release):
     if any(asset["name"] == INSTALLER.name for asset in release["assets"]):
         raise SystemExit("%s already has its installer. Raise the version first, see docs/RELEASING.md." % tag)
-    run(git, "fetch", "origin", "refs/tags/%s:refs/tags/%s" % (tag, tag))
+    run(git, "fetch", "origin", "+refs/tags/%s:refs/tags/%s" % (tag, tag))
     if ask(git, "diff", "--quiet", tag, "HEAD", "--", *PROGRAM).returncode:
         raise SystemExit("The program changed since %s. Raise the version first, see docs/RELEASING.md." % tag)
 
@@ -78,11 +78,18 @@ def main():
     if ask(gh, "auth", "status").returncode:
         raise SystemExit("Not signed in to GitHub. Run: gh auth login")
     release = found_release(gh, tag)
-    if release and not release["isDraft"]:
+    published = bool(release) and not release["isDraft"]
+    replace = published and "--replace" in sys.argv[1:]
+    if published and not replace:
         check_published(git, tag, release)
     run(sys.executable, "tools/build/build.py")
     run(npm, "run", "dist", "--", "--publish", "never")
-    publish(gh, tag, release, ["--title", "NBTmonitor " + version, "--notes-file", str(notes), "--target", commit])
+    details = ["--title", "NBTmonitor " + version, "--notes-file", str(notes), "--target", commit]
+    if replace:  # the old page and its tag go only now, after a build that worked
+        run(gh, "release", "delete", tag, "--cleanup-tag", "--yes")
+        details += ["--prerelease"] if release["isPrerelease"] else []
+        release = None
+    publish(gh, tag, release, details)
     print("Done: %s is on the releases page." % tag)
 
 

@@ -2,7 +2,7 @@
 // the shared page harness with the DPF screen
 #ifndef APPS_DPF_PAGE_TEST_PAGE_HOST_HPP
 #define APPS_DPF_PAGE_TEST_PAGE_HOST_HPP
-#define DPF_CYLINDERS "test-dpf-cylinders"
+#define DPF_SETTINGS "test-dpf-settings"
 #include "platform/sport-page/test_hmi_host.hpp"
 #include "apps/dpf/page/dpf.hpp"
 
@@ -53,14 +53,31 @@ inline void turns() {
     assert(picture >= 0 && figure >= 0 && picture < figure);
 }
 
+// Animations is one box, ticked until pressed: without it the turbo stands still, and it turns again after
+static void animations() {
+    open(dpf_page::turbo_page);
+    assert(bmw::settings.function(bmw::settings.object, bmw::Parcel(true)) && bmw::ticks[2] == 1);
+    press(bmw::options[2]);
+    assert(bmw::ticks[2] == 0 && bmw::ticks[0] == 1 && bmw::ticks[1] == 0);
+    assert(dpf_page::load_settings(DPF_SETTINGS) == dpf_page::no_animations);
+    for (unsigned beat = 0; beat < 12; ++beat) {
+        bmw::dispatch();
+        assert(bmw::models[dpf_page::moving] == dpf_page::charges);
+    }
+    press(bmw::options[2]);
+    assert(bmw::ticks[2] == 1 && dpf_page::load_settings(DPF_SETTINGS) == 0);
+}
+
 // OPTION > Settings: six cylinders are ticked, kept and drawn, and four again
 static void settings() {
+    animations();
     open(dpf_page::injection_page);
     assert(bmw::models[dpf_page::picture] == dpf_page::pictures + 3);
     assert(bmw::settings.function(bmw::settings.object, bmw::Parcel(true)));
     assert(bmw::ticks[0] == 1 && bmw::ticks[1] == 0);
     press(bmw::options[1]);
-    assert(bmw::ticks[0] == 0 && bmw::ticks[1] == 1 && dpf_page::load_cylinders(DPF_CYLINDERS) == 6);
+    assert(bmw::ticks[0] == 0 && bmw::ticks[1] == 1 && bmw::ticks[2] == 1);
+    assert(dpf_page::load_settings(DPF_SETTINGS) == dpf_page::six_cylinders);
     bmw::dispatch();
     assert(bmw::models[dpf_page::picture] == dpf_page::pictures_six);
     assert(bmw::models[dpf_page::corr_cells] == dpf_page::corr_dash);
@@ -72,6 +89,6 @@ static void settings() {
     bmw::dispatch();
     assert(bmw::models[dpf_page::picture] == dpf_page::pictures + 3 && bmw::ticks[0] == 1);
     assert(bmw::models[dpf_page::corr_cells] == dpf_page::corr_blank);
-    assert(dpf_page::load_cylinders(DPF_CYLINDERS) == 4);
+    assert(dpf_page::load_settings(DPF_SETTINGS) == 0);
 }
 #endif

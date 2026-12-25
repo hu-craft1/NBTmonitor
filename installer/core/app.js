@@ -14,7 +14,7 @@ const PROGRAMS = [LIBRARY, 'nbt_sport', 'nbt_dpf'];
 // marks written by the startup guard of the page
 const FLAGS = ['armed', 'attempt', 'disabled', 'proven', 'displayed', 'active'];
 // what the page keeps itself: the choice of OPTION > Settings
-const SETTINGS = ['cylinders'];
+const SETTINGS = ['settings'];
 const EVERY_FILE = [...FILES, ...FLAGS, ...SETTINGS].flatMap(name => [name, name + '.tmp']);
 
 const PAGE_LOG = '/fs/ram3/dpf-page.log';

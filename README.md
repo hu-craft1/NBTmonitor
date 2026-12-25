@@ -86,6 +86,7 @@ With **6 cylinders** picked in **Option > NBTmonitor Settings**, the Injection p
 - On **DPF**, press its button once more for **Statistics**.
 - A six-cylinder engine: press **Option** on the iDrive controller, then **NBTmonitor Settings**, and pick
   **6 cylinders**. The Injection page then shows six injectors. The choice is kept on the head unit.
+- The same menu has **Animations**: untick it to have the engine, the turbocharger and the filter drawn still.
 - Values appear within a few seconds. A `--` means there is no value or the control unit does not give it.
 - Clearing fault codes: on **Fault codes**, press the button again until the bin shows (with many codes the next ones
   come first), press once more to be asked, and the next press confirms.

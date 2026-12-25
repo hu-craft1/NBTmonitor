@@ -22,8 +22,8 @@ namespace bmw {
 class IDispatcher {};
 class Bundle {};
 static FocusHandler focus, refresh, choices[7];
-static FocusHandler settings, options[2];
-static int ticks[2] = {-1, -1};  // the radio buttons as sent last
+static FocusHandler settings, options[3];
+static int ticks[3] = {-1, -1, -1};  // the radio buttons as sent last
 static char title[64];
 static char labels[258][sport_page::text_bytes];
 static std::atomic<Runnable*> queue(0);
@@ -120,10 +120,10 @@ bool PluginApp::updateModel(unsigned model, const ImageID&) {
 void PluginApp::addHandler(unsigned action, const FocusHandler& button) {
     if (action == 21) refresh = button;
     if (action >= 22 && action <= 28) choices[action - 22] = button;
-    if (action == 908 || action == 909) options[action - 908] = button;
+    if (action >= 908 && action <= 910) options[action - 908] = button;
 }
 bool PluginApp::updateModel(unsigned model, bool value) {
-    assert(model == 911 || model == 912);
+    assert(model >= 911 && model <= 913);
     ticks[model - 911] = value;
     return true;
 }

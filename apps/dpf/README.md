@@ -10,7 +10,8 @@ Monitor tab shows Statistics, and pressing it again goes back. The app opens on 
 Vehicle information shows the page picked last. Back returns to Vehicle information.
 
 **Option > NBTmonitor Settings** chooses how many cylinders the engine has, four (the default) or six, for the
-Injection page. The choice is kept in the app's folder (`cylinders`) and survives a reinstall.
+Injection page. **Animations**, on at first, moves the engine, the turbocharger and what is in the filter;
+without it they are drawn still. Both are kept in the app's folder (`settings`) and survive a reinstall.
 
 ![The Welcome page](../../docs/images/welcome.png)
 ![The Monitor tab](../../docs/images/dpf-monitor.png)

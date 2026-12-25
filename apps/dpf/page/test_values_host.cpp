@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // the age and visit rules of the readings and the demand line for the diagnostic program
-#include "apps/dpf/page/cylinders.hpp"
+#include "apps/dpf/page/settings.hpp"
 #include "apps/dpf/page/values.hpp"
 #include <assert.h>
 #include <stdlib.h>
@@ -121,15 +121,15 @@ static void demands() {
 }
 
 static void kept() {
-    const char* path = "dpf-test-cylinders";
+    const char* path = "dpf-test-settings";
     unlink(path);
-    assert(load_cylinders(path) == 4);
-    assert(save_cylinders(path, 6) && load_cylinders(path) == 6);
-    assert(save_cylinders(path, 4) && load_cylinders(path) == 4);
+    assert(load_settings(path) == 0);
+    for (unsigned settings = 0; settings < 4; ++settings)
+        assert(save_settings(path, settings) && load_settings(path) == settings);
     FILE* file = fopen(path, "w");
     assert(file && fputs("8\n", file) >= 0 && !fclose(file));
-    assert(load_cylinders(path) == 4 && !save_cylinders("missing/cylinders", 6));
-    assert(access("dpf-test-cylinders.tmp", F_OK) != 0);
+    assert(load_settings(path) == 0 && !save_settings("missing/settings", six_cylinders));
+    assert(access("dpf-test-settings.tmp", F_OK) != 0);
     unlink(path);
 }
 

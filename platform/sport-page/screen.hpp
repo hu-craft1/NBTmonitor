@@ -8,7 +8,7 @@
 namespace sport_page {
 enum { max_images = 60, max_feeds = 8, max_texts = 32, text_bytes = 80 };
 // OPTION > Settings of a description: its state, and the actions and tick models of its radio buttons
-enum { settings_state = 903, settings_action = 908, settings_tick = 911, max_choices = 2 };
+enum { settings_state = 903, settings_action = 908, settings_tick = 911, max_boxes = 3 };
 
 struct Feed {
     const char* property;
@@ -56,9 +56,12 @@ public:
     virtual bool urgent() { return false; }
     // a screen that times a run asks CDS for a steady speed more often
     virtual bool timing() const { return false; }
-    // the radio buttons of OPTION > Settings, none without that menu: choose() under the lock, store() outside it
-    virtual unsigned choices() const { return 0; }
-    virtual unsigned choice() const { return 0; }
+    // the radio buttons of OPTION > Settings, none without that menu. setting() is all they show, as one number:
+    // choose() under the lock, store() outside it
+    virtual unsigned boxes() const { return 0; }
+    virtual unsigned setting() const { return 0; }
+    virtual bool ticked(unsigned, unsigned) const { return false; }  // of a setting and a box
+    virtual unsigned pressed(unsigned setting, unsigned) const { return setting; }  // what a press asks for
     virtual void choose(unsigned) {}
     virtual bool store(unsigned) const { return true; }
 

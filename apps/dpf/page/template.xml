@@ -16,6 +16,7 @@
       <hmiAction id="901" target="903"/>
       <raAction id="908"/>
       <raAction id="909"/>
+      <raAction id="910"/>
     </actions>
     <models>
       <textIdModel id="3" textId="1" preinst="false"/>
@@ -33,8 +34,10 @@
       <textIdModel id="904" textId="91" preinst="false"/>
       <raBoolModel id="911"/>
       <raBoolModel id="912"/>
+      <raBoolModel id="913"/>
       <textIdModel id="914" textId="92" preinst="false"/>
       <textIdModel id="915" textId="93" preinst="false"/>
+      <textIdModel id="916" textId="94" preinst="false"/>
     </models>
     <events>
       <focusEvent id="20" target="10"/>
@@ -61,10 +64,11 @@
           <button id="900" action="901" model="902" text="NBTmonitor Settings"/>
         </optionComponents>
       </toolbarHmiState>
-      <hmiState id="903" parentId="10" textModel="904" text="Cylinders">
+      <hmiState id="903" parentId="10" textModel="904" text="NBTmonitor Settings">
         <components>
           <radiobutton id="905" action="908" model="911" textModel="914" text="4 cylinders"/>
           <radiobutton id="906" action="909" model="912" textModel="915" text="6 cylinders"/>
+          <radiobutton id="907" action="910" model="913" textModel="916" text="Animations"/>
         </components>
       </hmiState>
     </hmiStates>

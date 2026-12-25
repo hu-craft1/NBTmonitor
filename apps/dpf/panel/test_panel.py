@@ -30,12 +30,12 @@ IMAGES = sorted(IMAGES + EXTRAS)
 
 
 def check_settings(tree):
-    # OPTION > Settings: a radio button for four cylinders and one for six, on a state of the page's
+    # OPTION > Settings: radio buttons for four and six cylinders and for the animations, on a state of the page's
     assert [b.get("action") for b in tree.findall(".//toolbarHmiState/optionComponents/button")] == ["901"]
     assert tree.find(".//hmiAction[@id='901']").get("target") == "903"
     state = tree.find(".//hmiState[@id='903']")
     radios = state.findall("components/radiobutton")
-    assert [(r.get("action"), r.get("model")) for r in radios] == [("908", "911"), ("909", "912")]
+    assert [(r.get("action"), r.get("model")) for r in radios] == [("908", "911"), ("909", "912"), ("910", "913")]
     assert state.get("parentId") == "10" and tree.find(".//focusEvent[@target='903']") is not None
 
 

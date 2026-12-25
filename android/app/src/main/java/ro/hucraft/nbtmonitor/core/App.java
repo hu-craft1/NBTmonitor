@@ -19,7 +19,7 @@ public final class App {
     public static final List<String> FLAGS =
         Arrays.asList("armed", "attempt", "disabled", "proven", "displayed", "active");
     // what the page keeps itself: the choice of OPTION > Settings
-    public static final List<String> SETTINGS = Arrays.asList("cylinders");
+    public static final List<String> SETTINGS = Arrays.asList("settings");
     public static final String PAGE_LOG = "/fs/ram3/dpf-page.log";
     public static final List<String> LOGS = Arrays.asList(PAGE_LOG, "/fs/ram3/dpf-reader.log");
     public static final List<String> FRAMEWORK = Arrays.asList("libAppFramework.A.so", "libCoreFramework.A.so");

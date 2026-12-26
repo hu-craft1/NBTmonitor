@@ -21,7 +21,7 @@ DESCRIPTION_LIMIT_PER_KIND = 240
 DRAWN_PER_PAGE = 60
 
 
-def build_library(args, target, sources):
+def build_library(args, target, sources, flags=()):
     env = os.environ.copy()
     host = args.sdp / "host/win32/x86"
     env.update(QNX_HOST=str(host), QNX_TARGET=str(args.sdp / "target/qnx6"))
@@ -32,7 +32,7 @@ def build_library(args, target, sources):
     subprocess.run([
         compiler, "-O2", "-Wall", "-Wextra", "-Werror", "-fPIC", "-fvisibility=hidden",
         "-fno-exceptions", "-fno-rtti", "-shared", "-nostdlib", "-Wl,-s,-z,defs",
-        "-Wl,-soname," + target.name, "-I", REPOSITORY, *sources,
+        "-Wl,-soname," + target.name, "-I", REPOSITORY, *flags, *sources,
         *libs, "-o", target,
     ], env=env, check=True)
     return host / "usr/bin/ntox86-nm.exe", libs

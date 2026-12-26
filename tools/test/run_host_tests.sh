@@ -34,4 +34,5 @@ for t in test_values_host test_models_host test_cards_host test_motion_host test
     run "dpf_$t"
 done
 python3 -I "$DPF/panel/test_panel.py"
+python3 -I "$DPF/page/test_fault_texts.py"
 echo "all host tests passed"

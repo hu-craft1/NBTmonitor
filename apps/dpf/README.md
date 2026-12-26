@@ -67,9 +67,15 @@ the car's own display and a gauge when you set the tyres.
 
 ![Fault codes](../../docs/images/faults.png)
 
-The codes stored in the engine control unit (DDE), four at a time; pressing the Fault codes button again shows the next
-four. **Active** means the fault is there now, **Stored** that it was confirmed, **Pending** neither. About 90 common
-codes of the B47 and N47 have a short English text; the others say so, and their number can be looked up.
+The codes stored in the engine control unit (DDE) on a table of four rows; pressing the Fault codes button again shows
+the next ones. **Active** means the fault is there now, **Stored** that it was confirmed, **Pending** neither. About 90
+common codes of the B47 and N47 have a short English text; the others say so, and their number can be looked up.
+
+With a list of your own in `local/fault-texts.tsv`, the build puts its names into the page library. It is a text file
+with a tab between unit, code and text on each line, such as `12`, `245700`, `DPF heavily loaded`; lines that
+start with `#` are skipped. Only unit `12`, the engine control unit, is used. Each name gets one row: a long one is
+abbreviated (`short to ground` becomes `short gnd`), and what still does not fit is cut with `...`, in the part's name
+where that lets the fault after the colon stay whole. No such list is part of this repository.
 
 Clearing takes the same button. After the last codes, the next press turns its triangle into a **bin**. A press on the
 bin asks **Clear all fault codes?**, and a further press within 8 seconds clears them; a press in the first 2 seconds of

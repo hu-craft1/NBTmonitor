@@ -123,6 +123,8 @@ If something does not work, press **Save logs** **before** restarting the unit: 
 
 You need [Python 3](https://www.python.org/) with Pillow, [Node.js 22](https://nodejs.org/) or newer, QNX SDP 6.5 and
 the folder `local/hmi-libs` with `libAppFramework.A.so` and `libCoreFramework.A.so` from the head unit.
+A list of fault code names of your own in `local/fault-texts.tsv` is built into the fault codes page
+([how](apps/dpf/README.md#fault-codes)).
 
 Unpack the source code and run these in its folder.
 

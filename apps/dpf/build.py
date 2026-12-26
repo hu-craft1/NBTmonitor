@@ -17,10 +17,12 @@ sys.path.insert(0, str(ROOT / "tools/build"))
 sys.path.insert(0, str(ROOT / "platform/sport-page/panel"))
 sys.path.insert(0, str(HERE / "panel"))
 from layout import Panel
+import fault_texts
 import qnx_toolchain as qnx
 from idrive_page import build_images, build_library, write_symbols, LANGUAGES
 
 PROGRAMS = ("nbt_sport", "nbt_dpf")
+FAULT_TEXTS = ROOT / "local/fault-texts.tsv"  # your own list of fault code names, if you have one
 
 
 def page(args, stage):
@@ -28,7 +30,17 @@ def page(args, stage):
     files = ("page.cpp", "visit.cpp", "subscriptions.cpp", "tick.cpp", "settings.cpp")
     sources = [HERE / "page/entry.cpp", *(shared / f for f in files)]
     library = stage / f"lib{NAME}.so"
-    nm, providers = build_library(args, library, sources)
+    flags, include = [], stage / "include"
+    if FAULT_TEXTS.is_file():
+        table = include / "apps/dpf/page/fault_texts.inc"
+        table.parent.mkdir(parents=True)
+        count, cut = fault_texts.write(FAULT_TEXTS, table)
+        print(f"Fault texts: {count} engine codes from local/{FAULT_TEXTS.name}, {cut} of them cut with ...")
+        flags = ["-I", include, "-DDPF_FAULT_TEXTS"]
+    else:
+        print(f"Fault texts: no local/{FAULT_TEXTS.name}, only the short built-in names")
+    nm, providers = build_library(args, library, sources, flags)
+    shutil.rmtree(include, ignore_errors=True)  # in the library now: not a file of the head unit
     write_symbols(library, nm, providers, stage / "symbols.txt")
     build_images(stage / f"{NAME}_ALL_Images.zip", Panel(args.factory_flag).generate(stage / f"{NAME}.xml"))
     # the same images with six injectors: the installer copies one of the two sets to the head unit

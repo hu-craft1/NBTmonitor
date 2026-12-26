@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// short texts for the fault codes of a B47 or N47 engine control unit that are asked about most
+// the engine's fault codes by name: from the list the build found in local/, else from the short built-in ones
 #ifndef APPS_DPF_PAGE_FAULT_NAMES_HPP
 #define APPS_DPF_PAGE_FAULT_NAMES_HPP
 
@@ -64,7 +64,26 @@ static const FaultName fault_names[] = {
     {0x338C00, "SCR catalyst: efficiency too low"}
 };
 
+#ifdef DPF_FAULT_TEXTS
+#include "apps/dpf/page/fault_texts.inc"  // written by the build
+
+// the list's name of a code, 0 without one; its table is sorted by code
+inline const char* listed_name(unsigned long code) {
+    unsigned low = 0, high = sizeof fault_texts / sizeof *fault_texts;
+    while (low < high) {
+        const unsigned middle = (low + high) / 2;
+        if (fault_texts[middle].code == code) return fault_texts[middle].text;
+        if (fault_texts[middle].code < code) low = middle + 1;
+        else high = middle;
+    }
+    return 0;
+}
+#endif
+
 inline const char* fault_name(unsigned long code) {
+#ifdef DPF_FAULT_TEXTS
+    if (const char* found = listed_name(code)) return found;
+#endif
     for (unsigned i = 0; i < sizeof fault_names / sizeof *fault_names; ++i)
         if (fault_names[i].code == code) return fault_names[i].text;
     return "No short text for this code";

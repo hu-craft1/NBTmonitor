@@ -14,12 +14,8 @@
       <raAction id="27"/>
       <raAction id="28"/>
       <hmiAction id="901" target="903"/>
-      <hmiAction id="906" target="920"/>
-      <hmiAction id="909" target="921"/>
-      <raAction id="930"/>
-      <raAction id="931"/>
-      <raAction id="932"/>
-      <raAction id="933"/>
+      <raAction id="908"/>
+      <raAction id="909"/>
     </actions>
     <models>
       <textIdModel id="3" textId="1" preinst="false"/>
@@ -35,21 +31,14 @@
       <imageIdModel id="92" imageId="55306" preinst="false"/>
       <textIdModel id="902" textId="90" preinst="false"/>
       <textIdModel id="904" textId="90" preinst="false"/>
-      <textIdModel id="907" textId="91" preinst="false"/>
-      <textIdModel id="910" textId="92" preinst="false"/>
-      <raBoolModel id="934"/>
-      <raBoolModel id="935"/>
-      <raBoolModel id="936"/>
-      <raBoolModel id="937"/>
-      <textIdModel id="940" textId="93" preinst="false"/>
-      <textIdModel id="941" textId="94" preinst="false"/>
-      <textIdModel id="942" textId="95" preinst="false"/>
-      <textIdModel id="943" textId="96" preinst="false"/>
+      <raBoolModel id="911"/>
+      <raBoolModel id="912"/>
+      <textIdModel id="914" textId="91" preinst="false"/>
+      <textIdModel id="915" textId="92" preinst="false"/>
     </models>
     <events>
       <focusEvent id="20" target="10"/>
-      <focusEvent id="950" target="920"/>
-      <focusEvent id="951" target="921"/>
+      <focusEvent id="917" target="903"/>
     </events>
     <hmiStates>
       <toolbarHmiState id="10" textModel="4" text="Welcome">
@@ -69,25 +58,13 @@
           <button action="28" id="108" imageModel="92"/>
         </toolbarComponents>
         <optionComponents>
-          <button id="900" action="901" model="902" text="NBTmonitor Settings"/>
+          <button id="900" action="901" model="902" text="Animations"/>
         </optionComponents>
       </toolbarHmiState>
-      <hmiState id="903" parentId="10" textModel="904" text="NBTmonitor Settings">
+      <hmiState id="903" parentId="10" textModel="904" text="Animations">
         <components>
-          <button id="905" action="906" model="907" text="Injection"/>
-          <button id="908" action="909" model="910" text="Animations"/>
-        </components>
-      </hmiState>
-      <hmiState id="920" parentId="903" textModel="907" text="Injection">
-        <components>
-          <radiobutton id="922" action="930" model="934" textModel="940" text="4 cylinders"/>
-          <radiobutton id="923" action="931" model="935" textModel="941" text="6 cylinders"/>
-        </components>
-      </hmiState>
-      <hmiState id="921" parentId="903" textModel="910" text="Animations">
-        <components>
-          <radiobutton id="924" action="932" model="936" textModel="942" text="On"/>
-          <radiobutton id="925" action="933" model="937" textModel="943" text="Off"/>
+          <radiobutton id="905" action="908" model="911" textModel="914" text="On"/>
+          <radiobutton id="906" action="909" model="912" textModel="915" text="Off"/>
         </components>
       </hmiState>
     </hmiStates>

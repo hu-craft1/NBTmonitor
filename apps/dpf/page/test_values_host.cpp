@@ -120,21 +120,23 @@ static void demands() {
     unlink(path);
 }
 
-static void kept() {
-    const char* path = "dpf-test-settings";
+static void files() {
+    const char* path = "dpf-test-animations";
     unlink(path);
-    assert(load_settings(path) == 0);
-    for (unsigned settings = 0; settings < 4; ++settings)
-        assert(save_settings(path, settings) && load_settings(path) == settings);
+    assert(load_cylinders(path) == 4 && load_animations(path));
+    assert(save_animations(path, false) && !load_animations(path));
+    assert(save_animations(path, true) && load_animations(path));
     FILE* file = fopen(path, "w");
-    assert(file && fputs("8\n", file) >= 0 && !fclose(file));
-    assert(load_settings(path) == 0 && !save_settings("missing/settings", six_cylinders));
-    assert(access("dpf-test-settings.tmp", F_OK) != 0);
+    assert(file && fputs("6\n", file) >= 0 && !fclose(file));
+    assert(load_cylinders(path) == 6);
+    assert((file = fopen(path, "w")) && fputs("68\n", file) >= 0 && !fclose(file));
+    assert(load_cylinders(path) == 4 && load_animations(path) && !save_animations("missing/animations", false));
+    assert(access("dpf-test-animations.tmp", F_OK) != 0);
     unlink(path);
 }
 
 int main() {
-    kept();
+    files();
     ages();
     recalls();
     demands();

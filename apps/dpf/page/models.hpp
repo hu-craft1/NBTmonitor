@@ -74,8 +74,7 @@ struct Models : sport_page::ImageSet<backdrop, last_slot> {
         } else {
             at(backdrop) = page_backdrops + 2 * (page - engine_page);
             at(split_backdrop) = page_backdrops + 2 * (page - engine_page) + 1;
-            at(picture) = page == injection_page && scene.cylinders == 6 ? unsigned(pictures_six)
-                                                                       : pictures + page - engine_page + 1;
+            at(picture) = pictures + page - engine_page + 1;
             if (page != gearbox_page) page_values(ids, v, page, scene.cylinders);
         }
     }

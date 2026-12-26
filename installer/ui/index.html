@@ -56,6 +56,11 @@
     <section data-page="install" hidden>
       <h2>Install on the head unit</h2>
       <p class="state"><span id="badge" class="pill">—</span> <span id="detail"></span></p>
+      <fieldset id="engine" hidden>
+        <legend>Engine</legend>
+        <label><input type="radio" name="cylinders" value="4" checked> 4 cylinders</label>
+        <label><input type="radio" name="cylinders" value="6"> 6 cylinders</label>
+      </fieldset>
       <button type="button" class="main big" id="install" data-needs="link">Install</button>
       <progress id="bar" max="100" value="0" hidden></progress>
       <div class="row">

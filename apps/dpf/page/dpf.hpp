@@ -14,7 +14,8 @@ namespace sport_page {
 class Dpf : public Screen {
 public:
     Dpf() : page_(dpf_page::welcome_page), tab_(dpf_page::monitor), beat_(0), rows_(0), since_ms_(0), now_ms_(0),
-            shown_ms_(0), settings_(dpf_page::load_settings(DPF_SETTINGS)), values_(), last_(), faults_(),
+            shown_ms_(0), cylinders_(dpf_page::load_cylinders(DPF_CYLINDERS)),
+            still_(!dpf_page::load_animations(DPF_ANIMATIONS)), values_(), last_(), faults_(),
             last_faults_(), car_(), actions_(), texts_() {}
     unsigned first() const { return dpf_page::Models::start; }
     unsigned count() const { return dpf_page::Models::size; }
@@ -22,17 +23,11 @@ public:
     const char* program() const { return DPF_PROGRAM; }
     unsigned pages() const { return dpf_page::page_count; }
     const char* title() const { return dpf_page::title(page_); }
-    // OPTION > NBTmonitor Settings: two radio buttons for each bit of the setting, four or six cylinders
-    // under Injection, the drawings on or off under Animations
-    unsigned boxes() const { return 4; }
-    unsigned setting() const { return settings_; }
-    bool ticked(unsigned setting, unsigned box) const { return ((setting >> box / 2) & 1) == box % 2; }
-    unsigned pressed(unsigned setting, unsigned box) const {
-        const unsigned bit = 1u << box / 2;
-        return box % 2 ? setting | bit : setting & ~bit;
-    }
-    void choose(unsigned setting) { settings_ = setting; }
-    bool store(unsigned setting) const { return dpf_page::save_settings(DPF_SETTINGS, setting); }
+    // OPTION > Animations: on or off
+    unsigned choices() const { return 2; }
+    unsigned choice() const { return still_; }
+    void choose(unsigned i) { still_ = i != 0; }
+    bool store(unsigned i) const { return dpf_page::save_animations(DPF_ANIMATIONS, !i); }
     const Feed* feed(unsigned i) const {
         static const Feed feeds[dpf_page::Car::feeds] = {
             {"controls.lights", 200, 2000, false}, {"controls.headlights", 200, 2000, false},
@@ -73,7 +68,7 @@ public:
         if (!shown_ms_) shown_ms_ = ms;
         now_ms_ = ms;
         values_.read(ms);
-        values_.demand(ms, page_, tab_, RAM3_DPF_DEMAND, cylinders());
+        values_.demand(ms, page_, tab_, RAM3_DPF_DEMAND, cylinders_);
         if (page_ == dpf_page::faults_page) faults_ = dpf_page::read_faults(since_ms_, ms);
         if (faults_.stamp_ms) last_faults_ = faults_;
         if (page_ == dpf_page::faults_page) actions_.step(ms, faults_);
@@ -83,7 +78,7 @@ public:
         const dpf_page::Scene scene = this->scene();
         dpf_page::Values shown = values_;
         shown.recall(last_, now_ms_, shown_ms_);
-        const unsigned beat = settings_ & dpf_page::no_animations ? 0 : ++beat_;
+        const unsigned beat = still_ ? 0 : ++beat_;
         copy(dpf_page::Models(shown, page_, tab_, beat, scene), ids);
         texts_.compose(page_, scene, listed(), rows_, shown, tab_);
     }
@@ -127,13 +122,13 @@ private:
         scene.turns = car_.lit(now_ms_);
         scene.cabin = values_.has(dpf::cabin_light) && values_.value(dpf::cabin_light) != 0;
         scene.dialog = actions_.dialog();
-        scene.cylinders = cylinders();
+        scene.cylinders = cylinders_;
         return scene;
     }
-    unsigned cylinders() const { return settings_ & dpf_page::six_cylinders ? 6 : 4; }
     unsigned page_, tab_, beat_, rows_;
     uint64_t since_ms_, now_ms_, shown_ms_;  // shown_ms_: when this page came up, 0 until the first look after it
-    unsigned settings_;  // OPTION > Settings, as settings.hpp numbers them
+    unsigned cylinders_;  // of the engine, four or six: the installer also put the matching picture here
+    unsigned still_;  // 1 with the animations off
     dpf_page::Values values_;
     dpf::Sample last_[dpf::metric_count];  // the last reading of each value, kept from one visit to the next
     dpf::Faults faults_, last_faults_;

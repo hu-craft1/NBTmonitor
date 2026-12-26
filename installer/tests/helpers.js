@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const { tmpdir } = require('node:os');
 const { join } = require('node:path');
-const { FILES, FRAMEWORK, FRAMEWORK_FOLDER, LIBRARY } = require('../core/app');
+const { BUILT, FRAMEWORK, FRAMEWORK_FOLDER, LIBRARY } = require('../core/app');
 
 // a 32-bit x86 library that offers and needs the given names
 function elf(offers = [], needs = []) {
@@ -41,7 +41,7 @@ function elf(offers = [], needs = []) {
 async function fakeBuild(folder, { stamp = 'one' } = {}) {
   await fs.mkdir(folder, { recursive: true });
   const sums = {};
-  for (const name of [...FILES, 'symbols.txt']) {
+  for (const name of [...BUILT, 'symbols.txt']) {
     let data = Buffer.from(`${name} of build ${stamp}\n`.repeat(40));
     if (name === LIBRARY) data = elf(['pluginAppInfo'], ['app_call', 'core_call', 'memcpy']);
     if (name === 'symbols.txt') data = Buffer.from('libAppFramework.A.so app_call\n' +

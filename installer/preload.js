@@ -8,5 +8,6 @@ const api = Object.fromEntries(jobs.map(name => [name, input => ipcRenderer.invo
 api.onProgress = heard => ipcRenderer.on('progress', (_event, step) => heard(step));
 api.onLost = heard => ipcRenderer.on('lost', () => heard());
 api.showFolder = file => ipcRenderer.send('show-folder', file);
+api.choosesEngine = true;
 
 contextBridge.exposeInMainWorld('nbtmonitor', api);

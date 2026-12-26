@@ -4,7 +4,7 @@
 const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const { join } = require('node:path');
-const { FILES, LIBRARY } = require('./app');
+const { BUILT, CYLINDERS, IMAGES, SIX_IMAGES, LIBRARY } = require('./app');
 const { symbolsOf } = require('./elf');
 const { UserError } = require('./errors');
 
@@ -34,7 +34,7 @@ async function loadPayload(folder) {
     throw new UserError('The list of the build is damaged. ' + BUILD_IT);
   }
   const files = {};
-  for (const name of [...FILES, SYMBOLS]) {
+  for (const name of [...BUILT, SYMBOLS]) {
     files[name] = await read(folder, name);
     if (createHash('sha256').update(files[name]).digest('hex') !== list.files?.[name]) {
       throw new UserError('The file ' + name + ' is not the one from the build. ' + BUILD_IT);
@@ -47,7 +47,16 @@ async function loadPayload(folder) {
       [...library.needs].some(name => !needs.has(name))) {
     throw new UserError('The page library does not match its list of symbols. ' + BUILD_IT);
   }
-  return { files, needs, version: list.version, built: list.built };
+  const sixImages = files[SIX_IMAGES];
+  delete files[SIX_IMAGES];
+  return { files, sixImages, needs, version: list.version, built: list.built };
 }
 
-module.exports = { loadPayload };
+// what goes on the head unit for an engine of four or six cylinders
+function filesFor(payload, cylinders) {
+  const six = cylinders === 6;
+  return { ...payload.files, [IMAGES]: six ? payload.sixImages : payload.files[IMAGES],
+    [CYLINDERS]: Buffer.from(six ? '6\n' : '4\n') };
+}
+
+module.exports = { loadPayload, filesFor };

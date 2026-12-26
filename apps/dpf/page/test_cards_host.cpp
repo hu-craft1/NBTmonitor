@@ -78,7 +78,7 @@ static void six() {
     Scene scene;
     scene.cylinders = 6;
     const Models m(record(figures, 3), injection_page, monitor, 0, scene);
-    assert(id(m, picture) == pictures_six);
+    assert(id(m, picture) == pictures + 3);
     assert(id(m, corr_cells) == corr_values + 87 && id(m, corr_cells + 4) == corr_values + 64);
     assert(id(m, corr_cells + 1) == corr_dash && id(m, corr_cells + 5) == corr_below);
     // the other pages stay as they are with six

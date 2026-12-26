@@ -24,25 +24,31 @@ SLOTS = range(32, 67)
 PNGS = {}
 IMAGES = [*range(55000, 55004), 55010, 55011, *range(55020, 55031), 55040, *range(55100, 55123),
           *range(55130, 55153), 55300, *range(55301, 55305),
-          *range(55400, 55410), *range(55410, 55417), *range(55420, 55431), *range(55440, 55454), *range(55500, 55521),
+          *range(55400, 55410), *range(55410, 55416), *range(55420, 55431), *range(55440, 55454), *range(55500, 55521),
           *range(55530, 55540), *range(55600, 55604), *range(55610, 55771)]
 IMAGES = sorted(IMAGES + EXTRAS)
 
 
 def check_settings(tree):
-    # OPTION > NBTmonitor Settings: Injection and Animations, each a state with two radio buttons
+    # OPTION > Animations: a radio button for on and one for off, on a state of the page's
     assert [b.get("action") for b in tree.findall(".//toolbarHmiState/optionComponents/button")] == ["901"]
-    targets = {a.get("id"): a.get("target") for a in tree.findall(".//actions/hmiAction")}
-    states = {s.get("id"): s for s in tree.findall(".//hmiStates/hmiState")}
-    menu = states[targets["901"]]
-    entries = menu.findall("components/button")
-    assert menu.get("parentId") == "10" and [e.get("text") for e in entries] == ["Injection", "Animations"]
-    submenus = [states[targets[e.get("action")]] for e in entries]
-    assert [s.get("parentId") for s in submenus] == [menu.get("id")] * 2
-    radios = [r for s in submenus for r in s.findall("components/radiobutton")]
-    assert [(r.get("action"), r.get("model")) for r in radios] == [(str(930 + i), str(934 + i)) for i in range(4)]
-    assert [r.get("text") for r in radios] == ["4 cylinders", "6 cylinders", "On", "Off"]
-    assert [e.get("target") for e in tree.findall(".//focusEvent")[1:]] == [s.get("id") for s in submenus]
+    assert tree.find(".//hmiAction[@id='901']").get("target") == "903"
+    state = tree.find(".//hmiState[@id='903']")
+    radios = state.findall("components/radiobutton")
+    assert [(r.get("action"), r.get("model"), r.get("text")) for r in radios] == \
+        [("908", "911", "On"), ("909", "912", "Off")]
+    assert state.get("parentId") == "10" and tree.find(".//focusEvent[@target='903']") is not None
+
+
+# the images for six cylinders have the same names, and differ in the injection picture alone
+def check_six(folder):
+    target = folder / "six"
+    target.mkdir()
+    build_images(target / "Dpf_ALL_Images.zip", Panel(False, 6).generate(target / "Dpf.xml"))
+    assert (target / "Dpf.xml").read_bytes() == (folder / "Dpf.xml").read_bytes()
+    with ZipFile(folder / "Dpf_ALL_Images.zip") as four, ZipFile(target / "Dpf_ALL_Images.zip") as six:
+        assert sorted(four.namelist()) == sorted(six.namelist())
+        assert [n for n in four.namelist() if four.read(n) != six.read(n)] == ["55413.png"]
 
 
 def check_layout(tree, images, flag):
@@ -86,8 +92,8 @@ def check_images(images):
 # the engine, turbo, injection, battery and gearbox pages: backdrops, pictures, window, glyphs and corrections
 def check_pages(images):
     assert all(images[i].size == ((1024, 374) if i % 2 == 0 else (690, 374)) for i in range(55400, 55410))
-    assert not images[55410].getbbox() and all(images[i].getbbox() for i in range(55411, 55417))
-    assert len({images[i].size for i in range(55410, 55417)}) == 1
+    assert not images[55410].getbbox() and all(images[i].getbbox() for i in range(55411, 55416))
+    assert len({images[i].size for i in range(55410, 55416)}) == 1
     assert not images[55420].getbbox() and all(images[i].getbbox() for i in range(55421, 55431))
     assert all(images[i].size == images[55130].size for i in range(55500, 55511))
     assert all(images[i].size == images[55142].size for i in range(55511, 55521))
@@ -144,6 +150,8 @@ def main():
             models = check_layout(ET.parse(folder / "Dpf.xml"), images, flag)
             check_blank(panel, models, folder)
             check_description(folder / "Dpf.xml")
+            if not flag:
+                check_six(folder)
     print(len(IMAGES), "installed images and", len(SLOTS), "models verified")
 
 

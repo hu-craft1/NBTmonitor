@@ -70,7 +70,7 @@ The honeycomb in the filter fills up with the soot load and changes colour. It p
 |---|---|
 | ![Injection](docs/images/screens/injection.png) | ![Battery](docs/images/screens/battery.png) |
 
-With **6 cylinders** picked in **Option > NBTmonitor Settings > Injection**, the Injection page shows six injectors:
+Installed for **6 cylinders**, the Injection page shows six injectors:
 
 ![Injection with six cylinders](docs/images/screens/injection-six.png)
 
@@ -84,10 +84,8 @@ With **6 cylinders** picked in **Option > NBTmonitor Settings > Injection**, the
 
 - Pick a page with the buttons on the left, using the iDrive controller.
 - On **DPF**, press its button once more for **Statistics**.
-- A six-cylinder engine: press **Option** on the iDrive controller, then **NBTmonitor Settings**, **Injection**,
-  and pick **6 cylinders**. The Injection page then shows six injectors. The choice is kept on the head unit.
-- **NBTmonitor Settings** also has **Animations**: pick **Off** to have the engine, the turbocharger and the
-  filter drawn still.
+- Press **Option** on the iDrive controller, then **Animations**: pick **Off** to have the engine, the turbocharger
+  and the filter drawn still.
 - Values appear within a few seconds. A `--` means there is no value or the control unit does not give it.
 - Clearing fault codes: on **Fault codes**, press the button again until the bin shows (with many codes the next ones
   come first), press once more to be asked, and the next press confirms.
@@ -109,7 +107,8 @@ You need a car with the first-generation NBT unit and root SSH access to it, an 
 the ignition on, and a Windows PC.
 
 Run **NBTmonitor-Installer.exe**. It walks you through four steps: accept the risk and press **Start**, then
-**Connect**, **Install** and **Restart NBT**. Keep the ignition on for 2 minutes at the first start of the page.
+**Connect**, **Install** and **Restart NBT**. Before **Install**, pick the engine, **4 cylinders** or
+**6 cylinders**: only the pictures for that one go on the head unit. To change it, install again. Keep the ignition on for 2 minutes at the first start of the page.
 **Uninstall** removes it; after that, restart the unit and connect again so that the files are deleted.
 
 ![The installer in four steps: Safety, Connect, Install, Restart](docs/images/installer.png)

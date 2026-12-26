@@ -13,10 +13,10 @@ import sys
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 PAYLOAD = REPOSITORY / "build" / "payload"
-FILES = ("libDpf.so", "Dpf.xml", "Dpf_ALL_Texts.zip", "Dpf_ALL_Images.zip", "nbt_sport", "nbt_dpf", "dids.cfg",
-         "Dpf.manifest", "symbols.txt")
+FILES = ("libDpf.so", "Dpf.xml", "Dpf_ALL_Texts.zip", "Dpf_ALL_Images.zip", "Dpf_ALL_Images_6.zip",
+         "nbt_sport", "nbt_dpf", "dids.cfg", "Dpf.manifest", "symbols.txt")
 # the sizes above which iDrive leaves a page out
-LIMITS = {"Dpf.xml": 100000, "Dpf_ALL_Images.zip": 900000}
+LIMITS = {"Dpf.xml": 100000, "Dpf_ALL_Images.zip": 900000, "Dpf_ALL_Images_6.zip": 900000}
 
 
 def collect(built):

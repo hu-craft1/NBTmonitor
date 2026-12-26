@@ -68,10 +68,12 @@ def png(image):
 
 
 class Panel(SportPanel):
-    # factory_flag keeps the head unit's own checkered flag on the toolbar button
-    def __init__(self, factory_flag=False):
+    # factory_flag keeps the head unit's own checkered flag on the toolbar button; the images are drawn for an
+    # engine of four or six cylinders, which only the injection picture shows
+    def __init__(self, factory_flag=False, cylinders=4):
         super().__init__(Path(__file__).resolve().parents[1] / "page/template.xml")
         self.factory_flag = factory_flag
+        self.cylinders = cylinders
         model = self.tree.find(".//imageIdModel[@id='30']")
         if factory_flag:
             model.set("imageId", str(FACTORY_FLAG))
@@ -110,8 +112,7 @@ class Panel(SportPanel):
         self.add(55301, [icons.toolbar_engine(), icons.toolbar_turbo(), icons.toolbar_injector(),
                          icons.toolbar_battery()])
         self.add(55400, [art.backdrop(page, split) for page in art.PAGES for split in (False, True)])
-        self.add(55410, [art.blank_picture(), *(art.picture(page) for page in art.PAGES)])
-        self.add(55416, [art.picture("injectors", cylinders=6)])
+        self.add(55410, [art.blank_picture(), *(art.picture(page, cylinders=self.cylinders) for page in art.PAGES)])
         self.pad(55420, art.charges(), MOVING_SLOT, art.MOVING_AT)
         self.pad(55440, motion.soot(), MOVING_SLOT, art.MOVING_AT)
         self.pad(55444, motion.burn(), MOVING_SLOT, art.MOVING_AT)

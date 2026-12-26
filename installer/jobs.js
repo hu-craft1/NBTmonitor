@@ -41,9 +41,10 @@ module.exports = function jobs({ payloadFolder, chooseFolder, send, open = conne
     },
     disconnect: async () => drop(),
     status: state,
-    async install() {
+    async install(input) {
       const payload = await build();
-      await install(unit(), payload, (text, done, total) => send('progress', { text, done, total }));
+      const report = (text, done, total) => send('progress', { text, done, total });
+      await install(unit(), payload, report, input?.cylinders === 6 ? 6 : 4);
       return state();
     },
     async remove() {

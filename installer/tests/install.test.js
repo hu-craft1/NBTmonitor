@@ -5,9 +5,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const { join } = require('node:path');
 const test = require('node:test');
-const { at, FILES, FOLDER } = require('../core/app');
+const { at, CYLINDERS, FILES, FOLDER, IMAGES } = require('../core/app');
 const { install, askRemoval, finishRemoval } = require('../core/install');
-const { loadPayload } = require('../core/payload');
+const { loadPayload, filesFor } = require('../core/payload');
 const { status, saveLogs } = require('../core/status');
 const { Unit } = require('../core/unit');
 const { fakeBuild, FakeUnit } = require('./helpers');
@@ -26,7 +26,8 @@ test('a fresh install arms the page last and matches the build', async () => {
   const steps = [];
   await install(unit, payload, (text, done, total) => steps.push([done, total]));
   assert.deepEqual(steps.at(-1), [FILES.length + 3, FILES.length + 3]);
-  for (const name of FILES) assert.deepEqual(await fs.readFile(fake.path(at(name))), payload.files[name], name);
+  const files = filesFor(payload, 4);
+  for (const name of FILES) assert.deepEqual(await fs.readFile(fake.path(at(name))), files[name], name);
   assert.equal((await fs.stat(fake.path(at('nbt_dpf')))).mode & 0o777, 0o755);
   assert.equal((await fs.stat(fake.path(at('dids.cfg')))).mode & 0o777, 0o644);
   const writes = fake.commands.filter(command => command.startsWith('chmod 06') || command.startsWith('chmod 07'));
@@ -37,6 +38,21 @@ test('a fresh install arms the page last and matches the build', async () => {
   assert.equal(now.current, true);
   await fakeBuild(folder, { stamp: 'two' });
   assert.equal((await status(unit, await loadPayload(folder))).current, false);
+});
+
+test('an engine of six cylinders gets its own images, and four get theirs back', async () => {
+  const { fake, unit, payload } = await setup();
+  const kept = name => fs.readFile(fake.path(at(name)));
+  assert.equal((await status(unit, payload)).cylinders, null);
+  await install(unit, payload, undefined, 6);
+  assert.deepEqual(await kept(IMAGES), payload.sixImages);
+  assert.equal(String(await kept(CYLINDERS)), '6\n');
+  assert.deepEqual(await status(unit, payload).then(now => [now.cylinders, now.current]), [6, true]);
+  assert.equal(await there(fake.path(at('Dpf_ALL_Images_6.zip'))), false);
+  await install(unit, payload);
+  assert.deepEqual(await kept(IMAGES), payload.files[IMAGES]);
+  assert.equal(String(await kept(CYLINDERS)), '4\n');
+  assert.deepEqual(await status(unit, payload).then(now => [now.cylinders, now.current]), [4, true]);
 });
 
 test('the marks of the startup guard become states, and a new install clears them', async () => {
@@ -70,7 +86,7 @@ test('a copy cut anywhere leaves nothing that iDrive would load', async () => {
     // once the page is listed or armed, every file of it has arrived whole
     if (await there(fake.path(at('Dpf.manifest'))) || await there(fake.path(at('armed')))) {
       for (const name of FILES) {
-        assert.deepEqual(await fs.readFile(fake.path(at(name))), payload.files[name], cut + name);
+        assert.deepEqual(await fs.readFile(fake.path(at(name))), filesFor(payload, 4)[name], cut + name);
       }
     }
     await install(unit, payload);

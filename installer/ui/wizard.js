@@ -34,7 +34,7 @@ function refresh() {
   }
   for (const button of all('[data-needs]')) button.disabled = view.working || !view.connected;
   $('remove').disabled = view.working || !view.connected || !view.installed;
-  $('connect').disabled = $('search').disabled = view.working;
+  $('connect').disabled = $('search').disabled = $('engine').disabled = view.working;
   $('start').disabled = !$('accept').checked;
   $('link').textContent = view.connected ? 'Connected' : 'Not connected';
   $('link').className = 'pill' + (view.connected ? ' good' : '');
@@ -50,6 +50,8 @@ function go(step) {
 function show(status) {
   const [title, kind, detail] = STATES[status.state];
   view.installed = status.state !== 'none' && status.state !== 'removing';
+  // what the head unit was set up for is picked already
+  if (status.cylinders) document.querySelector(`[name="cylinders"][value="${status.cylinders}"]`).checked = true;
   const older = view.installed && status.current === false;
   $('badge').textContent = older ? 'Update available' : title;
   $('badge').className = 'pill ' + (older ? 'wait' : kind);

@@ -32,7 +32,6 @@ enum Image {
     welcome_icon = 55305, faults_icon = 55306, gearbox_icon = 55307, clear_icon = 55308,
     page_backdrops = 55400,  // full and split screen of each page after the filter
     pictures = 55410,        // nothing, then the picture of each page after the filter
-    pictures_six = 55416,    // the injection picture of an engine with six cylinders
     charges = 55420,         // on the moving layer: nothing, then the battery's window filled in ten levels
     dpf_soot = 55440, dpf_burn = 55444, engine_spin = 55448, turbo_spin = 55451,
     points = 55500, plus_sign = 55510, wide_digits = 55511, big_points = 55530,

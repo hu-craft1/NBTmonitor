@@ -6,6 +6,7 @@ const { FOLDER, at, FILES, PROGRAMS, MANIFEST, FRAMEWORK, FRAMEWORK_FOLDER, REMO
 const { symbolsOf } = require('./elf');
 const { UserError } = require('./errors');
 const folder = require('./folder');
+const { filesFor } = require('./payload');
 
 // every name the page library takes from iDrive has to be in this head unit's libraries
 async function checkFramework(unit, needs) {
@@ -20,7 +21,7 @@ async function checkFramework(unit, needs) {
   }
 }
 
-async function install(unit, payload, report = () => {}) {
+async function install(unit, payload, report = () => {}, cylinders = 4) {
   const steps = FILES.length + 3;
   report('Checking the iDrive version', 0, steps);
   await checkFramework(unit, payload.needs);
@@ -30,9 +31,10 @@ async function install(unit, payload, report = () => {}) {
   await unit.remove(at('armed'));
   await unit.remove(at(MANIFEST));
   await unit.run(`chmod 0755 '${FOLDER}'`);
+  const files = filesFor(payload, cylinders);
   for (const [index, name] of FILES.entries()) {
     report('Copying ' + name, index + 1, steps);
-    await unit.write(at(name), payload.files[name], PROGRAMS.includes(name) ? '0755' : '0644');
+    await unit.write(at(name), files[name], PROGRAMS.includes(name) ? '0755' : '0644');
   }
   report('Activating', FILES.length + 1, steps);
   // a new library proves itself again from the next start

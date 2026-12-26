@@ -31,10 +31,16 @@ def page(args, stage):
     nm, providers = build_library(args, library, sources)
     write_symbols(library, nm, providers, stage / "symbols.txt")
     build_images(stage / f"{NAME}_ALL_Images.zip", Panel(args.factory_flag).generate(stage / f"{NAME}.xml"))
+    # the same images with six injectors: the installer copies one of the two sets to the head unit
+    six = stage / "six"
+    six.mkdir()
+    build_images(six / f"{NAME}_ALL_Images.zip", Panel(args.factory_flag, 6).generate(six / f"{NAME}.xml"))
+    (six / f"{NAME}_ALL_Images.zip").replace(stage / f"{NAME}_ALL_Images_6.zip")
+    shutil.rmtree(six)
     shutil.copyfile(HERE / f"page/{NAME}.manifest", stage / f"{NAME}.manifest")
     with ZipFile(stage / f"{NAME}_ALL_Texts.zip", "w", ZIP_DEFLATED) as texts:
         for language in LANGUAGES:
-            settings = "90=NBTmonitor Settings\n91=Injection\n92=Animations\n93=4 cylinders\n94=6 cylinders\n95=On\n96=Off\n"  # the Option menu
+            settings = "90=Animations\n91=On\n92=Off\n"  # the Option menu
             texts.writestr(language + ".txt", f"100000={language}\n1=NBTmonitor\n2=Welcome\n{settings}")
 
 
@@ -52,7 +58,7 @@ def package(stage, folder):
     payload.mkdir(exist_ok=True)
     with ZipFile(folder / f"{NAME}.zip", "w") as archive:
         for path in sorted(stage.iterdir()):
-            if path.name != "symbols.txt":
+            if path.name not in ("symbols.txt", f"{NAME}_ALL_Images_6.zip"):
                 info = ZipInfo(f"{NAME}/" + path.name)
                 info.create_system = 3
                 info.external_attr = (0o100755 if path.name in PROGRAMS else 0o100644) << 16

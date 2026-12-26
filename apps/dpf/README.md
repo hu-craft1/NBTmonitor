@@ -9,10 +9,13 @@ button with the iDrive controller and press it. The DPF page has two tabs, **Mon
 Monitor tab shows Statistics, and pressing it again goes back. The app opens on Welcome, and coming back to it from
 Vehicle information shows the page picked last. Back returns to Vehicle information.
 
-**Option > NBTmonitor Settings** has two entries. **Injection** chooses how many cylinders the engine has, four
-(the default) or six, for the Injection page. **Animations** is on at first and moves the engine, the
-turbocharger and what is in the filter; off, they are drawn still. Both choices are kept in the app's folder
-(`settings`) and survive a reinstall.
+**Option > Animations** is on at first and moves the engine, the turbocharger and what is in the filter; off, they
+are drawn still. The choice is kept in the app's folder (`animations`) and survives a reinstall.
+
+How many cylinders the engine has, four (the default) or six, is picked in the installer on the PC. The build makes
+the images twice, `Dpf_ALL_Images.zip` with four injectors and `Dpf_ALL_Images_6.zip` with six; the installer copies
+one of them to the head unit, under the first name, and writes `4` or `6` into the file `cylinders`. The phone app
+does not ask yet and copies the images for four.
 
 ![The Welcome page](../../docs/images/welcome.png)
 ![The Monitor tab](../../docs/images/dpf-monitor.png)
@@ -293,7 +296,7 @@ covered by the defaults.
 - **The regeneration status** `0x5372` and the meaning of its bit 0 are not confirmed on a car.
 - **The values of the Engine, Turbo, Injection and Battery pages** come from the B47 data descriptions and were not
   compared with another tool.
-- **Six cylinders** were not tried on a car: neither the Option menu on a head unit, nor the answers of an N57 to
+- **Six cylinders** were not tried on a car: neither on a head unit nor the answers of an N57 to
   `22 5595` and `22 5596`.
 - **The identifiers are from the BMW data descriptions, not from a car.** Whether your control unit answers them is only
   known once it has. Check `/fs/ram3/dpf-reader.log` after opening the page: it names, for each value, the identifier

@@ -35,7 +35,8 @@ $('search').addEventListener('click', async () => {
 $('install').addEventListener('click', async () => {
   $('bar').hidden = false;
   $('bar').value = 0;
-  const status = await ask('install', null, 'Installing…');
+  const cylinders = Number(document.querySelector('[name="cylinders"]:checked').value);
+  const status = await ask('install', { cylinders }, 'Installing…');
   $('bar').hidden = true;
   if (!status) return;
   show(status);
@@ -87,5 +88,6 @@ api.build().then(answer => {
 });
 
 $('accept').checked = accepted();
+$('engine').hidden = !api.choosesEngine;
 view.step = accepted() ? 'connect' : 'safety';
 refresh();

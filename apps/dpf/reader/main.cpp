@@ -35,8 +35,8 @@ Status run(Transport& tunnel, const Table& table) {
     dpf::mask_t asked = kIdle;
     while (!stopping) {
         const long long now_ms = nowMs();
-        const dpf::mask_t mask = demand(now_ms);
-        if (mask == kInvalid || now_ms < wanted_ms) {
+        dpf::mask_t mask;
+        if (!demand(now_ms, mask) || now_ms < wanted_ms) {
             fprintf(stderr, "nbt_dpf invalid demand or clock\n");
             return kLocal;
         }
@@ -83,7 +83,7 @@ int main(int argc, char**) {
     static Table table;
     if (!setup() || !load_table(DPF_TABLE, table)) return kUsage;
     if (!lockReader(kLockWaitMs)) { fprintf(stderr, "nbt_dpf reader lock unavailable\n"); return kLocked; }
-    fputs("nbt_dpf start build=29\n", stderr);
+    fputs("nbt_dpf start build=30\n", stderr);
     // the survey of further values was read on the car: it stays off, so it costs no requests
     static Transport tunnel(table, false);
     Status status = clearSamples() ? run(tunnel, table) : kLocal;

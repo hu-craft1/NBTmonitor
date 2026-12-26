@@ -22,7 +22,7 @@ for t in test_values_host test_poll_host test_value_host test_feeds_host test_mi
     g++ -std=c++11 $F -pthread "$ROOT/platform/sport-page/$t.cpp" -o "$t"
     run "$t"
 done
-for t in test_wire_host test_session_host test_choice_host test_wake_host test_unlock_host test_pages_host test_survey_host test_extra_host test_lamp_host test_list_host; do
+for t in test_wire_host test_demand_host test_session_host test_choice_host test_wake_host test_unlock_host test_pages_host test_survey_host test_extra_host test_lamp_host test_list_host; do
     g++ -std=c++11 $F "$DPF/reader/$t.cpp" -o "$t"
     run "$t"
 done

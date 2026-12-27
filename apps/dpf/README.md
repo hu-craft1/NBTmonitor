@@ -14,8 +14,7 @@ are drawn still. The choice is kept in the app's folder (`animations`) and survi
 
 How many cylinders the engine has, four (the default) or six, is picked in the installer on the PC. The build makes
 the images twice, `Dpf_ALL_Images.zip` with four injectors and `Dpf_ALL_Images_6.zip` with six; the installer copies
-one of them to the head unit, under the first name, and writes `4` or `6` into the file `cylinders`. The phone app
-does not ask yet and copies the images for four.
+one of them to the head unit, under the first name, and writes `4` or `6` into the file `cylinders`.
 
 ![The Welcome page](../../docs/images/welcome.png)
 ![The Monitor tab](../../docs/images/dpf-monitor.png)

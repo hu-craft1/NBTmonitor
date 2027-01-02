@@ -7,10 +7,12 @@
 namespace dpf_reader {
 // five is what the car's unit took into one list; a page has at most ten values, so two lists can stay filled
 enum { kPerList = 5, kLists = 2 };
+enum { kRepeats = 3 };  // how often a value the unit says it does not have, or a longer list, is tried again
 
 class List {
 public:
-    List() : asked_(0), group_(0), count_(0) { reset(); }
+    List() : asked_(0), rejected_(0), seen_(0), lacking_(0), group_(0), count_(0), cap_(kPerList), lists_(kLists),
+             repeats_(0), tries_(), off_(false), passing_(false) { reset(); }
 
     // the engine unit's values that are read through a list; one it refuses there is asked by itself again
     dpf::mask_t covers(const Table& table) const {
@@ -29,12 +31,23 @@ public:
     }
     // the session with the unit changed or a request got no usable answer: what the unit holds is not known
     void lost() { holds_[0] = holds_[1] = -1; }
-    // whether a refusal may pass: the lists were given up, or a value was not refused as one the unit does not have
-    bool shaken() const { return off_ || passing_; }
+    // whether a refusal may pass: its reason says so, or what it cut off was not tried often enough
+    bool shaken() const { return passing_ || (rejected_ & ~lacking_) || (shortened() && repeats_ < kRepeats); }
+    // whether to try everything again, with the values refused one by one too. one that a list took before, or
+    // that tells a regeneration, is never given up
+    bool doubtful(dpf::mask_t refused) const {
+        const dpf::mask_t alert = dpf::bit(dpf::filter_temp) | dpf::bit(dpf::regen_wanted);
+        return off_ || shaken() || (rejected_ & refused & (seen_ | alert));
+    }
     // after the extended session was asked for or a refusal that may pass, everything is tried again
     void reset() {
+        const bool counted = !off_ && !passing_;
+        if (counted && shortened()) ++repeats_;
         suspect_ = dpf::metric_count;
-        for (unsigned i = 0; i < dpf::metric_count; ++i) tried_[i] = 0;
+        for (unsigned i = 0; i < dpf::metric_count; ++i) {
+            tried_[i] = 0;
+            if (counted && (rejected_ & dpf::bit(i)) && ++tries_[i] >= kRepeats) lacking_ |= dpf::bit(i);
+        }
         cap_ = kPerList;
         lists_ = kLists;
         rejected_ = denied_ = full_ = filled_[0] = filled_[1] = 0;
@@ -63,35 +76,16 @@ public:
             filled_[at] = 0;
             return;
         }
+        seen_ |= dpf::bit(next());
+        lacking_ &= ~dpf::bit(next());
+        tries_[next()] = 0;
         if (filled_[at]++ || order_[group_ * cap_] != suspect_) return;
         cap_ = full_;  // the value refused further down is taken as a first one: the list was full
         suspect_ = dpf::metric_count;
         regroup();
     }
 
-    // the unit said no
-    void refused(const Table& table, unsigned nrc) {
-        const bool service = nrc == 0x11 || nrc == 0x12 || nrc == 0x7F;
-        const bool fill = holds_[slot()] == int(group_) && !reading();
-        passing_ = passing_ || (!service && nrc != 0x31);
-        if (slot() && (service || !fill || !filled_[slot()])) {
-            lists_ = 1;  // there is no second list: the first one is filled again for every set of five
-        } else if (reading()) {
-            off_ = ++denied_ > 2;
-            lost();
-            return;
-        } else if (service || !fill) {
-            off_ = true;
-        } else if (filled_[slot()]) {
-            suspect_ = next();  // full, or a value it does not have: it is asked as a first one next
-            full_ = filled_[slot()];
-        } else {
-            if (more(table, next())) ++tried_[next()];
-            else rejected_ |= dpf::bit(next());
-            suspect_ = dpf::metric_count;
-        }
-        regroup();
-    }
+    void refused(const Table& table, unsigned nrc);
 
     // the reply of a whole list, the values in the order they were added. false when its length is another,
     // as of a unit that keeps only the value added last
@@ -117,10 +111,13 @@ public:
         }
         denied_ = 0;
         group_ = (group_ + 1) % groups();
+        if (!group_ && !shortened()) repeats_ = 0;  // the whole page came at full length
         return true;
     }
 
 private:
+    // whether a refusal shortened the lists or took the second one away
+    bool shortened() const { return cap_ < kPerList || lists_ < kLists; }
     // whether the value has a further identifier for a list. the charge has none: the reply of its other one is a block
     bool more(const Table& t, unsigned m) const { return m != dpf::battery_soc && tried_[m] + 1 < t.at[m].choices(); }
     unsigned slot() const { return group_ % lists_; }
@@ -139,11 +136,15 @@ private:
         lost();
     }
 
-    dpf::mask_t asked_, rejected_;
-    unsigned group_, count_, suspect_, cap_, lists_, full_, denied_, filled_[kLists], order_[dpf::metric_count];
+    dpf::mask_t asked_, rejected_, seen_, lacking_;  // seen_: a list has taken it, lacking_: tried often enough
+    unsigned group_, count_, cap_, lists_, repeats_, suspect_, full_, denied_, filled_[kLists];
+    unsigned order_[dpf::metric_count];
     unsigned tried_[dpf::metric_count];  // the identifiers of a value that a list refused
+    unsigned tries_[dpf::metric_count];  // how often a value left out was tried again since a list took it
     int holds_[kLists];  // the set of values each list was emptied for, -1 when that is not known
     bool off_, passing_;
 };
 }
+
+#include "apps/dpf/reader/list_refused.hpp"
 #endif

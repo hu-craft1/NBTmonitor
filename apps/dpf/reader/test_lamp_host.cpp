@@ -108,6 +108,20 @@ void testLog() {
     fclose(stream);
     assert(lines == 3);
 }
+
+// every value is logged when it first comes and never again, however often it is read
+void testLoggedOnce() {
+    const Table table;
+    Diagnostics diagnostics;
+    Samples all;
+    for (unsigned i = 0; i < dpf::metric_count; ++i) all.at[i].stamp_ms = 1000;
+    FILE* stream = tmpfile();
+    assert(stream);
+    diagnostics.arrived(stream, table, all);
+    const long once = ftell(stream);
+    diagnostics.arrived(stream, table, all);
+    assert(once > 0 && ftell(stream) == once && !fclose(stream));
+}
 }
 
 int main() {
@@ -116,5 +130,6 @@ int main() {
     testSilent();
     testUnlocking();
     testLog();
+    testLoggedOnce();
     puts("DPF reader cabin light checks passed");
 }

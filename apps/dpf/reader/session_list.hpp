@@ -33,6 +33,7 @@ inline void Session::listed(Samples& out, long long now_ms) {
             }
         derive(*table_, out, cylinders_);
     }
+    if (list_.shaken() && !again_ms_) again_ms_ = now_ms + kAgainMs;  // also when every value still answers
     if (whole) metric_ = (metric_ + 1) % dpf::fuel_flow;
 }
 }

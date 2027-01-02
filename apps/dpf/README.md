@@ -291,7 +291,8 @@ a timer that asks nothing stays until the next start.
 
 The rule for a running regeneration is the one above, and it has to hold in readings 1.5 s apart. It is told once: again
 only after a minute of readings without a regeneration (and without a request for one), or after the engine stood for
-five minutes, so a stop at the lights does not repeat it.
+five minutes, so a stop at the lights does not repeat it. A popup that did not come up within a minute, or that
+another page took away within three seconds, is asked for again, twice at most.
 
 - **While the app is closed** the page library looks every half minute or so, starting 30 s after the head unit: it
   asks for `44BB`, `44EF` and `5372` alone, for at most 12 s, and stops as soon as the filter is known to be idle. The
@@ -302,8 +303,8 @@ five minutes, so a stop at the lights does not repeat it.
 - **The extended session is not asked for** by these looks. A car that refuses the values until it was asked for gets
   no popup before one of the pages was opened.
 - **While a page is shown** the request `44BB` is read with its values (with `44EF` while a regeneration is requested),
-  so the unit's lists are not filled again for the watch. The Injection page fills both lists: the popup waits there
-  until another page is picked.
+  so the unit's lists are not filled again for the watch. The Injection page of four cylinders fills both lists: the
+  popup waits there until another page is picked.
 
 ## Where the values come from
 

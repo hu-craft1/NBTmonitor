@@ -71,7 +71,7 @@ public:
         if (!shown_ms_) shown_ms_ = ms;
         now_ms_ = ms;
         values_.read(ms);
-        const dpf::mask_t beside = watches() ? dpf_page::watch_beside(page_, values_) : 0;
+        const dpf::mask_t beside = watches() ? dpf_page::watch_beside(page_, values_, cylinders_) : 0;
         values_.demand(ms, page_, tab_, RAM3_DPF_DEMAND, cylinders_, fitted_, beside, oil_);
         if (page_ == dpf_page::faults_page) faults_ = dpf_page::read_faults(since_ms_, ms);
         if (actions_.renew(faults_, last_faults_)) rows_ = 0;  // none is cleared that was not shown

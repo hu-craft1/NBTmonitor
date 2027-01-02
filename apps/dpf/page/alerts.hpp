@@ -6,11 +6,11 @@
 #include "apps/dpf/page/watch.hpp"
 
 namespace dpf_page {
-// what a shown page asks on top of its own values. they stay the same from one reading to the next, so the unit's
-// lists are not filled again, and fit into the two of them, except beside the injection page's, which fill both
-inline dpf::mask_t watch_beside(unsigned page, const Values& v) {
+// what a shown page asks on top of its own values, without one more list of five than those need. only the ten of
+// the injection page of four cylinders leave no room; the twelve of six cylinders take three lists anyway
+inline dpf::mask_t watch_beside(unsigned page, const Values& v, unsigned cylinders) {
     using namespace dpf;
-    if (page == injection_page) return 0;
+    if (page == injection_page && cylinders != 6) return 0;
     // the request alone, one byte: the status is left to the filter's pages, as a car may refuse it
     const mask_t asked = bit(regen_wanted);
     // the temperature tells whether the requested regeneration runs

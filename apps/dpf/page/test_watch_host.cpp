@@ -85,20 +85,27 @@ static void engine() {
     assert(feed(watch, 60000 + off_ms, 10, 1, 600) == 1);
 }
 
+// how many of the unit's lists of five the values take
+static unsigned lists(dpf::mask_t mask) {
+    unsigned count = 0;
+    for (; mask; mask &= mask - 1) ++count;
+    return (count + 4) / 5;
+}
+
 static void beside() {
     const dpf::mask_t wanted = dpf::bit(dpf::regen_wanted), temp = dpf::bit(dpf::filter_temp);
-    assert(!watch_beside(injection_page, reading(10, unread, 1, 600)));
-    assert(watch_beside(engine_page, reading(10, unread, unread, unread)) == wanted);
-    assert(watch_beside(engine_page, reading(10, unread, 0, unread)) == wanted);
-    assert(watch_beside(turbo_page, reading(10, unread, 1, unread)) == (wanted | temp));
+    assert(!watch_beside(injection_page, reading(10, unread, 1, 600), 4));
+    assert(watch_beside(engine_page, reading(10, unread, unread, unread), 4) == wanted);
+    assert(watch_beside(engine_page, reading(10, unread, 0, unread), 4) == wanted);
+    assert(watch_beside(turbo_page, reading(10, unread, 1, unread), 4) == (wanted | temp));
+    // six cylinders: a regeneration is told beside the injection page too, in the three lists its values take
+    assert(watch_beside(injection_page, reading(10, unread, unread, unread), 6) == wanted);
+    assert(watch_beside(injection_page, reading(10, unread, 1, unread), 6) == (wanted | temp));
+    const dpf::mask_t alone = wanted_metrics(injection_page, monitor, 6);
+    assert(lists(alone) == 3 && lists(alone | wanted | temp) == 3);
     // the engine's, turbo's and battery's values stay within the unit's two lists of five with them
     const unsigned pages[] = {engine_page, turbo_page, battery_page};
-    for (unsigned i = 0; i < 3; ++i) {
-        dpf::mask_t mask = wanted_metrics(pages[i], monitor) | wanted | temp;
-        unsigned count = 0;
-        for (; mask; mask &= mask - 1) ++count;
-        assert(count <= 10);
-    }
+    for (unsigned i = 0; i < 3; ++i) assert(lists(wanted_metrics(pages[i], monitor) | wanted | temp) <= 2);
 }
 
 // the reader stays until quick return is switched off, and then as long as the alert's looks need it

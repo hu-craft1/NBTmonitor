@@ -45,7 +45,7 @@ void Watching::run() {
     if (start) page_.startProgram(page_.screen_.program(), now);
     pthread_mutex_unlock(&page_.lock_);
     show(message);
-    popup_.step(now);
+    if (popup_.step(now)) note("popup not seen, asked for again");
     clock_.arm(SPORT_WATCH_MS, 0);
 }
 

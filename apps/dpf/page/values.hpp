@@ -13,7 +13,8 @@ enum Tab { monitor, statistics };
 enum Page { welcome_page, filter_page, engine_page, turbo_page, injection_page, battery_page, gearbox_page,
             faults_page, page_count };
 // hold_ms: how long a page goes on showing an earlier reading while no newer one comes
-enum { max_age_ms = 8000, hold_ms = 60000 };
+// old_ms: what was read that long ago is not shown at all, except tyres and clutches
+enum { max_age_ms = 8000, hold_ms = 60000, old_ms = 1800000 };
 
 // only the values of the page shown are asked for, so each comes back soon. fitted: the car has its filter
 inline dpf::mask_t wanted_metrics(unsigned page, unsigned tab, unsigned cylinders = 4, bool fitted = true,
@@ -45,6 +46,9 @@ inline dpf::mask_t wanted_metrics(unsigned page, unsigned tab, unsigned cylinder
     return bit(regen_count) | bit(interrupted) | bit(since_hours) | bit(since_fuel) | bit(soot_measured) |
            bit(soot_model) | bit(regen_wanted) | bit(regen_locked) | bit(filter_temp) | bit(catalyst_temp);
 }
+
+// whether what was read then may still be shown while the next reading is on its way
+inline bool recent(uint64_t read_ms, uint64_t ms) { return read_ms && ms < read_ms + uint64_t(old_ms); }
 
 class Values {
 public:
@@ -103,14 +107,15 @@ public:
 
 private:
     // tyres and clutches keep their figures; the cabin light is only now; a regeneration's state stays hold_ms after
-    // its reading; others go hold_ms after the page came up or after their reading. shown_ms is 0 while coming up
+    // its reading; others go hold_ms after the page came up or their reading, or at old_ms. shown_ms: 0 while coming up
     static bool held(unsigned metric, const dpf::Sample& last, uint64_t ms, uint64_t shown_ms) {
         using namespace dpf;
         const mask_t state = bit(regen_status) | bit(regen_wanted) | bit(regen_locked);
         if (!last.stamp_ms || metric == cabin_light) return false;
         if (state & bit(metric)) return ms < last.stamp_ms + uint64_t(hold_ms);
+        if ((tyre_metrics | clutch_metrics) & bit(source(metric))) return true;
         const uint64_t from = last.stamp_ms > shown_ms ? last.stamp_ms : shown_ms;
-        return !shown_ms || ((tyre_metrics | clutch_metrics) & bit(source(metric))) || ms < from + uint64_t(hold_ms);
+        return recent(last.stamp_ms, ms) && (!shown_ms || ms < from + uint64_t(hold_ms));
     }
     uint64_t since_ms_;
     bool live_;

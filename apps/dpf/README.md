@@ -212,7 +212,7 @@ These two have not been read from a car yet.
 
 A page shows the last reading of each value, and the last list of fault codes, as soon as it comes up, also after another
 page or a later visit, and replaces it when it is read again: for the first seconds a figure may be an earlier one. What
-is not read again within a minute turns into a dash, except the tyres on Welcome and the gearbox's figures. The state of a regeneration is kept
+is not read again within a minute turns into a dash, except the tyres on Welcome and the gearbox's figures. Apart from those two, nothing read more than half an hour ago is shown. The state of a regeneration is kept
 for a minute at most. A dash means the value is missing or refused by the control unit. After a restart of the head unit every
 value starts empty.
 

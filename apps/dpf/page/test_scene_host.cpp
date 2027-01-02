@@ -125,12 +125,15 @@ static void swings() {
 static void kept() {
     dpf::Sample last[dpf::metric_count];
     memset(last, 0, sizeof last);
-    Values first = wheels(24, 25, 0, 27), none = wheels(0, 0, 0, 0), next = wheels(19, 0, 0, 0);
+    Values first = wheels(24, 25, 0, 27), none = wheels(0, 0, 0, 0), next = wheels(19, 0, 0, 0), old;
     first.recall(last, 2100, 1000);
     none.recall(last, 900000, 800000);
     assert(tyre_picture(none, 0) == tyre_picture(first, 0) && tyre_picture(none, 1) == tyre_picture(first, 1));
     assert(!tyre_picture(none, 2));
     assert(!none.link() && first.link());
+    last[dpf::coolant].stamp_ms = 2000;
+    old.recall(last, 2000 + old_ms, 0);  // the page comes up long after: the tyres stay, the coolant's figure does not
+    assert(old.has(dpf::tyre_fl) && !old.has(dpf::coolant));
     next.recall(last, 900000, 800000);
     assert(next.value(dpf::tyre_fl) == 19 && next.value(dpf::tyre_fr) == 25 && tyre_picture(next, 0) == 2 + 9);
 }

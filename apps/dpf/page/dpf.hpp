@@ -118,7 +118,7 @@ private:
     // the fault codes read last show while the next list is on its way; only a fresh one can be cleared
     const dpf::Faults& listed() const {
         const bool held = !shown_ms_ || now_ms_ < shown_ms_ + uint64_t(dpf_page::hold_ms);
-        return !faults_.stamp_ms && held ? last_faults_ : faults_;
+        return !faults_.stamp_ms && held && dpf_page::recent(last_faults_.stamp_ms, now_ms_) ? last_faults_ : faults_;
     }
     dpf_page::Scene scene() const {
         dpf_page::Scene scene;

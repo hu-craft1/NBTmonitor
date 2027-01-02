@@ -59,6 +59,8 @@ iDrive switches between both by itself, so the page's code updates all images an
 
 Install with `armed`. USB disable markers or `disabled` block startup. A same-boot reload, an unproven
 `attempt` or interrupted first display (`active` without `displayed`) disables the app on the next load.
+An app with `proven` is only left out until the head unit starts again after a same-boot reload (`restarted`), and
+disabled when the next drive has one too (`restarted-before`).
 While an app without `proven` runs its first two minutes, `platform/idrive/notice.hpp` asks the driver in an iDrive
 popup to leave the head unit on. Several new apps share one popup. `tools/build/first_start_notice.py` adds it to
 every page's description and takes the ids 6 to 9 and 11 to 18.

@@ -53,7 +53,7 @@ async function install(unit, payload, report = () => {}, cylinders = 4, language
   }
   report('Activating', names.length + 1, steps);
   // a new library proves itself again from the next start
-  for (const name of ['proven', 'displayed', 'active', 'disabled', 'attempt']) {
+  for (const name of ['proven', 'displayed', 'active', 'disabled', 'attempt', 'restarted', 'restarted-before']) {
     await unit.remove(at(name));
     await unit.remove(at(name + '.tmp'));
   }

@@ -52,7 +52,7 @@ const BUILT = [LIBRARY, 'Dpf.xml', 'nbt_sport', 'nbt_dpf', 'dids.cfg', ...PACKS,
   ...XDRIVE_PROGRAMS, ...XDRIVE_PACKS, ...DRIVE_PACKS, ...XDRIVE_PANELS, MANIFEST];
 const PROGRAMS = [LIBRARY, 'nbt_sport', 'nbt_dpf', ...XDRIVE_PROGRAMS];
 // marks written by the startup guard of the page
-const FLAGS = ['armed', 'attempt', 'disabled', 'proven', 'displayed', 'active'];
+const FLAGS = ['armed', 'attempt', 'disabled', 'restarted', 'restarted-before', 'proven', 'displayed', 'active'];
 // what the page keeps itself: the choices of OPTION > Settings
 const SETTINGS = ['animations', 'regeneration-alert', 'quick-return'];
 // a choice of the look of the pages, which this version does not have: it is only removed

@@ -11,6 +11,7 @@
 namespace page_guard {
 struct Paths {
     const char *directory, *armed, *attempt, *attempt_tmp, *disabled, *disabled_tmp;
+    const char *restarted, *restarted_before;  // a proven app was started twice in this boot, in the one before
     const char *loaded, *usb0, *usb1;
 };
 
@@ -85,17 +86,32 @@ inline bool allow(const Paths& paths, const char*& decision) {
     return false;
 }
 
+// a second start within a boot leaves a proven app out until the next one. it need not be the app's fault, so only
+// two such boots in a row switch it off
+inline const char* restarted_again(const Paths& paths) {
+    const bool twice = !absent(paths.restarted_before);
+    const bool kept = mark(paths.directory, twice ? paths.disabled : paths.restarted, paths.disabled_tmp);
+    if (!twice) return kept ? "skip: same-boot restart" : "skip: same-boot restart; mark write failed";
+    return kept ? "skip: same-boot restart twice; disabled" : "skip: same-boot restart twice; disabled write failed";
+}
+
+// the first start of a boot: a restart marked in the boot before is that one's now, an older one is forgotten
+inline void new_boot(const Paths& paths) {
+    if (absent(paths.restarted_before) && absent(paths.restarted)) return;
+    if (rename(paths.restarted, paths.restarted_before) != 0) unlink(paths.restarted_before);
+    sync_directory(paths.directory);
+}
+
 // A start that was proven once is only watched within one boot, so it writes nothing to flash.
 inline bool allow_proven(const Paths& paths, const char*& decision) {
     if (!absent(paths.usb0) || !absent(paths.usb1)) decision = "skip: USB disable";
     else if (!absent(paths.disabled)) decision = "skip: disabled";
-    else if (!absent(paths.loaded)) {
-        decision = mark(paths.directory, paths.disabled, paths.disabled_tmp) ?
-            "skip: same-boot restart; disabled" : "skip: same-boot restart; disabled write failed";
-    } else if (access(paths.armed, F_OK) != 0) decision = "skip: not armed";
+    else if (!absent(paths.loaded)) decision = restarted_again(paths);
+    else if (access(paths.armed, F_OK) != 0) decision = "skip: not armed";
     else {
         const int fd = open(paths.loaded, O_WRONLY | O_CREAT | O_EXCL, 0644);
         if (fd >= 0 && close(fd) == 0) {
+            new_boot(paths);
             decision = "load: proven earlier";
             return true;
         }

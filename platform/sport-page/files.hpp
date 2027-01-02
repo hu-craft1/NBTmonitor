@@ -15,7 +15,8 @@ extern const Files files;
 
 // home is the install folder; the RAM files are full paths
 #define SPORT_PAGE_FILES(home, library, want, did, loaded, page_log, reader_log, tag) {                        \
-    {home, home "/armed", home "/attempt", home "/attempt.tmp", home "/disabled", home "/disabled.tmp", loaded,  \
+    {home, home "/armed", home "/attempt", home "/attempt.tmp", home "/disabled", home "/disabled.tmp",          \
+     home "/restarted", home "/restarted-before", loaded,                                                       \
      "/fs/usb0/disable_aacp.txt", "/fs/usb1/disable_aacp.txt"},                                                 \
     home "/proven", home "/proven.tmp", home "/active", home "/active.tmp", home "/displayed",                   \
     home "/displayed.tmp", home "/" library, home "/nbt_sport", reader_log, want, want ".tmp", did, page_log, tag \

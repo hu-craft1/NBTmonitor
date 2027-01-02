@@ -9,7 +9,7 @@
 using namespace page_guard;
 
 static const Paths paths = {".", "armed", "attempt", "attempt.tmp", "disabled", "disabled.tmp",
-                            "ram/loaded", "usb0", "usb1"};
+                            "restarted", "restarted-before", "ram/loaded", "usb0", "usb1"};
 
 static void put(const char* path) {
     const int fd = open(path, O_WRONLY | O_CREAT, 0644);
@@ -21,6 +21,32 @@ static bool starts() {
     const bool loads = allow(paths, reason);
     puts(reason);
     return loads;
+}
+
+static bool proven_starts() {
+    const char* reason = 0;
+    const bool loads = allow_proven(paths, reason);
+    puts(reason);
+    return loads;
+}
+
+static void boot() { assert(!unlink("ram/loaded")); }
+
+// iDrive's process may be restarted for reasons of its own: that leaves out an app that works until the next boot,
+// and only two boots in a row switch it off
+static void restarts() {
+    assert(!unlink("disabled"));
+    boot();
+    assert(proven_starts() && !proven_starts() && !proven_starts() && absent("disabled"));
+    boot();
+    assert(proven_starts());  // the next drive has the app, and this one goes well
+    boot();
+    assert(proven_starts() && absent("restarted") && absent("restarted-before"));
+    assert(!proven_starts() && absent("disabled"));
+    boot();
+    assert(proven_starts() && !proven_starts() && !absent("disabled"));
+    boot();
+    assert(!proven_starts());
 }
 
 int main() {
@@ -37,5 +63,6 @@ int main() {
     // a second start within the same boot counts too
     assert(!unlink("disabled") && !unlink("attempt") && starts());
     assert(!starts() && !absent("disabled"));
+    restarts();
     puts("startup guard passed");
 }

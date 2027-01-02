@@ -18,6 +18,9 @@ ALERTS = {"en": ("Regeneration alert", "On", "Off"), "ro": ("Alertă de regenera
 # the menu that keeps the reader ready for five minutes, On and Off
 RETURNS = {"en": ("Quick return (5 min)", "On", "Off"), "ro": ("Revenire rapidă (5 min)", "Pornită", "Oprită"),
            "fr": ("Retour rapide (5 min)", "Activé", "Désactivé"), "de": ("Schnelle Rückkehr (5 min)", "An", "Aus")}
+# the button that takes the app off the head unit, and its Yes
+UNINSTALLS = {"en": ("Uninstall", "Yes, uninstall"), "ro": ("Dezinstalare", "Da, dezinstalează"),
+              "fr": ("Désinstaller", "Oui, désinstaller"), "de": ("Deinstallieren", "Ja, deinstallieren")}
 current = ["en"]
 
 
@@ -25,7 +28,8 @@ current = ["en"]
 def menu_lines(language):
     welcome, animations, on, off, settings, reboot, yes = MENUS[language]
     rows = [(1, "NBTmonitor"), (2, welcome), (90, animations), (91, on), (92, off), (93, settings),
-            *enumerate(ALERTS[language], 94), (99, reboot), (100, yes), *enumerate(RETURNS[language], 101)]
+            *enumerate(ALERTS[language], 94), (99, reboot), (100, yes), *enumerate(RETURNS[language], 101),
+            *enumerate(UNINSTALLS[language], 104)]
     return "".join(f"{number}={text}\n" for number, text in rows)
 
 

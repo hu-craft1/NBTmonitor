@@ -2,7 +2,7 @@
 // Copyright (C) 2026 HUCraft
 // installing and removing NBTmonitor, in an order that leaves a cut connection harmless
 const { FOLDER, at, FILES, PACKS, PROGRAMS, MANIFEST, FRAMEWORK, FRAMEWORK_FOLDER, REMOVAL_ASKED,
-  REMOVAL_WAITS, LANGUAGE, CAR, PLATE, FILTER, XDRIVE, XDRIVE_PROGRAMS } = require('./app');
+  REMOVAL_WAITS, LANGUAGE, CAR, PLATE, FILTER, XDRIVE, XDRIVE_PROGRAMS, UNINSTALL } = require('./app');
 const { symbolsOf } = require('./elf');
 const { UserError } = require('./errors');
 const folder = require('./folder');
@@ -52,8 +52,9 @@ async function install(unit, payload, report = () => {}, cylinders = 4, language
     await unit.write(at(name), files[name], PROGRAMS.includes(name) ? '0755' : '0644');
   }
   report('Activating', names.length + 1, steps);
-  // a new library proves itself again from the next start
-  for (const name of ['proven', 'displayed', 'active', 'disabled', 'attempt', 'restarted', 'restarted-before']) {
+  // a new library proves itself again from the next start, and an uninstall asked for in the car is off
+  const marks = ['proven', 'displayed', 'active', 'disabled', 'attempt', 'restarted', 'restarted-before'];
+  for (const name of [...marks, UNINSTALL]) {
     await unit.remove(at(name));
     await unit.remove(at(name + '.tmp'));
   }

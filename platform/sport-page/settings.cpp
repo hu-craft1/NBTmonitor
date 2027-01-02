@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// the Option menu's settings: radio buttons for the choices of the screen, and the restart of the head unit
+// the Option menu's settings: radio buttons for the screen's choices, the restart of the head unit, the uninstall
 #include "platform/sport-page/page.hpp"
 
 namespace sport_page {
@@ -21,6 +21,8 @@ void Page::configureSettings() {
     }
     const bmw::FocusHandler reboot = {this, askRestart};
     if (screen_.restartable()) addHandler(restart_action, reboot);
+    const bmw::FocusHandler removal = {this, askUninstall};
+    if (screen_.uninstalling(true)) addHandler(uninstall_action, removal);
 }
 
 // a restart the driver asks for is not a failed start, also while a new page is still proving itself
@@ -38,6 +40,20 @@ bool Page::askRestart(void* object, const bmw::Parcel&) {
     pthread_mutex_unlock(&p.lock_);
     if (!live) return false;
     note("restart asked");
+    return true;
+}
+
+// confirmed in the car: marked on the flash, and the next start empties the app's folder
+bool Page::askUninstall(void* object, const bmw::Parcel&) {
+    Page& p = *static_cast<Page*>(object);
+    pthread_mutex_lock(&p.lock_);
+    const bool live = !p.closing_;
+    pthread_mutex_unlock(&p.lock_);
+    if (!live) return false;
+    const page_removal::Paths& paths = files.removal;
+    const bool marked = page_guard::mark(paths.folder, paths.mark, paths.mark_tmp);
+    note(marked ? "uninstall asked" : "uninstall not saved");
+    p.watching_.show(p.screen_.uninstalling(marked));
     return true;
 }
 

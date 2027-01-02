@@ -111,6 +111,23 @@ static void restarting() {
     assert(ms <= page_runtime::now_ms() && page_runtime::now_ms() < ms + 1000);
 }
 
+// OPTION > Settings > Uninstall > Yes, uninstall: marked for the next start, said by a popup, nothing gone yet
+static void uninstalling() {
+    const unsigned raised = bmw::raised;
+    assert(access("uninstall", F_OK));
+    press(bmw::uninstall);
+    assert(!access("uninstall", F_OK) && bmw::raised == raised + 1);
+    assert(!strcmp(bmw::popupWords[0], "Uninstall NBTmonitor") && !strcmp(bmw::popupWords[1], "OK"));
+    assert(!strcmp(bmw::popupWords[3], "It is removed at the next restart"));
+    assert(!access(sport_page::files.library, F_OK));
+}
+
+// the next start: no page, and the app's files are gone
+static void uninstalled(bmw::IDispatcher& dispatcher, const bmw::Bundle& bundle) {
+    assert(!(sport_page::create<sport_page::Dpf>(dispatcher, "test", bundle, bundle)));
+    assert(access(sport_page::files.library, F_OK) && access("uninstall", F_OK));
+}
+
 static void settings() {
     animations();
     returning();

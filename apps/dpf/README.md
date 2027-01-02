@@ -9,8 +9,8 @@ button with the iDrive controller and press it. The DPF page has two tabs, **Mon
 Monitor tab shows Statistics, and pressing it again goes back. The app opens on Welcome, and coming back to it from
 Vehicle information shows the page picked last. Back returns to Vehicle information.
 
-**Option > Settings** holds **Animations**, **Regeneration alert**, **Quick return** and **Reboot**. The first three are
-on at first. Animations moves the engine, the turbocharger and what is in the filter; off, they are drawn still.
+**Option > Settings** holds **Animations**, **Regeneration alert**, **Quick return**, **Reboot** and **Uninstall**. The
+first three are on at first. Animations moves the engine, the turbocharger and what is in the filter; off, they are drawn still.
 Regeneration alert brings the regeneration popup (below); off, the app asks the control units nothing while it is
 closed. Quick return keeps the reader for five minutes after the page is left; off, it ends after 10 seconds. The
 choices are kept in the app's folder (`animations`, `regeneration-alert`, `quick-return`) and survive a reinstall.
@@ -25,6 +25,12 @@ codes follow it; the first-start notice stays in English. The words are in `pane
 The framework takes each byte of a plain string for a whole letter, so the page's own texts go through
 `platform/idrive/text.hpp`, which hands them over as wide strings. When the framework libraries the page is built
 against do not export what that needs, the build says so, and letters such as `ă`, `ş` and `ţ` lose their marks.
+
+**Option > Settings > Uninstall > Yes, uninstall** takes the app off the head unit without a cable or a PC. It only
+leaves the mark `uninstall` in the app's folder and says so in a popup. At the next start of the head unit (**Reboot**
+does it now) the app empties its folder and removes it before anything of it is used, the manifest first, so that a
+power cut leaves nothing that iDrive would load. Installing again from the PC before that restart calls it off. With
+the xDrive switch set to OFF, set it ON first: the switch goes away with the app. **Not tried on a head unit.**
 
 **Option > Settings > Reboot > Yes, reboot** restarts the head unit. It asks for the same diagnostic hard reset
 as the installer's Restart NBT (`11 01` to the unit's address `63`). The page has no cable to the car's gateway, so

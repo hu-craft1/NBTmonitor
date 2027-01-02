@@ -157,6 +157,9 @@ the **engine load** in place of the pressure's target.
     is closed, not after five minutes. It still stays with the regeneration alert on.
   - **Reboot**, then **Yes, reboot**: restarts the head unit (not tried on a car yet; if nothing happens, hold the
     volume button for 20 seconds).
+  - **Uninstall**, then **Yes, uninstall**: removes the app from the car, without a cable or a PC. It is gone after
+    the next restart of the head unit, for example with **Reboot** (not tried on a car yet). With xDrive OFF, set it
+    ON first.
 
 The language is not chosen in the car: it is picked in the installer.
 
@@ -173,7 +176,7 @@ If the page causes trouble and you have no PC at hand, a USB stick keeps it from
 2. Plug the stick into the car and restart the head unit: hold the volume button for 20 seconds.
 3. NBTmonitor does not load while the stick is there. To have it back, take the stick out and restart again.
 
-This has not been tried on a car yet. To remove the app for good, use **Uninstall** in the installer.
+This has not been tried on a car yet. To remove the app for good, use **Uninstall** in the installer, or in **Option → Settings** in the car.
 
 ## Compatibility
 

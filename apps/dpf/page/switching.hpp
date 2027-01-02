@@ -4,11 +4,15 @@
 #define APPS_DPF_PAGE_SWITCHING_HPP
 #include "apps/dpf/home.h"
 #include "apps/dpf/page/alerts.hpp"
+#include "apps/dpf/page/uninstall.hpp"
 #include "apps/dpf/page/xdrive.hpp"
 
 namespace sport_page {
 class DpfSwitch : public DpfAlerts {
 public:
+    const Message* uninstalling(bool marked) const {
+        return &dpf_page::uninstall_message(language_, marked, xdrive_.pill() != dpf_page::pill_none);
+    }
     // a request is served by a reader started for it
     const char* relaunch() {
         const bool start = start_;

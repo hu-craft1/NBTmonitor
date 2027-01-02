@@ -16,6 +16,11 @@ template<class Shown> struct Plugin {
 
 template<class Shown> bmw::PluginApp* create(bmw::IDispatcher& dispatcher, const char* name,
                                              const bmw::Bundle& params, const bmw::Bundle& cfg) {
+    // asked for in the car: carried out before anything of the app is used
+    if (page_removal::asked(files.removal)) {
+        note(page_removal::erase(files.removal) ? "uninstalled" : "uninstall: the folder is still there");
+        return 0;
+    }
     if (!allow()) return 0;
     // operator new ends the whole process when memory runs out
     void* memory = malloc(sizeof(Plugin<Shown>));

@@ -55,10 +55,14 @@ const PROGRAMS = [LIBRARY, 'nbt_sport', 'nbt_dpf', ...XDRIVE_PROGRAMS];
 const FLAGS = ['armed', 'attempt', 'disabled', 'restarted', 'restarted-before', 'proven', 'displayed', 'active'];
 // what the page keeps itself: the choices of OPTION > Settings
 const SETTINGS = ['animations', 'regeneration-alert', 'quick-return'];
+// OPTION > Settings > Uninstall was confirmed in the car: the next start of the page empties the folder
+const UNINSTALL = 'uninstall';
+// the fault codes that the last clearing took away, kept by the reader
+const CLEARED = 'cleared-faults';
 // a choice of the look of the pages, which this version does not have: it is only removed
 const UNUSED = ['theme'];
 // up to version 1.4 every language's images and texts were on the head unit, for a menu in the car
-const EVERY_FILE = [...FILES, ...XDRIVE_PROGRAMS, ...PACKS, ...FLAGS, ...SETTINGS, ...UNUSED]
+const EVERY_FILE = [...FILES, ...XDRIVE_PROGRAMS, ...PACKS, ...FLAGS, ...SETTINGS, ...UNUSED, UNINSTALL, CLEARED]
   .flatMap(name => [name, name + '.tmp']);
 
 const PAGE_LOG = '/fs/ram3/dpf-page.log';
@@ -72,4 +76,5 @@ const REMOVAL_WAITS = '/fs/ram3/.nbtmonitor-remove';
 
 module.exports = { FOLDER, at, LIBRARY, MANIFEST, FILES, BUILT, CYLINDERS, SENSOR, OIL, IMAGES, TEXTS, PACKS, LANGUAGES,
   LANGUAGE, CAR, CARS, CAR_PACKS, NOFILTER_PACKS, ENGINE_PACKS, PLATE, FILTER, XDRIVE, XDRIVE_PROGRAMS, XDRIVE_PACKS,
-  DRIVE_PACKS, DRIVE_CARS, SWITCH_DRAWINGS, XDRIVE_PANELS, PROGRAMS, FLAGS, EVERY_FILE, PAGE_LOG, LOGS, FRAMEWORK, FRAMEWORK_FOLDER, REMOVAL_ASKED, REMOVAL_WAITS };
+  DRIVE_PACKS, DRIVE_CARS, SWITCH_DRAWINGS, XDRIVE_PANELS, PROGRAMS, UNINSTALL, FLAGS, EVERY_FILE,
+  PAGE_LOG, LOGS, FRAMEWORK, FRAMEWORK_FOLDER, REMOVAL_ASKED, REMOVAL_WAITS };

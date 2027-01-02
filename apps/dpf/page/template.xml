@@ -25,6 +25,8 @@
       <raAction id="982"/>
       <hmiAction id="948" target="960"/>
       <raAction id="952"/>
+      <hmiAction id="1011" target="1013"/>
+      <raAction id="1016"/>
     </actions>
     <models>
       <textIdModel id="3" textId="1" preinst="false"/>
@@ -61,6 +63,9 @@
       <textIdModel id="949" textId="99" preinst="false"/>
       <textIdModel id="950" textId="99" preinst="false"/>
       <textIdModel id="953" textId="100" preinst="false"/>
+      <textIdModel id="1012" textId="104" preinst="false"/>
+      <textIdModel id="1014" textId="104" preinst="false"/>
+      <textIdModel id="1017" textId="105" preinst="false"/>
     </models>
     <events>
       <focusEvent id="20" target="10"/>
@@ -95,6 +100,7 @@
           <button id="925" action="926" model="927" text="Regeneration alert"/>
           <button id="990" action="991" model="992" text="Quick return (5 min)"/>
           <button id="947" action="948" model="949" text="Reboot"/>
+          <button id="1010" action="1011" model="1012" text="Uninstall"/>
         </components>
       </hmiState>
       <hmiState id="903" parentId="920" textModel="904" text="Animations">
@@ -118,6 +124,11 @@
       <hmiState id="960" parentId="920" textModel="950" text="Reboot">
         <components>
           <button id="951" action="952" model="953" text="Yes, reboot"/>
+        </components>
+      </hmiState>
+      <hmiState id="1013" parentId="920" textModel="1014" text="Uninstall">
+        <components>
+          <button id="1015" action="1016" model="1017" text="Yes, uninstall"/>
         </components>
       </hmiState>
     </hmiStates>

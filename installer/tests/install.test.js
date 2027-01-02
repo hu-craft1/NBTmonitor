@@ -193,7 +193,9 @@ test('a copy cut anywhere leaves nothing that iDrive would load', async () => {
 test('a removal is finished only after a restart, and leaves nothing behind', async () => {
   const { fake, unit, payload } = await setup();
   await install(unit, payload);
-  for (const name of ['theme', 'restarted', 'restarted-before']) await fs.writeFile(fake.path(at(name)), '1\n');
+  for (const name of ['theme', 'restarted', 'restarted-before', 'uninstall', 'cleared-faults']) {
+    await fs.writeFile(fake.path(at(name)), '1\n');
+  }
   assert.equal(await finishRemoval(unit), null);
   assert.equal(await askRemoval(unit), 'restart');
   assert.equal((await status(unit, payload)).state, 'removing');
@@ -209,7 +211,9 @@ test('installing again cancels a removal, and unknown files or links stop the wo
   const { fake, unit, payload } = await setup();
   await install(unit, payload);
   await askRemoval(unit);
+  await fs.writeFile(fake.path(at('uninstall')), '1\n');  // asked for in the car
   await install(unit, payload);
+  assert.equal(await there(fake.path(at('uninstall'))), false);
   await fake.restart();
   assert.equal(await finishRemoval(unit), null);
   assert.equal((await status(unit, payload)).state, 'waiting');

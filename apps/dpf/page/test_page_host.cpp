@@ -99,9 +99,11 @@ int main() {
     away();
     hazards();
     restarting();
+    uninstalling();
     page.close();
     bmw::queue = 0;  // what was posted before stays in the dispatcher and does nothing
     usleep(190000);
     assert(!bmw::queue.load());
+    uninstalled(dispatcher, bundle);
     puts("DPF page entry, buttons, titles and re-entry passed");
 }

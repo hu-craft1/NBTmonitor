@@ -13,15 +13,14 @@
 #include "platform/sport-page/sport-page.hpp"
 #include <assert.h>
 #include <atomic>
-
 #define TEST_SPORT_FILES(library, tag)                                                                      \
-    const sport_page::Files sport_page::files = SPORT_PAGE_FILES(".", library, RAM3_SPORT_WANT, RAM3_SPORT_DID, \
-        RAM3_SPORT_LOADED, RAM3_SPORT_PAGE_LOG, "test-sport-reader-log", tag)
+    const sport_page::Files sport_page::files = SPORT_PAGE_FILES(".", library, "test-manifest", RAM3_SPORT_WANT, \
+        RAM3_SPORT_DID, RAM3_SPORT_LOADED, RAM3_SPORT_PAGE_LOG, "test-sport-reader-log", tag)
 
 namespace bmw {
 class IDispatcher {};
 class Bundle {};
-static FocusHandler focus, refresh, choices[7], restart, popup, popupButton;
+static FocusHandler focus, refresh, choices[7], restart, uninstall, popup, popupButton;
 static FocusHandler settings[sport_page::settings_menus], options[sport_page::settings_menus][4];
 static unsigned raised, lowered;  // the watch's popup opened and closed
 static char popupWords[8][sport_page::text_bytes];
@@ -125,6 +124,7 @@ void PluginApp::addHandler(unsigned action, const FocusHandler& button) {
     if (action == 21 || action == sport_page::restart_action) (action == 21 ? refresh : restart) = button;
     if (action >= 22 && action <= 28) choices[action - 22] = button;
     if (action == page_runtime::Popup::dismiss) popupButton = button;
+    if (action == sport_page::uninstall_action) uninstall = button;
     for (unsigned m = 0, i; m < sport_page::settings_menus; ++m)  // i is past the end for another's action
         if ((i = action - sport_page::settings_menu(m).action) < sport_page::max_choices) options[m][i] = button;
 }

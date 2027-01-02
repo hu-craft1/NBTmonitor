@@ -56,6 +56,7 @@ private:
         return true;
     }
     static bool askRestart(void*, const bmw::Parcel&);
+    static bool askUninstall(void*, const bmw::Parcel&);
     void configureSettings();
     void tickSettings(unsigned);
     bool take(unsigned, unsigned);

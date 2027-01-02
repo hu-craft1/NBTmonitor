@@ -16,6 +16,8 @@ g++ -std=c++03 $F -pthread "$ROOT/platform/idrive/test_notice_host.cpp" -o test_
 run test_notice_host
 g++ -std=c++03 $F "$ROOT/platform/idrive/test_guard_host.cpp" -o test_guard_host
 run test_guard_host
+g++ -std=c++03 $F "$ROOT/platform/idrive/test_removal_host.cpp" -o test_removal_host
+run test_removal_host
 g++ -std=c++03 $F -pthread "$ROOT/platform/idrive/test_keep_alive_host.cpp" -o test_keep_alive_host
 run test_keep_alive_host
 for wide in "" -DIDRIVE_WIDE_TEXT; do

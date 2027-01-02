@@ -8,17 +8,18 @@ No tablet and no OBD dongle left in the car: the pages live under **MENU → Veh
 
 TikTok: [@hucraftro](https://www.tiktok.com/@hucraftro)
 
-## New in 1.9
+## New in 2.0
 
-- **Regeneration alert** and **Quick return** can be switched off, in **Option → Settings**.
-- **Clearing fault codes:** the page now says when the engine control unit refused, and what to do once they are cleared.
-- **Engine load and other values** that a control unit has only under a second identifier (seen on an F15 with an N57).
-- **Values come back** after the car refused them for a moment, for example while the engine starts.
-- **Tyre pressures** from the stability control were shown 1 bar too low.
-- **Statistics:** an interrupted regeneration shows as yes or no, not as a number such as 32768.
-- **Page titles** are moved a little to the right, for head units that cut off the first letter.
+- **Uninstall in the car:** **Option → Settings → Uninstall** removes the app without a cable or a PC, at the next
+  restart of the head unit.
+- **A value the control unit refuses once** is asked for again, and no longer stays a dash.
+- **Regeneration popup:** asked for again when it did not come up or was taken away at once. With six cylinders it
+  also comes up beside the Injection page.
+- **A restart of iDrive** during a drive no longer switches the app off for good.
+- **Old readings:** what was read more than half an hour ago is not shown, except tyres and the gearbox's figures.
+- **Uninstall in the installer** no longer stops at the fault codes kept before a clearing.
 
-All but the page titles come from [OrpheeGT](https://github.com/OrpheeGT).
+The refused values, the popup, the restart and the old readings come from [OrpheeGT](https://github.com/OrpheeGT).
 
 ## xDrive ON/OFF
 
@@ -206,6 +207,7 @@ This has not been tried on a car yet. To remove the app for good, use **Uninstal
   MOST 4.3 was not tried by NBTmonitor on any head unit.
 - The changes of version 1.8 have not been tried in a car.
 - The changes of version 1.9 have not been tried in a car.
+- The changes of version 2.0 have not been tried in a car.
 
 Where each value comes from and what is not verified: [apps/dpf/README.md](apps/dpf/README.md).
 
@@ -280,7 +282,7 @@ npm run dist
 **xDrive ON/OFF:** [NBTxDrive](https://github.com/SFGtoha/NBTxDrive) by [SFGtoha](https://github.com/SFGtoha), used
 with the author's agreement.
 
-**Code:** [OrpheeGT](https://github.com/OrpheeGT), for the fixes of versions 1.8 and 1.9.
+**Code:** [OrpheeGT](https://github.com/OrpheeGT), for the fixes of versions 1.8, 1.9 and 2.0.
 
 **Reports and ideas:** [4ntaury](https://github.com/4ntaury), for the N47 report and the DPF filter's kilometres
 ([#12](https://github.com/hu-craft1/NBTmonitor/issues/12), [#14](https://github.com/hu-craft1/NBTmonitor/issues/14)).

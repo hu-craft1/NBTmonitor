@@ -11,7 +11,7 @@ import sys
 REPOSITORY = Path(__file__).resolve().parents[2]
 INSTALLER = REPOSITORY / "build" / "installer" / "NBTmonitor-Installer.exe"
 # what the installer is built from
-PROGRAM = ("apps", "platform", "installer", "tools/build", "package.json", "package-lock.json")
+PROGRAM = ("apps", "platform", "third_party", "installer", "tools/build", "package.json", "package-lock.json")
 
 
 def tool(name):

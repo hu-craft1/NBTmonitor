@@ -89,12 +89,8 @@ public:
         copy(dpf_page::Models(shown, page_, tab_, beat, scene), ids);
         texts_.compose(page_, scene, listed(), rows_, shown, tab_);
     }
-    // the backdrop and the large pictures, so that a page picked is there before its figures
-    bool early(unsigned i) const {
-        using namespace dpf_page;
-        const unsigned model = first() + i;
-        return model == backdrop || model == split_backdrop || model == picture || model == moving ||
-               model == photo || model == load || model == percent || model == percent + 1;
+    unsigned rank(unsigned i, unsigned shown, unsigned wanted) const {
+        return dpf_page::draw_rank(first() + i, shown, wanted);
     }
     void blank(unsigned* ids) {
         copy(dpf_page::Models(dpf_page::Values(), dpf_page::welcome_page, dpf_page::monitor), ids);

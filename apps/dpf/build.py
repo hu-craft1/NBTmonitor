@@ -54,7 +54,7 @@ def fault_lists():
 
 def page(args, stage):
     shared = ROOT / "platform/sport-page"
-    files = ("page.cpp", "visit.cpp", "subscriptions.cpp", "tick.cpp", "settings.cpp", "watching.cpp")
+    files = ("page.cpp", "visit.cpp", "draw.cpp", "subscriptions.cpp", "tick.cpp", "settings.cpp", "watching.cpp")
     sources = [HERE / "page/entry.cpp", *(shared / f for f in files)]
     library = stage / f"lib{NAME}.so"
     flags, include, lists = [], stage / "include", fault_lists()

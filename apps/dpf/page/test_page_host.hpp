@@ -28,39 +28,7 @@ inline void open(unsigned page) {
     press(bmw::choices[page - 1]);
     bmw::dispatch();
 }
-// where in the order of the writes since a mark a model was first written, -1 when it was not
-inline int written(unsigned mark, unsigned model) {
-    for (unsigned i = mark; i < bmw::ordered; ++i)
-        if (bmw::order[i % 1024] == model) return int(i - mark);
-    return -1;
-}
-
-// the image models in the order of the writes since a mark, the first of them
-inline unsigned firstImage(unsigned mark) {
-    for (unsigned i = mark; i < bmw::ordered; ++i) {
-        const unsigned model = bmw::order[i % 1024];
-        if (model >= dpf_page::backdrop && model <= dpf_page::last_slot) return model;
-    }
-    return 0;
-}
-
-// leaving a page: its words go first, then the new backdrop and picture, and the figures after them
-inline void turns() {
-    open(dpf_page::gearbox_page);
-    unsigned mark = bmw::ordered;
-    open(dpf_page::engine_page);
-    assert(firstImage(mark) == dpf_page::backdrop);
-    for (unsigned i = 0; i < 10; ++i) {
-        const int cleared = written(mark, dpf_page::clutch_texts + i);
-        assert(cleared >= 0 && cleared < written(mark, dpf_page::backdrop));
-        assert(!bmw::labels[dpf_page::clutch_texts + i][0]);
-    }
-    mark = bmw::ordered;
-    open(dpf_page::faults_page);
-    assert(firstImage(mark) == dpf_page::backdrop);
-    const int picture = written(mark, dpf_page::picture), figure = written(mark, dpf_page::soot_cells);
-    assert(picture >= 0 && figure >= 0 && picture < figure);
-}
+#include "apps/dpf/page/test_page_turns_host.hpp"  // after what it uses
 
 // OPTION > Settings > Animations > Off: the turbo stands still, and On turns it again
 static void animations() {

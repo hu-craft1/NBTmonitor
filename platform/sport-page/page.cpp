@@ -19,7 +19,7 @@ Page::Page(bmw::IDispatcher& d, const char* name, const bmw::Bundle& params, con
       screen_(screen), titled_(0), timing_(screen.timing()), readings_(screen.readings()), images_(), texts_(),
       written_(0), icon_(0), writes_(0), seen_(0), timer_(0), queued_(0), live_(0), blankTries_(0), guardTries_(0),
       faults_(0), readerStarts_(0), refused_(0), proofTries_(0), proofAsks_(0), created_(page_runtime::now_ms()),
-      entered_(0), firstQuery_(0), firstShown_(0), readerAsked_(0), ticked_(0), reader_(0), picked_(0) {
+      entered_(0), firstQuery_(0), firstShown_(0), readerAsked_(0), ticked_(0), reader_(0), picked_(0), turn_() {
     screen_.blank(images_);
     pthread_mutex_init(&lock_, 0);
     pthread_mutex_init(&cds_lock_, 0);
@@ -125,7 +125,7 @@ bool Page::press(Page& p, unsigned page) {
     if (live && page) p.screen_.pick(page);
     if (live && !page) p.screen_.flag();
     if (live) p.picked_ = page_runtime::now_ms();
-    if (live) p.writes_ = 0;
+    if (live) p.writes_ = 0, p.turn_ = Turn();
     if (live) p.hurry();  // the page picked is drawn now, not on the next beat
     pthread_mutex_unlock(&p.lock_);
     return live;

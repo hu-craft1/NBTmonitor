@@ -72,13 +72,13 @@ static void statisticsRows() {
     assert(!strcmp(texts.at(first + 4), "no  /  yes") && !strcmp(texts.at(first + 5), "245 / -7  |  MOST"));
     texts.compose(filter_page, Scene(), dpf::Faults(), 0, history(figures, 10), monitor);
     assert(!texts.at(first)[0] && !texts.at(first + 5)[0]);
-    // the Monitor tab's only line, the filter's life: a dash for what is not said, and for 0 km since the change
-    assert(strstr(texts.at(count_text - entry_texts), "Filter: -- km left  |  -- km done"));
+    const char* line = texts.at(count_text - entry_texts);  // the filter's life: no km done when unsaid or 0
+    assert(strstr(line, "Filter: -- km left") && !strstr(line, "done"));
     int life[][2] = {{dpf::life_left, 180000}, {dpf::since_change, 60000}};
     texts.compose(filter_page, Scene(), dpf::Faults(), 0, history(life, 2), monitor);
     assert(strstr(texts.at(count_text - entry_texts), "Filter: 180000 km left  |  60000 km done"));
     life[1][1] = 0, texts.compose(filter_page, Scene(), dpf::Faults(), 0, history(life, 2), monitor);
-    assert(strstr(texts.at(count_text - entry_texts), "Filter: 180000 km left  |  -- km done"));
+    assert(strstr(line, "Filter: 180000 km left") && !strstr(line, "done"));
 }
 
 // the first press turns the button into the bin, the second asks, and only a later one sends the request

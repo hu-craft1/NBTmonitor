@@ -39,8 +39,8 @@ public:
     virtual void select(const SportData&, unsigned* ids) = 0;
     // the images of an empty page, which the description installs
     virtual void blank(unsigned* ids) = 0;
-    // whether this model is written before the others: what covers most of the page
-    virtual bool early(unsigned) const { return false; }
+    // the turn, 0 to 3, in which a changed image is written: the lower the sooner
+    virtual unsigned rank(unsigned, unsigned, unsigned) const { return 0; }
     virtual unsigned readings() const { return SPORT_ALL; }
     virtual const Feed* feed(unsigned) const { return 0; }
     virtual void deliver(unsigned, const char*, uint64_t) {}

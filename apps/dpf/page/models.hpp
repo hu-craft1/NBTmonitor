@@ -14,6 +14,21 @@ inline unsigned padded(unsigned image, unsigned glyphs) {
     return image == plus_sign ? glyphs + 22 : image;
 }
 
+// the pictures that draw nothing
+inline bool draws_nothing(unsigned image) {
+    return image == corr_blank || image == pictures || image == charges || image == no_filter || image == no_load ||
+           image == big_digits + 11 || image == monitor_digits + 11 || image == monitor_digits + 22 ||
+           image == button_glyphs + 11 || image == line_glyphs + 11;
+}
+
+// the turn of a changed image, so that nothing of a page left lies on the new one: what goes away, then the
+// backdrops, then what shows something else, then what is new
+inline unsigned draw_rank(unsigned model, unsigned shown, unsigned wanted) {
+    if (draws_nothing(wanted)) return 0;
+    if (model == backdrop || model == split_backdrop) return 1;
+    return draws_nothing(shown) ? 3 : 2;
+}
+
 struct Models : sport_page::ImageSet<backdrop, last_slot> {
     enum { size = last_slot - backdrop + 1 };
 

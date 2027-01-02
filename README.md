@@ -18,6 +18,10 @@ TikTok: [@hucraftro](https://www.tiktok.com/@hucraftro)
 - **A restart of iDrive** during a drive no longer switches the app off for good.
 - **Old readings:** what was read more than half an hour ago is not shown, except tyres and the gearbox's figures.
 - **Uninstall in the installer** no longer stops at the fault codes kept before a clearing.
+- **Easier to read:** larger tyre pressures and a larger notice on the welcome page, and a lighter line for the
+  filter's life on the Monitor tab.
+- **Turning pages:** the texts and pictures of the page left go before the new page comes, and a button pressed while
+  a page is drawn stops that drawing.
 
 The refused values, the popup, the restart and the old readings come from [OrpheeGT](https://github.com/OrpheeGT).
 

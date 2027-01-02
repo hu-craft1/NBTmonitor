@@ -22,6 +22,7 @@
 #include "platform/sport-page/page.cpp"
 #include "platform/sport-page/settings.cpp"
 #include "platform/sport-page/visit.cpp"
+#include "platform/sport-page/draw.cpp"
 #include "platform/sport-page/subscriptions.cpp"
 #include "platform/sport-page/tick.cpp"
 #include "platform/sport-page/watching.cpp"

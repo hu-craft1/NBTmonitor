@@ -80,6 +80,7 @@ private:
     void reportGap(Subscription&, uint64_t);
     void reportPause(uint64_t);
     void reportDraw(uint64_t);
+    void took(unsigned image, uint64_t since);
     void prove();
     void tick() { dispatch(1); }
     void rescue() { dispatch(2); }
@@ -116,6 +117,8 @@ private:
     pid_t reader_;
     Program program_;
     uint64_t picked_;  // when a button was pressed, until the page it picked is drawn
+    // where the time of that drawing went, for the log
+    struct Turn { unsigned waited_ms, images_ms, slowest_ms, slowest_image; } turn_;
 };
 }
 #endif

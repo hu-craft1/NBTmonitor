@@ -78,11 +78,13 @@ static void blankAndButtons() {
     assert(id(empty, percent+2) == big_digits + 11);
     assert(id(empty, corr_cells) == tyre_pictures && id(empty, corr_cells+1) == tyre_pictures + tyre_block);
     assert(id(empty, corr_cells+far_doors_box) == corr_blank && id(empty, corr_cells+boot_box) == corr_blank);
-    // the backdrops and the large pictures are written before the figures
-    for (unsigned slot = backdrop; slot <= last_slot; ++slot) {
-        const bool large = slot <= percent + 1 || slot == picture || slot == moving;
-        assert(screen.early(slot - backdrop) == large);
-    }
+    // a page left goes first, then the backdrops, then what shows something else, then what is new
+    assert(screen.rank(picture - backdrop, tyre_pictures, pictures) == 0);
+    assert(screen.rank(soot_cells - backdrop, monitor_digits + 3, monitor_digits + 11) == 0);
+    assert(screen.rank(0, welcome_backdrop, monitor_backdrop) == 1);
+    assert(screen.rank(split_backdrop - backdrop, welcome_split, split_monitor_backdrop) == 1);
+    assert(screen.rank(photo - backdrop, car_cabin, filter_image) == 2);
+    assert(screen.rank(soot_cells - backdrop, monitor_digits + 11, monitor_digits + 3) == 3);
     screen.select(SportData(), ids);
     assert(!memcmp(ids, empty, screen.count() * sizeof(unsigned)));
     screen.pick(filter_page);

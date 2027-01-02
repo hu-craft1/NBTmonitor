@@ -78,14 +78,14 @@ private:
     // under the Monitor tab's status, in the middle: spaces of 10 pixels lead up to it from the label's left edge
     void life(const Values& v) {
         const Figure left(v, dpf::life_left);
-        Figure done(v, dpf::since_change);
-        // an engine control unit that does not count it answers 0: a dash says that better than "0 km done"
-        if (v.has(dpf::since_change) && !v.value(dpf::since_change)) snprintf(done.text, sizeof done.text, "--");
+        const Figure done(v, dpf::since_change);
+        // an engine control unit that does not count the km done answers 0: the line then says what is left
+        const char* format = v.has(dpf::since_change) && v.value(dpf::since_change) ? words_->life : words_->left;
         char line[bytes];
-        snprintf(line, bytes, words_->life, left.text, done.text);
+        snprintf(line, bytes, format, left.text, done.text);
         const int spaces = (936 - width(line)) / 20, lead = spaces < 0 ? 0 : spaces > 30 ? 30 : spaces;
         memset(slot(count_text), ' ', lead);
-        snprintf(slot(count_text) + lead, bytes - lead, words_->life, left.text, done.text);
+        snprintf(slot(count_text) + lead, bytes - lead, format, left.text, done.text);
     }
 
     // about as many pixels as the head unit's font takes for the words

@@ -66,8 +66,8 @@ def signature(image):
     write(image, 96, 329, "Powered by", 22, GRAY, room=120)
     write(image, 96, 366, "HUCraft", 37, WHITE, "Bold")
     right = min(1006, image.width - 18)
-    write(image, right, 350, LINK, 23, WHITE, "Bold", "rs")
-    write(image, right, 369, NOTICE, 15, GRAY, anchor="rs", room=270)
+    write(image, right, 347, LINK, 23, WHITE, "Bold", "rs")
+    write(image, right, 370, NOTICE, 20, TEXT, anchor="rs", room=320)
 
 
 def page_marks(image, fitted=True):

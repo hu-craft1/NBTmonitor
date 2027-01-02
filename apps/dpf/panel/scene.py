@@ -51,10 +51,6 @@ CARDS = (
 )
 
 
-# the frame of the filter's life on the Monitor tab: left, top, width and height
-LIFE = (92, 291, 840, 39)
-
-
 # the six cards of a Monitor tab with the picture between the two columns of a full screen
 def monitor(split, cards=CARDS, names=("Monitor", "Statistics")):
     image = Image.new("RGBA", (690 if split else 1024, 374))
@@ -72,8 +68,6 @@ def monitor(split, cards=CARDS, names=("Monitor", "Statistics")):
         flow.text(unit)
         groups += flow.groups
     tabs(image, 0, ((30, 330), (360, 660)) if split else ((100, 460), (490, 850)), names)
-    if names and not split:  # round the line on the filter's life, a text the page writes: panel/labels.py
-        image.alpha_composite(outlined(LIFE[2], LIFE[3], 11, LINE), LIFE[:2])
     return image, groups, []
 
 

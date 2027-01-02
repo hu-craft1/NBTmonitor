@@ -103,18 +103,18 @@ static pid_t launch(const char* program) {
 }
 static bool alive(pid_t) { return false; }
 }
-
 namespace bmw {
-static unsigned calls, rejected, id, models[258];
+static unsigned calls, rejected, id, models[258], rejectModel;
 static unsigned order[1024], ordered;  // the models in the order they were written
 static bool blur;
-static unsigned rejectModel;
+static const FocusHandler* meanwhile;  // a button pressed while the next image is written, once
 ImageID::ImageID(unsigned value) { id = value; }
 bool PluginApp::updateModel(unsigned model, const ImageID&) {
     assert(model >= 32 && model <= 257);
     ++calls;
     order[ordered++ % 1024] = model;
     if (blur) setFocus(false);
+    if (const FocusHandler* button = meanwhile) meanwhile = 0, button->function(button->object, Parcel());
     if (model == rejectModel) return false;
     if (rejected) return --rejected, false;
     models[model] = id;

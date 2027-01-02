@@ -55,7 +55,10 @@ bool Page::update(uint64_t now) {
     unlabel(true);
     if (started_ && shown_) retitle();
     if (!started_ || !shown_) return true;
+    const uint64_t asked = picked_;
+    if (asked && now > asked) turn_.waited_ms = unsigned(now - asked);
     if (!apply(target)) return false;
+    if (picked_ != asked) return true;  // another page was asked for meanwhile: the next beat draws it
     if (started_ && shown_) relabel();
     if (started_ && shown_) reicon();
     if (!started_ || !shown_) return true;
@@ -82,14 +85,6 @@ bool Page::update(uint64_t now) {
     const unsigned wanted = (readings_ & (SPORT_RPM | SPORT_KMH)) | ((readings_ & (SPORT_COOLANT | SPORT_OIL)) >> 1);
     requestReader(now, mask & wanted);
     return true;
-}
-
-// from the press of a button to the new page being handed to the display
-void Page::reportDraw(uint64_t now) {
-    char message[64];
-    snprintf(message, sizeof message, "page drawn %u ms after the press, %u images", unsigned(now - picked_), writes_);
-    picked_ = 0;
-    note(message);
 }
 
 void Page::reportPause(uint64_t now) {
@@ -128,7 +123,8 @@ void Page::dispatch(unsigned slot) {
     if (started_ && failed_ && hasImage_) blank();
     const bool retry = started_ && failed_ && hasImage_ && (timing_ || blankTries_ < 3);
     const unsigned due = shown_ ? screen_.due_ms(now) : 0;
-    const unsigned delay_ms = retry && timing_ ? 150u << blankTries_ : due && due < 150 ? due : 150;
+    const unsigned beat_ms = retry && timing_ ? 150u << blankTries_ : due && due < 150 ? due : 150;
+    const unsigned delay_ms = shown_ && picked_ ? 1 : beat_ms;  // a page asked for while drawing comes at once
     pending_ = !closing_ && (visitPending_ || shown_ || retry) && wakeup_.arm(delay_ms, ++timer_);
     if (visitPending_ && !pending_) {
         visitPending_ = false;

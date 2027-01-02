@@ -3,7 +3,7 @@
 # Sport page
 
 Use `apps/dpf` as an example. Build `page/entry.cpp` with this folder's
-`page.cpp`, `visit.cpp`, `subscriptions.cpp`, `tick.cpp` and `settings.cpp`. Export `pluginAppInfo` with
+`page.cpp`, `visit.cpp`, `draw.cpp`, `subscriptions.cpp`, `tick.cpp` and `settings.cpp`. Export `pluginAppInfo` with
 `sport_page::create<YourScreen>` and `sport_page::destroy`. Give the app its own manifest, connector id,
 library, install directory, `page/template.xml` and text and image archives. Keep state 10, focus event 20
 and refresh action 21 (a screen can take the press by overriding `Screen::flag`; `apps/dpf` switches tabs with it). Define `sport_page::files` with `SPORT_PAGE_FILES` and the app's `ram_files.h`
@@ -22,9 +22,10 @@ Return a contiguous model range with `first()` and `count()`. Fill every slot of
 `speed(stamp_ms, kmh, valid)` gets individual speed samples. Reserve `timing() == true` for timers
 (300 ms quiet speed polling and extended blank retries).
 
-The page writes first the models for which `early(i)` is true, then the others, both in model order. A screen names
-there what covers most of the page, so that a page picked shows with the first writes. Texts that the new page does not
-use are cleared before any image. The log line `page drawn N ms after the press, M images` gives the time of a turn.
+The page writes changed models in the turn, 0 to 3, that `rank()` gives them: a screen puts first what goes away, so
+that nothing of a page left lies on the new one. Texts that the new page words otherwise are cleared before any image.
+The log line `page drawn N ms after the press, M images (...)` gives the time of a turn: how long it waited to start,
+how long the images took and which was the slowest.
 
 Return the path of a short program from `program()` to have the page start it once per visit, after the first panel.
 While `reads()` is false on the open page, a program that ended is started again: after 15 s, then at most once a
